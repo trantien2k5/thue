@@ -1,0 +1,289 @@
+.app {
+  max-width: 740px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand h1 {
+  font-size: clamp(1.04rem, 2.4vw, 1.24rem);
+  margin: 0;
+  letter-spacing: -0.01em;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.home-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.home-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 10px;
+  text-align: center;
+}
+
+.hs-val {
+  display: block;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hs-val b {
+  font-weight: 800;
+}
+
+.hs-lbl {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.prog-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.83rem;
+  font-weight: 600;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prog-label span.muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #10b981);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sec-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.chapter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.focus-info {
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-info strong {
+  color: var(--text);
+}
+
+.home-options-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mode-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1 1 360px;
+}
+
+.level-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 0 1 200px;
+}
+
+.mode-tabs {
+  display: flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 3px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+/* Practice View */
+.practice-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.practice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.practice-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.practice-status strong {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 10px 10px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    margin-bottom: 10px;
+  }
+
+  .home-view {
+    justify-content: flex-start;
+  }
+
+  .home-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .home-stat {
+    padding: 9px 8px;
+  }
+
+  .home-card {
+    gap: 13px;
+  }
+
+  /* Clean 2-col chapter grid on mobile: "Tất cả" full-width top, Ch1-Ch6 neat 2x3 */
+  .chapter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .chapter-bar .ch-pill:first-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .level-wrap {
+    flex: 1 1 100%;
+  }
+
+  .level-select {
+    width: 100%;
+    font-size: 16px; /* prevents iOS Safari auto-zoom */
+  }
+
+  .mode-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .icon-btn {
+    padding: 6px 9px;
+    font-size: 0.78rem;
+  }
+  .mode-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

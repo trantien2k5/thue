@@ -1,0 +1,49 @@
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #000000;
+    --muted: #334155;
+    --border: #cbd5e1;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .app {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .top-actions,
+  .progress-strip,
+  .chapter-bar,
+  .control-bar,
+  .practice-bar,
+  .card-footer,
+  .q-dots,
+  .search-input,
+  .modal-backdrop,
+  .btn-primary,
+  .btn-secondary {
+    display: none !important;
+  }
+
+  .card,
+  .study-item {
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .study-item details,
+  details.study-item[open] {
+    display: block;
+  }
+}

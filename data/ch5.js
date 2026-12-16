@@ -1,0 +1,486 @@
+(function (global) {
+  "use strict";
+  const TAX_APP = (global.TAX_APP = global.TAX_APP || { CHAPTERS: [], QUESTIONS: [] });
+  TAX_APP.QUESTIONS.push(...[
+  {
+    "id": "C5_01",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Khái niệm & tính chất thuế TNDN",
+    "q": "Thuế Thu nhập doanh nghiệp (TNDN) là loại thuế như thế nào?",
+    "options": [
+      "Thuế trực thu đánh trực tiếp vào thu nhập chịu thuế của doanh nghiệp và phụ thuộc vào kết quả kinh doanh",
+      "Thuế gián thu tính trên doanh thu gộp bất kể doanh nghiệp lãi hay lỗ",
+      "Thuế tiêu dùng chỉ đánh vào hàng hóa xa xỉ nhập khẩu",
+      "Khoản lệ phí cố định hàng năm không phụ thuộc vào chi phí được trừ"
+    ],
+    "answer": 0,
+    "explain": "Mục 1.1–1.2 Chương 5: Thuế TNDN là thuế trực thu đánh vào thu nhập chịu thuế (doanh thu trừ chi phí hợp lý cộng thu nhập khác) và phụ thuộc vào kết quả kinh doanh của người nộp thuế."
+  },
+  {
+    "id": "C5_02",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Luật Thuế TNDN 2025 mới nhất",
+    "q": "Luật Thuế thu nhập doanh nghiệp mới nhất số 67/2025/QH15 có hiệu lực thi hành từ ngày nào?",
+    "options": [
+      "Ngày 01/10/2025 (áp dụng cho kỳ tính thuế từ năm 2025)",
+      "Ngày 01/01/2027",
+      "Ngày 01/07/2026",
+      "Ngày 01/01/2024"
+    ],
+    "answer": 0,
+    "explain": "Trang 2 và 48 Chương 5: Luật Thuế TNDN số 67/2025/QH15 (hướng dẫn bởi Nghị định 320/2025/NĐ-CP) có hiệu lực từ ngày 01/10/2025 và áp dụng cho kỳ tính thuế 2025."
+  },
+  {
+    "id": "C5_03",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Công thức xác định thu nhập tính thuế TNDN",
+    "q": "Công thức đúng để xác định Thu nhập tính thuế (TNTT) TNDN qua 2 bước là gì?",
+    "options": [
+      "TNCT = Doanh thu - Chi phí được trừ + Thu nhập khác; sau đó TNTT = TNCT - Thu nhập được miễn thuế - Các khoản lỗ được kết chuyển",
+      "TNTT = Doanh thu + Thu nhập khác - Toàn bộ chi phí kế toán",
+      "TNTT = Doanh thu chưa GTGT x Thuế suất TNDN",
+      "TNTT = TNCT + Thu nhập được miễn thuế + Các khoản lỗ kết chuyển"
+    ],
+    "answer": 0,
+    "explain": "Mục 4 (trang 21): Bước 1 tính TNCT = Doanh thu - Chi phí được trừ + Thu nhập khác; Bước 2 tính TNTT = TNCT - Thu nhập miễn thuế - Lỗ kết chuyển theo quy định."
+  },
+  {
+    "id": "C5_04",
+    "chapter": 5,
+    "level": 1,
+    "topic": "3 mức thuế suất TNDN theo quy mô doanh thu (Luật 67/2025)",
+    "q": "Theo Luật Thuế TNDN 67/2025/QH15, ba mức thuế suất áp dụng theo quy mô tổng doanh thu năm của doanh nghiệp (không thuộc diện dầu khí/tài nguyên quý hiếm/ưu đãi riêng) là:",
+    "options": [
+      "15% (doanh thu không quá 3 tỷ), 17% (trên 3 tỷ đến không quá 50 tỷ) và 20% (phổ thông / trên 50 tỷ)",
+      "10%, 15% và 25%",
+      "20% đồng loạt cho mọi quy mô doanh nghiệp không phân biệt doanh thu",
+      "5%, 10% và 20%"
+    ],
+    "answer": 0,
+    "explain": "Trang 48-49 Chương 5: Luật 67/2025/QH15 quy định 15% cho DN siêu nhỏ DT <= 3 tỷ; 17% cho DN có DT năm trước liền kề > 3 tỷ đến <= 50 tỷ; 20% phổ thông / DT > 50 tỷ."
+  },
+  {
+    "id": "C5_05",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Thời hạn chuyển lỗ TNDN",
+    "q": "Doanh nghiệp phát sinh lỗ sau quyết toán thuế TNDN được chuyển lỗ liên tục vào thu nhập chịu thuế của các năm tiếp theo tối đa bao lâu?",
+    "options": [
+      "Không quá 05 năm, kể từ năm tiếp theo năm phát sinh lỗ",
+      "Không quá 03 năm, kể từ năm phát sinh lỗ",
+      "Không quá 10 năm, không cần liên tục",
+      "Được chuyển lỗ vĩnh viễn cho đến khi hết số lỗ"
+    ],
+    "answer": 0,
+    "explain": "Trang 45 Chương 5: Thời gian chuyển lỗ tính liên tục không quá 05 năm, kể từ năm tiếp theo năm phát sinh lỗ."
+  },
+  {
+    "id": "C5_06",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Thời điểm ghi nhận doanh thu tính thuế TNDN",
+    "q": "Theo quy định, doanh thu để tính thu nhập chịu thuế TNDN được xác định khi nào?",
+    "options": [
+      "Không phân biệt đã thu được tiền hay chưa thu được tiền",
+      "Chỉ khi doanh nghiệp đã nhận đủ tiền mặt hoặc tiền chuyển khoản về tài khoản",
+      "Chỉ tính trên phần tiền hàng thu được trước ngày 31/12",
+      "Chỉ ghi nhận khi khách hàng xác nhận đã bán hết hàng"
+    ],
+    "answer": 0,
+    "explain": "Trang 22 Chương 5: Doanh thu tính TNCT là toàn bộ tiền bán hàng, gia công, cung ứng dịch vụ (kể cả trợ giá, phụ thu, phụ trội) không phân biệt đã thu tiền hay chưa."
+  },
+  {
+    "id": "C5_07",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Quỹ phát triển khoa học và công nghệ",
+    "q": "Doanh nghiệp được trích lập Quỹ phát triển khoa học và công nghệ tối đa bao nhiêu phần trăm thu nhập tính thuế hàng năm?",
+    "options": [
+      "Tối đa 20% thu nhập tính thuế hàng năm",
+      "Tối đa 5% thu nhập tính thuế hàng năm",
+      "Tối đa 50% thu nhập tính thuế hàng năm",
+      "Không giới hạn tỷ lệ trích lập"
+    ],
+    "answer": 0,
+    "explain": "Trang 47 Chương 5: Doanh nghiệp được trích tối đa 20% thu nhập tính thuế hàng năm để lập Quỹ phát triển KH&CN."
+  },
+  {
+    "id": "C5_08",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Thu nhập miễn thuế từ góp vốn trong nước",
+    "q": "Thu nhập được chia từ hoạt động góp vốn, mua cổ phần, liên doanh, liên kết với doanh nghiệp trong nước (sau khi bên nhận góp vốn đã nộp thuế TNDN) được xử lý thế nào?",
+    "options": [
+      "Được miễn thuế TNDN (kể cả khi bên nhận góp vốn được hưởng ưu đãi thuế TNDN)",
+      "Phải cộng vào thu nhập khác để nộp thêm 20% thuế TNDN",
+      "Chỉ được miễn 50% số thu nhập được chia",
+      "Phải nộp 5% thuế đầu tư vốn như cá nhân"
+    ],
+    "answer": 0,
+    "explain": "Khoản 7 mục 3 (trang 14): Thu nhập được chia từ góp vốn, mua cổ phần, liên doanh, liên kết với DN trong nước sau khi đã nộp thuế TNDN được miễn thuế TNDN."
+  },
+  {
+    "id": "C5_09",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Phạm vi thu nhập chịu thuế của DN Việt Nam vs DN nước ngoài",
+    "q": "Theo Luật Thuế TNDN 67/2025/QH15, doanh nghiệp thành lập theo pháp luật Việt Nam và doanh nghiệp nước ngoài không có cơ sở thường trú tại Việt Nam (như kinh doanh TMĐT, nền tảng số) phải nộp thuế TNDN đối với phạm vi thu nhập nào?",
+    "options": [
+      "DN Việt Nam nộp đối với thu nhập phát sinh tại VN và ngoài VN; DN nước ngoài không có CSTT nộp đối với thu nhập phát sinh tại VN",
+      "Cả hai chỉ nộp thuế đối với thu nhập phát sinh trong lãnh thổ Việt Nam",
+      "DN nước ngoài không có CSTT được miễn hoàn toàn thuế TNDN tại Việt Nam",
+      "DN Việt Nam chỉ nộp thuế cho thu nhập phát sinh ngoài Việt Nam nếu không chuyển tiền về nước"
+    ],
+    "answer": 0,
+    "explain": "Mục 2 (trang 7-8): DN thành lập tại VN nộp thuế đối với TNCT phát sinh tại VN và ngoài VN; DN nước ngoài không có CSTT (gồm cả TMĐT, nền tảng số) nộp đối với TNCT phát sinh tại VN."
+  },
+  {
+    "id": "C5_10",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Doanh thu tính TNDN theo phương pháp GTGT khấu trừ vs trực tiếp",
+    "q": "Doanh nghiệp A nộp GTGT theo phương pháp khấu trừ bán hàng ghi giá bán 500.000đ, thuế GTGT 50.000đ, tổng thanh toán 550.000đ. Doanh nghiệp B nộp GTGT theo phương pháp trực tiếp xuất hóa đơn bán hàng ghi giá bán 550.000đ. Doanh thu để tính TNCT TNDN của A và B lần lượt là:",
+    "options": [
+      "A: 500.000 đồng; B: 550.000 đồng",
+      "A: 550.000 đồng; B: 500.000 đồng",
+      "Cả A và B đều là 500.000 đồng",
+      "Cả A và B đều là 550.000 đồng"
+    ],
+    "answer": 0,
+    "explain": "Trang 23-24 Chương 5: DN nộp GTGT khấu trừ ghi nhận doanh thu tính TNDN chưa gồm thuế GTGT (500.000đ); DN nộp GTGT trực tiếp ghi nhận doanh thu bao gồm cả thuế GTGT (550.000đ)."
+  },
+  {
+    "id": "C5_11",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Điều kiện thanh toán không dùng tiền mặt chi phí TNDN (Luật 67/2025 & NĐ 320/2025)",
+    "q": "Theo Luật Thuế TNDN 67/2025/QH15 và Nghị định 320/2025/NĐ-CP, các khoản chi mua hàng hóa, dịch vụ từng lần có hóa đơn từ bao nhiêu trở lên bắt buộc phải có chứng từ thanh toán không dùng tiền mặt mới được tính vào chi phí được trừ?",
+    "options": [
+      "Từ 5 triệu đồng trở lên",
+      "Từ 20 triệu đồng trở lên",
+      "Từ 10 triệu đồng trở lên",
+      "Từ 50 triệu đồng trở lên"
+    ],
+    "answer": 0,
+    "explain": "Mục 4c (trang 32 Chương 5): Các khoản chi có đủ hóa đơn, chứng từ thanh toán không dùng tiền mặt cho hóa đơn từ 5 triệu đồng trở lên mới được tính vào chi phí được trừ."
+  },
+  {
+    "id": "C5_12",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Các khoản miễn thuế mới về xanh & R&D (Luật 67/2025)",
+    "q": "Điểm mới về thu nhập được miễn thuế trong Luật Thuế TNDN 67/2025/QH15 bao gồm khoản thu nhập nào sau đây?",
+    "options": [
+      "Chuyển nhượng tín chỉ các-bon lần đầu; tiền lãi & chuyển nhượng lần đầu trái phiếu xanh; thu nhập R&D/sản phẩm công nghệ mới lần đầu (tối đa 03 năm)",
+      "Thu nhập từ chuyển nhượng bất động sản thương mại tại đô thị loại đặc biệt",
+      "Lãi tiền gửi ngân hàng thương mại thông thường của mọi doanh nghiệp sản xuất",
+      "Thu nhập từ kinh doanh casino và trò chơi điện tử có thưởng"
+    ],
+    "answer": 0,
+    "explain": "Khoản 4 và khoản 10 mục 3 (trang 12, 16): Luật 67/2025 miễn thuế tối đa 03 năm cho hợp đồng R&D/công nghệ mới/SX thử nghiệm, và miễn thuế cho chuyển nhượng tín chỉ các-bon/chứng chỉ giảm phát thải lần đầu, lãi và chuyển nhượng lần đầu trái phiếu xanh."
+  },
+  {
+    "id": "C5_13",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Thu nhập miễn thuế của DN sử dụng lao động đặc thù",
+    "q": "Doanh nghiệp hoạt động sản xuất kinh doanh hàng hóa, dịch vụ (không thuộc lĩnh vực tài chính, kinh doanh BĐS) được miễn thuế TNDN khi sử dụng lao động là người khuyết tật, người sau cai nghiện ma túy, người nhiễm HIV/AIDS với điều kiện nào?",
+    "options": [
+      "Chiếm từ 30% tổng số lao động bình quân trong năm trở lên và doanh nghiệp có số lao động bình quân năm từ 20 người trở lên",
+      "Chiếm từ 10% trở lên và có ít nhất 5 lao động",
+      "Chiếm từ 50% trở lên không giới hạn quy mô lao động",
+      "Áp dụng cho mọi doanh nghiệp kể cả doanh nghiệp kinh doanh bất động sản"
+    ],
+    "answer": 0,
+    "explain": "Khoản 5 mục 3 (trang 13): Từ 30% số lao động bình quân năm trở lên và tổng số lao động bình quân trong năm từ 20 người trở lên (không áp dụng cho tài chính, kinh doanh bất động sản)."
+  },
+  {
+    "id": "C5_14",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Các khoản chi liên quan tiền lương không được trừ",
+    "q": "Khoản tiền lương, thù lao nào sau đây KHÔNG được tính vào chi phí được trừ khi xác định thu nhập chịu thuế TNDN?",
+    "options": [
+      "Tiền lương, tiền công của chủ doanh nghiệp tư nhân, chủ công ty TNHH MTV do cá nhân làm chủ; thù lao trả cho sáng lập viên không trực tiếp điều hành",
+      "Tiền lương thực tế trả cho nhân viên kế toán có hợp đồng lao động và chứng từ chi trả hợp pháp",
+      "Tiền thưởng năng suất cho công nhân trực tiếp sản xuất được quy định cụ thể trong hợp đồng lao động",
+      "Chi phí đào tạo nghề nghiệp cho người lao động theo quy định pháp luật"
+    ],
+    "answer": 0,
+    "explain": "Khoản h mục 4 (trang 37): Không được trừ tiền lương của chủ DNTN, chủ TNHH MTV do cá nhân làm chủ; thù lao sáng lập viên không trực tiếp tham gia điều hành; hoặc khoản lương hạch toán nhưng thực tế không chi trả."
+  },
+  {
+    "id": "C5_15",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Chi phí tài trợ ĐƯỢC trừ vs KHÔNG được trừ",
+    "q": "Khoản tài trợ nào sau đây ĐƯỢC tính vào chi phí được trừ khi tính thuế TNDN theo Luật 67/2025/QH15?",
+    "options": [
+      "Khoản tài trợ đúng quy định cho giáo dục, y tế, văn hóa, khắc phục thiên tai, làm nhà đại đoàn kết, hoặc tài trợ nghiên cứu khoa học/đổi mới sáng tạo",
+      "Khoản tài trợ trực tiếp cho giải bóng đá phong trào của công ty đối tác không đúng đối tượng quy định",
+      "Khoản tiền nộp phạt vi phạm hành chính về thuế và môi trường",
+      "Khoản chi đóng góp ủng hộ tự phát không có hồ sơ, chứng từ xác nhận"
+    ],
+    "answer": 0,
+    "explain": "Điểm b5 (trang 28) cho phép trừ các khoản tài trợ cho giáo dục, y tế, văn hóa, khắc phục thiên tai/dịch bệnh, làm nhà đại đoàn kết/chính sách, địa bàn ĐBKK và tài trợ R&D/đổi mới sáng tạo/chuyển đổi số; các khoản tài trợ ngoài quy định (điểm n) không được trừ."
+  },
+  {
+    "id": "C5_16",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Các khoản thu nhập khác chịu thuế TNDN",
+    "q": "Khoản thu nào sau đây phải hạch toán vào 'Thu nhập khác' để tính thu nhập chịu thuế TNDN?",
+    "options": [
+      "Nợ khó đòi đã xóa nay đòi được; khoản nợ phải trả không xác định được chủ nợ; tiền phạt bồi thường do đối tác vi phạm hợp đồng; bán phế liệu",
+      "Vốn góp điều lệ ban đầu của các cổ đông sáng lập",
+      "Tiền vay ngân hàng giải ngân theo hợp đồng tín dụng",
+      "Thu nhập từ cổ tức được chia sau khi doanh nghiệp trong nước đã nộp TNDN"
+    ],
+    "answer": 0,
+    "explain": "Trang 42-44 Chương 5 liệt kê thu nhập khác gồm: chuyển nhượng vốn/BĐS/TS, cho thuê TS, lãi tiền gửi/cho vay, bán ngoại tệ, nợ khó đòi đã xóa nay đòi được, nợ không rõ chủ nợ, tiền phạt hợp đồng thu được, quà biếu tặng, phế liệu phế phẩm."
+  },
+  {
+    "id": "C5_17",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Thuế suất dầu khí và tài nguyên quý hiếm",
+    "q": "Theo Luật Thuế TNDN 67/2025/QH15, thuế suất đối với hoạt động thăm dò, khai thác tài nguyên quý hiếm (vàng, bạc, đá quý, đất hiếm...) là bao nhiêu?",
+    "options": [
+      "50% (hoặc 40% nếu mỏ có từ 70% diện tích được giao trở lên ở địa bàn kinh tế - xã hội đặc biệt khó khăn)",
+      "20% như các doanh nghiệp sản xuất thông thường",
+      "25% đến 50% tùy từng mỏ",
+      "70% trong mọi trường hợp"
+    ],
+    "answer": 0,
+    "explain": "Trang 48 Chương 5: Khai thác tài nguyên quý hiếm chịu 50% (40% nếu >=70% diện tích tại địa bàn ĐBKK). Còn tìm kiếm, thăm dò, khai thác dầu khí chịu từ 25% đến 50% do Thủ tướng quyết định."
+  },
+  {
+    "id": "C5_18",
+    "chapter": 5,
+    "level": 2,
+    "topic": "Nghĩa vụ khi không sử dụng hết Quỹ KH&CN",
+    "q": "Trong thời hạn 05 năm kể từ khi trích lập Quỹ phát triển khoa học và công nghệ, nếu doanh nghiệp sử dụng không hết bao nhiêu phần trăm số quỹ đã trích (hoặc sử dụng sai mục đích) thì phải nộp lại thuế TNDN và tiền lãi phát sinh?",
+    "options": [
+      "Sử dụng không hết 70% (hoặc không sử dụng / sử dụng không đúng mục đích)",
+      "Sử dụng không hết 50%",
+      "Sử dụng không hết 90%",
+      "Sử dụng không hết 30%"
+    ],
+    "answer": 0,
+    "explain": "Trang 47 Chương 5: Trong thời hạn 05 năm kể từ khi trích lập, nếu không sử dụng, sử dụng không hết 70% hoặc sử dụng không đúng mục đích thì phải nộp NSNN phần thuế TNDN tính trên khoản chưa dùng/sai mục đích và phần lãi phát sinh."
+  },
+  {
+    "id": "C5_19",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Xác định chi phí được trừ (tài trợ nguồn cấp trên + phạt thuế)",
+    "q": "Để sản xuất 5.000 sản phẩm tiêu thụ trong năm, doanh nghiệp J phát sinh: NVL 3 tỷ đồng; tiền lương 1 tỷ đồng; khấu hao TSCĐ đúng quy định 1 tỷ đồng; chi phí QLDN 1 tỷ đồng; chi nghiên cứu chống ô nhiễm môi trường bằng nguồn vốn do cơ quan chủ quản cấp trên cấp 0,5 tỷ đồng; nộp phạt vi phạm hành chính về thuế 0,5 tỷ đồng. Tổng chi phí được trừ của doanh nghiệp J là:",
+    "options": [
+      "6,0 tỷ đồng",
+      "6,5 tỷ đồng",
+      "7,0 tỷ đồng",
+      "5,5 tỷ đồng"
+    ],
+    "answer": 0,
+    "explain": "Chi phí được trừ gồm: NVL (3) + Lương (1) + Khấu hao (1) + QLDN (1) = 6 tỷ. Khoản 0,5 tỷ nghiên cứu bằng nguồn kinh phí cấp trên cấp (bù đắp bằng nguồn kinh phí khác - điểm c) và 0,5 tỷ phạt vi phạm hành chính (điểm b) KHÔNG được trừ (BT trang 50)."
+  },
+  {
+    "id": "C5_20",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Lãi vay tương ứng phần vốn điều lệ còn thiếu & vượt trần BLDS",
+    "q": "Công ty TNHH ABC có vốn điều lệ đăng ký 10 tỷ đồng nhưng các thành viên mới góp thực tế 8 tỷ đồng (còn thiếu 2 tỷ đồng). Trong năm, công ty đi vay ngân hàng 5 tỷ đồng với lãi suất 10%/năm (tiền lãi phát sinh 500 triệu đồng) để phục vụ sản xuất kinh doanh. Phần chi phí lãi vay KHÔNG được trừ tương ứng với phần vốn điều lệ còn thiếu là:",
+    "options": [
+      "200 triệu đồng",
+      "500 triệu đồng",
+      "0 đồng",
+      "100 triệu đồng"
+    ],
+    "answer": 0,
+    "explain": "Theo điểm i (trang 38): Phần chi trả lãi tiền vay tương ứng với phần vốn điều lệ còn thiếu không được tính vào chi phí được trừ = 2 tỷ x 10% = 200 triệu đồng (chi phí lãi vay được trừ chỉ còn 300 triệu)."
+  },
+  {
+    "id": "C5_21",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Trích lập dự phòng nợ phải thu khó đòi (NĐ 320/2025)",
+    "q": "Doanh nghiệp có một khoản nợ phải thu quá hạn thanh toán 15 tháng trị giá 1 tỷ đồng. Kế toán đã trích lập dự phòng nợ phải thu khó đòi 700 triệu đồng vào chi phí trong năm. Theo quy định tại Nghị định 320/2025/NĐ-CP, mức trích lập đúng và phần chi phí bị loại (không được trừ) lần lượt là:",
+    "options": [
+      "Mức trích đúng 500 triệu đồng (50%); phần vượt mức bị loại là 200 triệu đồng",
+      "Mức trích đúng 700 triệu đồng (70%); không bị loại",
+      "Mức trích đúng 300 triệu đồng (30%); bị loại 400 triệu đồng",
+      "Mức trích đúng 1.000 triệu đồng (100%); không bị loại"
+    ],
+    "answer": 0,
+    "explain": "Bảng trích lập dự phòng nợ phải thu khó đòi (trang 35): Quá hạn 6 tháng–1 năm: 30%; từ 1 đến dưới 2 năm: 50%; từ 2 đến dưới 3 năm: 70%; từ 3 năm trở lên: 100%. Nợ quá hạn 15 tháng (1–2 năm) chỉ được trích tối đa 50% = 500 triệu đồng; phần trích dư 200 triệu đồng không được trừ."
+  },
+  {
+    "id": "C5_22",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Khung thời gian trích khấu hao TSCĐ (Phụ lục 1 TT45)",
+    "q": "Một công ty trích khấu hao nhanh cho dàn máy vi tính và thiết bị điện tử với thời gian sử dụng ước tính là 2 năm (nguyên giá 120 triệu, trích 60 triệu/năm). Theo khung thời gian khấu hao quy định cho thiết bị điện tử, máy vi tính (3–8 năm), mức khấu hao tối đa được tính vào chi phí được trừ mỗi năm (theo đường thẳng với khung tối thiểu 3 năm) là:",
+    "options": [
+      "40 triệu đồng/năm (20 triệu đồng trích vượt mỗi năm không được trừ)",
+      "60 triệu đồng/năm (được trừ toàn bộ)",
+      "15 triệu đồng/năm",
+      "30 triệu đồng/năm"
+    ],
+    "answer": 0,
+    "explain": "Trang 36 Chương 5: Khung thời gian khấu hao của thiết bị điện tử, máy vi tính là 3–8 năm. Thời gian tối thiểu được phép là 3 năm → mức khấu hao tối đa được trừ = 120 / 3 = 40 triệu/năm; phần vượt 20 triệu/năm bị loại khỏi chi phí được trừ."
+  },
+  {
+    "id": "C5_23",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Chuyển lỗ liên tục tối đa 5 năm (ví dụ thực hành)",
+    "q": "Năm 2020 doanh nghiệp X lỗ 20 tỷ đồng. Năm 2021 lãi 6 tỷ, năm 2022 lỗ 2 tỷ, năm 2023 lãi 5 tỷ, năm 2024 lãi 4 tỷ, năm 2025 lãi 10 tỷ. Hỏi đến cuối năm 2025, số lỗ của năm 2020 được chuyển hết vào năm 2025 là bao nhiêu và thu nhập tính thuế năm 2025 (giả sử chỉ xét chuyển lỗ) là bao nhiêu?",
+    "options": [
+      "Chuyển hết 5 tỷ lỗ còn lại của năm 2020 (và 2 tỷ của năm 2022); TNTT năm 2025 còn 3 tỷ đồng",
+      "Số lỗ năm 2020 đã hết hạn vào năm 2024 nên không được chuyển vào năm 2025; TNTT năm 2025 là 8 tỷ đồng",
+      "Chỉ được chuyển 2 tỷ lỗ của năm 2022; TNTT là 8 tỷ đồng",
+      "Được chuyển toàn bộ 20 tỷ vào năm 2025"
+    ],
+    "answer": 0,
+    "explain": "Năm phát sinh lỗ là 2020 → 5 năm tiếp theo được chuyển lỗ là 2021, 2022, 2023, 2024 và 2025! Số lỗ 2020 = 20 tỷ đã chuyển vào 2021 (6 tỷ), 2023 (5 tỷ), 2024 (4 tỷ) → còn 5 tỷ chuyển tiếp vào 2025 (vẫn trong hạn 5 năm). Ngoài ra năm 2022 lỗ 2 tỷ (hạn đến 2027) cũng chuyển vào 2025 → TNTT năm 2025 = 10 - 5 - 2 = 3 tỷ đồng."
+  },
+  {
+    "id": "C5_24",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Dự phòng bảo hành sản phẩm và công trình xây dựng",
+    "q": "Theo Nghị định 320/2025/NĐ-CP, mức trích lập dự phòng bảo hành sản phẩm, hàng hóa, dịch vụ và dự phòng bảo hành công trình xây dựng tối đa không vượt quá:",
+    "options": [
+      "5% doanh thu tiêu thụ trong năm (đối với SP/HH/DV) và 5% giá trị hợp đồng (đối với công trình xây dựng)",
+      "10% doanh thu tiêu thụ trong năm",
+      "3% giá vốn hàng bán trong năm",
+      "Không giới hạn tỷ lệ % miễn có hợp đồng bảo hành"
+    ],
+    "answer": 0,
+    "explain": "Bảng trang 35 Chương 5: Dự phòng bảo hành sản phẩm, hàng hóa, dịch vụ tối đa 5% doanh thu tiêu thụ trong năm; Dự phòng bảo hành công trình xây dựng tối đa 5% giá trị hợp đồng."
+  },
+  {
+    "id": "C5_25",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Chi phí bổ sung cho R&D & giảm phát thải Net Zero (điểm mới Luật 67/2025)",
+    "q": "Theo điểm a và b11 khoản 4 Chương 5 (Luật Thuế TNDN 67/2025/QH15), khoản chi mới nào được ghi nhận vào chi phí được trừ để khuyến khích chuyển đổi xanh và đổi mới sáng tạo?",
+    "options": [
+      "Khoản chi bổ sung được trừ theo tỷ lệ % tính trên chi phí R&D thực tế phát sinh và chi phí giảm phát thải khí nhà kính nhằm trung hòa các-bon/net zero gắn với SXKD",
+      "Khoản tiền phạt do xả thải vượt ngưỡng môi trường của cơ quan chức năng",
+      "Chi phí mua xe ô tô điện cho mục đích cá nhân của cổ đông không tham gia điều hành",
+      "Chi phí xây dựng khu nghỉ dưỡng riêng cho gia đình giám đốc"
+    ],
+    "answer": 0,
+    "explain": "Trang 25 & 31 Chương 5: Luật 67/2025 bổ sung chi phí được trừ theo tỷ lệ % bổ sung đối với chi phí R&D thực tế và chi phí liên quan giảm phát thải khí nhà kính nhằm trung hòa các-bon, net zero gắn với SXKD."
+  },
+  {
+    "id": "C5_26",
+    "chapter": 5,
+    "level": 3,
+    "topic": "Thuế TNDN khi mua ô tô dưới 9 chỗ vượt 1,6 tỷ đồng (khấu hao)",
+    "q": "Doanh nghiệp thương mại mua 1 xe ô tô chở người 7 chỗ phục vụ đi lại của lãnh đạo có nguyên giá chưa GTGT 2,0 tỷ đồng (không kinh doanh vận tải, du lịch, khách sạn), trích khấu hao trong 10 năm. Chi phí khấu hao xe ô tô được trừ và không được trừ mỗi năm lần lượt là:",
+    "options": [
+      "Được trừ = 160 triệu đồng/năm; Không được trừ = 40 triệu đồng/năm",
+      "Được trừ = 200 triệu đồng/năm; Không được trừ = 0 đồng",
+      "Được trừ = 100 triệu đồng/năm; Không được trừ = 100 triệu đồng/năm",
+      "Không được trừ toàn bộ 200 triệu đồng/năm"
+    ],
+    "answer": 0,
+    "explain": "Đối với ô tô chở người <= 9 chỗ (không thuộc DN kinh doanh vận tải, du lịch, khách sạn), phần trích khấu hao tương ứng với phần nguyên giá vượt trên 1,6 tỷ đồng không được tính vào chi phí được trừ. Mức được trừ = 1,6 tỷ / 10 = 160 tr/năm; phần vượt = (2,0 - 1,6) tỷ / 10 = 40 tr/năm."
+  },
+  {
+    "id": "C5_27",
+    "chapter": 5,
+    "level": 4,
+    "topic": "Tính thuế TNDN Doanh nghiệp C (bẫy thanh toán tiền mặt 400tr + phạt + tiếp khách không HĐ)",
+    "q": "Doanh nghiệp C (thuế suất 17% theo quy mô doanh thu) có doanh thu chịu thuế 12.000.000.000 đồng. Tổng chi phí kế toán ghi nhận là 9.200.000.000 đồng, gồm: Giá vốn 8.000.000.000đ; Chi phí bán hàng & QLDN 600.000.000đ; Tiền phạt chậm nộp thuế 150.000.000đ; Tiếp khách không hóa đơn chứng từ hợp lệ 50.000.000đ; Tiền mặt thanh toán 1 hóa đơn mua NVL trị giá 400.000.000đ. Số thuế TNDN Doanh nghiệp C phải nộp là:",
+    "options": [
+      "578.000.000 đồng",
+      "476.000.000 đồng",
+      "510.000.000 đồng",
+      "680.000.000 đồng"
+    ],
+    "answer": 0,
+    "explain": "Các khoản chi KHÔNG được trừ gồm: phạt chậm nộp thuế (150 tr) + tiếp khách không hóa đơn (50 tr) + hóa đơn mua NVL 400 tr (>= 5 tr) thanh toán bằng tiền mặt (400 tr) = 600 tr. Chi phí được trừ = 9.200 - 600 = 8.600 tr. TNTT = 12.000 - 8.600 = 3.400 tr. Thuế TNDN = 3.400 tr x 17% = 578.000.000 đồng (BT trang 51 Chương 5)."
+  },
+  {
+    "id": "C5_28",
+    "chapter": 5,
+    "level": 4,
+    "topic": "Tính thuế TNDN năm 2025 có lỗ từ 2019 hết hạn chuyển lỗ (Bài 1 trang 2 Ch6)",
+    "q": "Trong năm 2025, Công ty A (doanh thu bán hàng 3.000.000.000 đồng, thuộc diện thuế suất 15%) có các số liệu: Giá vốn hàng bán 1.800.000.000đ; Chi phí bán hàng 200.000.000đ (trong đó 5.000.000đ không có hóa đơn); Chi phí QLDN 300.000.000đ; Chi phí lãi vay 50.000.000đ (trong đó 10.000.000đ không hợp lý); ngoài ra có khoản lỗ lũy kế từ năm 2019 là 200.000.000đ chưa kết chuyển. Số thuế TNDN Công ty A phải nộp năm 2025 là:",
+    "options": [
+      "99.750.000 đồng",
+      "69.750.000 đồng",
+      "100.500.000 đồng",
+      "107.250.000 đồng"
+    ],
+    "answer": 0,
+    "explain": "1) Chi phí được trừ = 1.800 + (200 - 5) + 300 + (50 - 10) = 2.335 triệu đồng. 2) Khoản lỗ từ năm 2019 chỉ được chuyển tối đa 5 năm liên tục (2020–2024) nên đến năm 2025 đã hết thời hạn chuyển lỗ, KHÔNG được kết chuyển. 3) TNTT = 3.000 - 2.335 = 665 triệu đồng. 4) Thuế TNDN năm 2025 = 665 x 15% = 99.750.000 đồng (Bài 1 trang 2 Chương 6)."
+  },
+  {
+    "id": "C5_29",
+    "chapter": 5,
+    "level": 4,
+    "topic": "Xác định thuế suất ưu đãi theo doanh thu năm trước liền kề (Luật 67/2025)",
+    "q": "Công ty M có tổng doanh thu năm 2025 là 42 tỷ đồng và tổng doanh thu năm 2026 là 55 tỷ đồng (thuộc ngành nghề kinh doanh thông thường). Theo nguyên tắc áp dụng thuế suất theo Luật Thuế TNDN 67/2025/QH15 đối với nhóm doanh nghiệp vừa và nhỏ, yếu tố nào quyết định mức thuế suất 17% hay 20%?",
+    "options": [
+      "Căn cứ tổng doanh thu của năm trước liền kề (nếu tổng doanh thu năm trước liền kề từ trên 3 tỷ đến không quá 50 tỷ đồng thì năm hiện tại áp dụng thuế suất 17%)",
+      "Chỉ căn cứ vào vốn điều lệ ghi trên giấy phép đăng ký kinh doanh",
+      "Áp dụng cố định 20% cho mọi doanh nghiệp có lãi trên 1 tỷ đồng",
+      "Luôn căn cứ vào số lượng lao động đóng bảo hiểm xã hội"
+    ],
+    "answer": 0,
+    "explain": "Trang 49 Chương 5 nêu rõ: Thuế suất 17% áp dụng cho doanh nghiệp có tổng doanh thu năm trước liền kề từ trên 3 tỷ đồng đến không quá 50 tỷ đồng; 15% cho DN siêu nhỏ doanh thu năm <= 3 tỷ đồng; 20% cho DN trên 50 tỷ đồng."
+  },
+  {
+    "id": "C5_30",
+    "chapter": 5,
+    "level": 4,
+    "topic": "Tính thuế TNDN có thu nhập miễn thuế & thu nhập khác",
+    "q": "Trong năm, Công ty K (thuế suất 20%) có: Doanh thu bán hàng hóa chịu thuế 10 tỷ đồng; Chi phí được trừ 7 tỷ đồng; Lãi tiền gửi ngân hàng 200 triệu đồng; Thu nhập được chia từ liên doanh trong nước đã nộp thuế TNDN tại nơi chia 500 triệu đồng; Tiền thu thanh lý tài sản (sau khi trừ giá trị còn lại và chi phí thanh lý) lãi 300 triệu đồng. Thuế TNDN Công ty K phải nộp trong năm là:",
+    "options": [
+      "700 triệu đồng",
+      "800 triệu đồng",
+      "660 triệu đồng",
+      "600 triệu đồng"
+    ],
+    "answer": 0,
+    "explain": "Thu nhập khác chịu thuế = 200 tr (lãi tiền gửi) + 500 tr (liên doanh, tạm cộng vào TNCT để tách miễn thuế ở bước 2) + 300 tr (lãi thanh lý TS) = 1.000 tr. TNCT = 10.000 - 7.000 + 1.000 = 4.000 tr. Trừ thu nhập miễn thuế từ liên doanh trong nước 500 tr → TNTT = 3.500 tr. Thuế TNDN = 3.500 tr x 20% = 700 triệu đồng."
+  },
+  {
+    "id": "C5_31",
+    "chapter": 5,
+    "level": 4,
+    "topic": "Trích lập Quỹ KH&CN và xử lý hoàn thuế khi dùng sai/thiếu 70%",
+    "q": "Năm 2026, Công ty Z có thu nhập tính thuế trước khi trích lập Quỹ KH&CN là 10 tỷ đồng (thuế suất 20%) và trích tối đa 20% vào Quỹ phát triển KH&CN. Sau 5 năm, Công ty Z chỉ sử dụng đúng mục đích được 1,2 tỷ đồng, phần còn lại chưa sử dụng hết (tức tỷ lệ sử dụng mới đạt 60% < 70%). Nghĩa vụ hoàn thuế TNDN (chưa tính tiền lãi chậm nộp) đối với phần quỹ chưa sử dụng hết là bao nhiêu?",
+    "options": [
+      "160 triệu đồng (thuế TNDN 20% tính trên 800 triệu đồng chưa sử dụng hết)",
+      "400 triệu đồng (thuế TNDN 20% trên toàn bộ 2 tỷ đồng đã trích)",
+      "0 đồng vì đã sử dụng quá 50% số quỹ",
+      "80 triệu đồng"
+    ],
+    "answer": 0,
+    "explain": "Số quỹ đã trích = 20% x 10 tỷ = 2 tỷ đồng. Đã dùng 1,2 tỷ (60% < 70% quy định). Phần chưa sử dụng = 2 - 1,2 = 0,8 tỷ (800 triệu). Doanh nghiệp phải nộp lại NSNN phần thuế TNDN tính trên khoản không sử dụng = 800 tr x 20% = 160 triệu đồng (cộng tiền lãi phát sinh)."
+  },
+  {
+    "id": "C5_32",
+    "chapter": 5,
+    "level": 4,
+    "topic": "Tính thuế TNDN khi có giao dịch trích lập dự phòng tồn kho & nợ phải trả mất chủ",
+    "q": "Công ty P (thuế suất 20%) có doanh thu 20 tỷ, chi phí hợp lệ ban đầu 15 tỷ. Cuối năm kế toán hạch toán thêm vào chi phí 400 triệu trích lập dự phòng giảm giá hàng tồn kho (giá gốc lô hàng 2 tỷ, giá trị thuần có thể thực hiện được là 1,75 tỷ) và bỏ qua không ghi nhận khoản nợ phải trả 150 triệu đã quá hạn nhiều năm không xác định được chủ nợ. Thuế TNDN Công ty P phải nộp là:",
+    "options": [
+      "980 triệu đồng",
+      "920 triệu đồng",
+      "1.000 triệu đồng",
+      "950 triệu đồng"
+    ],
+    "answer": 0,
+    "explain": "1) Mức dự phòng giảm giá HTK đúng = Giá gốc - Giá trị thuần có thể thực hiện được = 2.000 - 1.750 = 250 triệu (kế toán trích 400 triệu → loại 150 triệu vượt mức). Chi phí được trừ = 15.000 + 250 = 15.250 triệu. 2) Khoản nợ phải trả không xác định được chủ nợ 150 triệu phải tính vào Thu nhập khác. 3) TNTT = 20.000 - 15.250 + 150 = 4.900 triệu. Thuế TNDN = 4.900 x 20% = 980 triệu đồng."
+  }
+]);
+})(window);

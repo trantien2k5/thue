@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ôn Luyện Thuế Việt Nam 2025–2026</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" id="mainTopbar">
+      <div class="brand">
+        <h1>Ôn Luyện Thuế 2025–2026</h1>
+        <small id="subtitleTotal">192 câu • 6 chương • Chuẩn luật mới nhất</small>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnStats" title="Thống kê chi tiết">Thống kê</button>
+        <button class="icon-btn" id="btnTheme" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
+      </div>
+    </header>
+
+    <!-- Màn hình 1: Thông tin cơ bản & nút Luyện tập ngay -->
+    <section id="homeView" class="home-view">
+      <div class="card home-card">
+        <div class="home-stats">
+          <div class="home-stat">
+            <span class="hs-val" id="stMasteryPct">0%</span>
+            <span class="hs-lbl">Thành thạo</span>
+          </div>
+          <div class="home-stat">
+            <span class="hs-val" id="stMasteredWrap"><b id="stMastered">0</b>/192</span>
+            <span class="hs-lbl">Câu đã thuộc</span>
+          </div>
+          <div class="home-stat">
+            <span class="hs-val" id="stAcc">0%</span>
+            <span class="hs-lbl">Chính xác</span>
+          </div>
+          <div class="home-stat">
+            <span class="hs-val" id="stDue">0</span>
+            <span class="hs-lbl">Cần ôn lại</span>
+          </div>
+        </div>
+
+        <div class="prog-block">
+          <div class="prog-label">
+            <span id="progTitle">Tiến độ toàn bộ</span>
+            <span class="muted" id="progAdaptive">Tầng thích ứng: Nền tảng</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="home-section">
+          <div class="sec-label">Chọn phạm vi ôn tập</div>
+          <nav class="chapter-bar" id="chapterBar"></nav>
+          <div class="focus-info" id="focusInfo"></div>
+        </div>
+
+        <div class="home-section home-options-row">
+          <div class="mode-wrap">
+            <div class="sec-label">Chế độ học</div>
+            <div class="mode-tabs" id="modeTabs">
+              <button class="mode-tab active" data-mode="smart">Ôn thông minh</button>
+              <button class="mode-tab" data-mode="ladder">Dễ → Khó</button>
+              <button class="mode-tab" data-mode="weak">Câu sai</button>
+              <button class="mode-tab" data-mode="exam">Thi thử</button>
+              <button class="mode-tab" data-mode="browse">Tra cứu</button>
+            </div>
+          </div>
+          <div class="level-wrap">
+            <div class="sec-label">Độ khó</div>
+            <select class="level-select" id="levelFilter" title="Lọc mức độ câu hỏi">
+              <option value="auto">Tự động thích ứng</option>
+              <option value="0">Tất cả (Mức 1 → 4)</option>
+              <option value="1">Mức 1: Cơ bản</option>
+              <option value="2">Mức 2: Trung bình</option>
+              <option value="3">Mức 3: Nâng cao</option>
+              <option value="4">Mức 4: Khó</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-cta" id="btnStartPractice">Luyện tập ngay →</button>
+      </div>
+    </section>
+
+    <!-- Màn hình 2: Giao diện làm trắc nghiệm 4 đáp án (chỉ hiện sau khi bấm nút) -->
+    <section id="practiceView" class="practice-view" hidden>
+      <div class="practice-bar">
+        <button class="btn-secondary btn-back" id="btnBackHome">← Quay lại</button>
+        <div class="practice-status" id="practiceStatus"></div>
+        <button class="icon-btn" id="btnThemePractice" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
+      </div>
+      <main id="workspace"></main>
+    </section>
+  </div>
+
+  <!-- Modal Thống kê -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2>Thống kê học tập &amp; Luật áp dụng</h2>
+        <button class="icon-btn" id="closeModal">Đóng</button>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin:0 0 12px;">
+        <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
+        Không phụ thuộc lịch cố định — câu sai quay lại sau 3 lượt và tự động kéo các câu cùng bẫy luật lên kiểm chứng;
+        câu đúng giãn cách theo số lượt cày (8 → 18 → 35 → 65 lượt); trả lời đúng liên tục sẽ tự tăng chỉ số năng lực <b>θ</b> để nhảy nhanh lên câu Nâng cao &amp; Khó.
+      </p>
+      <div id="modalBody"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn-secondary" id="btnResetProgress" style="color:var(--danger);border-color:var(--danger-border);">Xóa tiến độ học</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dữ liệu tách theo từng chương (tương thích cả mở file:// trực tiếp lẫn web server) -->
+  <script defer src="data/chapters.js"></script>
+  <script defer src="data/ch1.js"></script>
+  <script defer src="data/ch2.js"></script>
+  <script defer src="data/ch3.js"></script>
+  <script defer src="data/ch4.js"></script>
+  <script defer src="data/ch5.js"></script>
+  <script defer src="data/ch6.js"></script>
+
+  <!-- Core app modules -->
+  <script defer src="assets/js/storage.js"></script>
+  <script defer src="assets/js/engine.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
