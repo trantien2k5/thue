@@ -30,9 +30,10 @@
 }
 
 .ch-pill.active {
-  background: var(--primary);
+  background: var(--gradient-primary);
   color: #fff;
-  border-color: var(--primary);
+  border-color: transparent;
+  box-shadow: var(--primary-shadow);
 }
 
 .ch-pill .mini-pct {
@@ -61,8 +62,9 @@
 }
 
 .mode-tab.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 3px 10px -2px rgba(79, 70, 229, 0.35);
 }
 
 .level-select {
@@ -79,7 +81,7 @@
 
 .btn-primary {
   border: none;
-  background: var(--primary);
+  background: var(--gradient-primary);
   color: #fff;
   border-radius: var(--radius-sm);
   padding: 10px 18px;
@@ -87,22 +89,24 @@
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s ease;
+  box-shadow: var(--primary-shadow);
+  transition: filter 0.15s ease, transform 0.1s ease;
 }
 
 .btn-cta {
   width: 100%;
   border: none;
-  background: var(--primary);
+  background: var(--gradient-primary);
   color: #fff;
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 13px 20px;
   min-height: 50px;
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
+  box-shadow: var(--primary-shadow);
+  transition: filter 0.15s ease, transform 0.1s ease;
 }
 
 .btn-cta:active {
@@ -157,7 +161,7 @@
   }
   .btn-primary:hover:not(:disabled),
   .btn-cta:hover:not(:disabled) {
-    background: var(--primary-hover);
+    filter: brightness(1.07);
   }
   .opt-btn:hover:not(:disabled) {
     border-color: var(--primary);
@@ -198,9 +202,9 @@
 }
 
 .b-ch {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(79, 70, 229, 0.20);
 }
 
 .b-lvl-1 { background: var(--lvl1-bg); color: var(--lvl1); }
@@ -271,9 +275,10 @@
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
+  font-weight: 750;
+  color: var(--primary);
   margin-top: 1px;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .opt-btn.selected {
@@ -309,27 +314,32 @@
   border-color: var(--danger);
 }
 
-/* Compact Feedback Box (Only shown after answering, capped height to avoid page scroll) */
-.explain-box {
-  margin-top: 10px;
-  max-height: 96px;
-  padding: 9px 12px;
-  border-radius: 10px;
+/* Auto-sizing Top-packed Quiz Card, Explain Zone & Action Bar */
+.quiz-main-card {
+  width: 100%;
+}
+
+.quiz-explain-zone {
+  height: auto;
+  padding: 11px 14px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface-2);
-  font-size: 0.84rem;
-  line-height: 1.4;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  font-size: 0.86rem;
+  line-height: 1.45;
   animation: fadeIn 0.14s ease;
 }
 
-.explain-box.is-right {
+.quiz-explain-zone.is-hidden {
+  display: none;
+}
+
+.quiz-explain-zone.is-right {
   border-color: var(--success-border);
   background: var(--success-bg);
 }
 
-.explain-box.is-wrong {
+.quiz-explain-zone.is-wrong {
   border-color: var(--danger-border);
   background: var(--danger-bg);
 }
@@ -344,12 +354,28 @@
   flex-wrap: wrap;
 }
 
-.explain-box.is-right .explain-head { color: var(--success); }
-.explain-box.is-wrong .explain-head { color: var(--danger); }
+.quiz-explain-zone.is-right .explain-head { color: var(--success); }
+.quiz-explain-zone.is-wrong .explain-head { color: var(--danger); }
 
 .explain-body {
   color: var(--text);
   overflow-wrap: anywhere;
+}
+
+.quiz-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.quiz-action-bar:empty {
+  display: none;
+}
+
+.quiz-action-bar > button {
+  min-width: 150px;
+  min-height: 46px;
 }
 
 .card-footer {
@@ -564,15 +590,21 @@
     font-size: 0.94rem;
   }
 
-  .explain-box {
-    max-height: 140px;
+  .quiz-explain-zone {
+    height: auto;
     font-size: 0.86rem;
-    padding: 10px 12px;
+    padding: 11px 12px;
   }
 
-  /* Snug footer directly below options/explanation — no white void */
+  .quiz-action-bar > button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.96rem;
+  }
+
+  /* Snug footer directly below exam card */
   .card-footer {
-    margin-top: 16px;
+    margin-top: 14px;
     padding-top: 0;
   }
 

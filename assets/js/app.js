@@ -52,6 +52,17 @@
     return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
+  function syncLayoutLock() {
+    const appEl = document.querySelector ? document.querySelector(".app") : null;
+    if (!appEl || !appEl.classList) return;
+    const isQuiz =
+      SESSION.view === "practice" &&
+      SESSION.mode !== "exam" &&
+      SESSION.mode !== "browse" &&
+      Boolean(SESSION.currentCard);
+    appEl.classList.toggle("is-quiz-locked", isQuiz);
+  }
+
   function setView(viewName) {
     SESSION.view = viewName;
     const topEl = document.getElementById("mainTopbar");
@@ -60,6 +71,7 @@
     if (topEl) topEl.hidden = viewName !== "home";
     if (homeEl) homeEl.hidden = viewName !== "home";
     if (pracEl) pracEl.hidden = viewName !== "practice";
+    syncLayoutLock();
     renderPracticeStatus();
   }
 
@@ -240,6 +252,7 @@
   function renderPracticeCard() {
     const ws = document.getElementById("workspace");
     const card = SESSION.currentCard;
+    syncLayoutLock();
     if (!card) {
       const msg =
         SESSION.mode === "weak"
@@ -277,21 +290,21 @@
       })
       .join("");
 
-    let feedbackHtml = "";
+    let explainClass = "is-hidden";
+    let explainInner = "";
     if (answered) {
       const isRight = chosenIdx === correctIdx;
-      feedbackHtml = `
-        <div class="explain-box ${isRight ? "is-right" : "is-wrong"}">
-          <div class="explain-head">
-            <span>${isRight ? "Chính xác!" : `Sai — Đáp án đúng: ${keys[correctIdx]}`}</span>
-            <span style="font-size:0.75rem;opacity:0.85;">Thuộc ${getRecord(q.id).mastery}%</span>
-          </div>
-          <div class="explain-body">${escapeHtml(q.explain)}</div>
-        </div>`;
+      explainClass = isRight ? "is-right" : "is-wrong";
+      explainInner = `
+        <div class="explain-head">
+          <span>${isRight ? "Chính xác!" : `Sai — Đáp án đúng: ${keys[correctIdx]}`}</span>
+          <span style="font-size:0.75rem;opacity:0.85;">Thuộc ${getRecord(q.id).mastery}%</span>
+        </div>
+        <div class="explain-body">${escapeHtml(q.explain)}</div>`;
     }
 
     ws.innerHTML = `
-      <div class="card">
+      <div class="card quiz-main-card">
         <div class="q-meta">
           <div class="badges">
             <span class="badge b-ch">${ch.code}</span>
@@ -302,18 +315,15 @@
         <div class="q-topic">${escapeHtml(q.topic)}</div>
         <p class="q-text">${escapeHtml(q.q)}</p>
         <div class="options">${optsHtml}</div>
-        ${feedbackHtml}
-        <div class="card-footer">
-          ${!answered ? `<button class="btn-secondary" id="btnSkip">Bỏ qua</button>` : ""}
-          ${answered ? `<button class="btn-primary" id="btnNext">Câu tiếp theo →</button>` : ""}
-        </div>
+      </div>
+      <div class="quiz-explain-zone ${explainClass}" aria-live="polite">${explainInner}</div>
+      <div class="quiz-action-bar">
+        ${answered ? `<button class="btn-primary" id="btnNext">Câu tiếp theo →</button>` : ""}
       </div>`;
 
     ws.querySelectorAll(".opt-btn").forEach(btn => {
       btn.addEventListener("click", () => chooseOption(Number(btn.dataset.idx)));
     });
-    const btnSkip = document.getElementById("btnSkip");
-    if (btnSkip) btnSkip.onclick = () => loadNextCard();
     const btnNext = document.getElementById("btnNext");
     if (btnNext) btnNext.onclick = () => loadNextCard();
   }
@@ -502,6 +512,7 @@
   }
 
   function renderWorkspace() {
+    syncLayoutLock();
     if (SESSION.mode === "exam") renderExamView();
     else if (SESSION.mode === "browse") renderBrowseView();
     else renderPracticeCard();

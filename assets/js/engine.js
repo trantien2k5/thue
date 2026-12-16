@@ -164,15 +164,15 @@
 
       const fluencyBonus = isGuess ? 0 : elapsedMs <= expMs ? 8 : isSlow ? 2 : 5;
       const gain = (isGuess ? 14 : 26) + fluencyBonus + (r.streak > 1 ? 10 : 0);
-      r.mastery = Math.min(100, Math.max(r.mastery + gain, isGuess ? 35 : 48));
+      r.mastery = Math.min(100, Math.max(r.mastery + gain, isGuess ? 35 : 56));
 
-      // Turn-based spacing for continuous grinding (8 -> 18 -> 35 -> 65 -> 110 turns)
+      // Turn-based spacing for continuous grinding (36 -> 72 -> 144 -> 220 turns)
       const prevGap = r.gapTurns || 0;
-      let nextGap = 8;
-      if (prevGap === 0) nextGap = isGuess ? 5 : isSlow ? 6 : 9;
-      else if (prevGap < 15) nextGap = isSlow ? 12 : 18;
-      else if (prevGap < 32) nextGap = Math.round(prevGap * (isSlow ? 1.5 : 1.9));
-      else nextGap = Math.min(120, Math.round(prevGap * 1.8));
+      let nextGap = 36;
+      if (prevGap === 0) nextGap = isGuess ? 10 : isSlow ? 18 : 36;
+      else if (prevGap < 40) nextGap = isSlow ? 45 : 72;
+      else if (prevGap < 80) nextGap = Math.round(prevGap * (isSlow ? 1.7 : 2.0));
+      else nextGap = Math.min(220, Math.round(prevGap * 1.8));
 
       r.gapTurns = nextGap;
       r.dueTurn = turn + nextGap;
@@ -199,8 +199,10 @@
 
       if (Array.isArray(requeueQueue)) {
         const exists = requeueQueue.find(x => x.id === q.id);
-        if (!exists) requeueQueue.push({ id: q.id, countdown: 3 });
-        else exists.countdown = 3;
+        // Back off slightly (3 -> 5 turns) if missed repeatedly so it doesn't feel nagging
+        const nextDelay = r.attempts >= 2 ? 5 : 3;
+        if (!exists) requeueQueue.push({ id: q.id, countdown: nextDelay });
+        else exists.countdown = nextDelay;
       }
     }
 
@@ -221,21 +223,29 @@
     const turn = STATE.turnCount || 0;
     const poolIds = new Set(pool.map(q => q.id));
 
+    // Advance short-term requeue countdowns on every smart turn
+    session.requeueQueue.forEach(item => {
+      item.countdown -= 1;
+    });
+
     // 1. Flow Shield (anti-tilt): after >= 2 consecutive mistakes, serve 1 confidence-builder Mức 1-2
+    // Prefer unseen Mức 1-2 first so Flow Shield both restores confidence AND advances syllabus coverage
     if ((session.wrongStreak || 0) >= 2 && session.levelFilter === "auto") {
       const recentSet = new Set(session.recentIds.slice(-6));
       const easyPool = pool.filter(q => q.level <= 2 && !recentSet.has(q.id));
       if (easyPool.length) {
-        easyPool.sort((a, b) => getRecord(b.id).mastery - getRecord(a.id).mastery);
+        easyPool.sort((a, b) => {
+          const ra = getRecord(a.id);
+          const rb = getRecord(b.id);
+          if ((ra.attempts === 0) !== (rb.attempts === 0)) return ra.attempts === 0 ? -1 : 1;
+          return rb.mastery - ra.mastery;
+        });
         session.wrongStreak = 0;
         return { q: easyPool[0], reason: "Nhịp lấy lại tự tin" };
       }
     }
 
     // 2. Short-term mistake reinforcement (3 turns after missing)
-    session.requeueQueue.forEach(item => {
-      item.countdown -= 1;
-    });
     const dueRequeue = session.requeueQueue.find(item => item.countdown <= 0 && poolIds.has(item.id));
     if (dueRequeue) {
       session.requeueQueue = session.requeueQueue.filter(x => x.id !== dueRequeue.id);
@@ -243,7 +253,9 @@
       if (q) return { q, reason: "Nhắc lại câu vừa sai" };
     }
 
-    const recentLimit = Math.min(10, Math.max(1, pool.length - 1));
+    const recentLimit = pool.length <= 12
+      ? Math.max(1, Math.floor(pool.length * 0.55))
+      : Math.min(10, pool.length - 1);
     const recentSet = new Set(session.recentIds.slice(-recentLimit));
     let candidates = pool.filter(q => !recentSet.has(q.id));
     if (!candidates.length) candidates = pool;
@@ -264,21 +276,21 @@
       const weakConcept = getTopWeakConcept(q);
       const conceptBoost = weakConcept.weight > 0 ? Math.min(38, weakConcept.weight * 14) : 0;
 
-      // Elo Flow Match: closer to targetBeta (slightly above current theta) gets higher score
+      // Elo Flow Match: closer to targetBeta gets higher score (always leaves baseline room for unseen coverage)
       const eloDist = Math.abs(q.level - targetBeta);
-      const eloScore = Math.max(0, 32 - eloDist * 13);
+      const eloScore = Math.max(0, 26 - eloDist * 9);
 
       // Interleaving diversity penalty when studying across all chapters
       let diversityPenalty = 0;
       if (session.chapter === 0 && lastQ && q.chapter === lastQ.chapter) {
-        diversityPenalty += 16;
+        diversityPenalty += 14;
       }
       if (lastQ && prevQ && q.level === lastQ.level && q.level === prevQ.level) {
-        diversityPenalty += 10;
+        diversityPenalty += 8;
       }
 
       if (r.attempts === 0) {
-        score = 68 + (session.levelFilter === "auto" ? eloScore : 20) + conceptBoost;
+        score = 96 + (session.levelFilter === "auto" ? eloScore * 0.75 : 16) + conceptBoost;
         if (weakConcept.weight >= 1.0) {
           reason = `Luyện cùng bẫy: ${weakConcept.tag}`;
         } else if (q.level >= 3) {
@@ -286,16 +298,23 @@
         } else {
           reason = `Vùng năng lực (θ=${adaptive.theta.toFixed(1)})`;
         }
-      } else if (r.lastResult === false || r.mastery < 50) {
+      } else if (r.lastResult === false || (r.mastery < 50 && turn >= r.dueTurn)) {
         const turnsSince = Math.max(1, turn - (r.lastAnsweredTurn || 0));
-        score = 108 + (55 - r.mastery) + Math.min(20, turnsSince * 1.5) + conceptBoost * 0.4;
+        score = 118 + (55 - r.mastery) + Math.min(20, turnsSince * 1.2) + conceptBoost * 0.4;
         reason = "Củng cố câu yếu";
       } else if (r.dueTurn > 0 && turn >= r.dueTurn) {
-        const overdueTurns = Math.min(40, turn - r.dueTurn);
-        score = 92 + overdueTurns * 0.8 + (100 - r.mastery) * 0.35 + conceptBoost * 0.5;
-        reason = `Đến lượt ôn lại (${r.gapTurns} câu trước)`;
+        const overdueTurns = Math.min(45, turn - r.dueTurn);
+        if (r.mastery >= 85) {
+          // Already well-mastered: low review urgency so unseen syllabus questions keep advancing
+          score = 52 + overdueTurns * 0.45 + conceptBoost * 0.3;
+          reason = `Ôn giữ nhớ (${r.gapTurns} câu trước)`;
+        } else {
+          // Still consolidating (50..84%): smoothly interleaves reviews without starving unseen syllabus questions
+          score = 70 + Math.min(22, overdueTurns * 0.45) + (85 - r.mastery) * 0.22 + conceptBoost * 0.25;
+          reason = `Đến lượt ôn lại (${r.gapTurns} câu trước)`;
+        }
       } else {
-        score = Math.max(5, 42 - r.mastery * 0.35) + eloScore * 0.4 + conceptBoost * 0.5;
+        score = Math.max(4, 38 - r.mastery * 0.32) + eloScore * 0.3 + conceptBoost * 0.4;
         reason = weakConcept.weight >= 1.0 ? `Củng cố: ${weakConcept.tag}` : "Ôn mở rộng";
       }
 
@@ -316,9 +335,16 @@
     if (!pool.length) return null;
 
     const { getRecord } = TAX_APP.Storage;
-    let idx = pool.findIndex(
-      q => getRecord(q.id).mastery < 70 && !session.recentIds.slice(-3).includes(q.id)
-    );
+    const recentWindow = Math.min(4, Math.max(1, pool.length - 1));
+    const recentSlice = session.recentIds.slice(-recentWindow);
+    let idx = pool.findIndex(q => getRecord(q.id).mastery < 70 && !recentSlice.includes(q.id));
+    if (idx === -1) {
+      const lastId = session.recentIds[session.recentIds.length - 1];
+      idx = pool.findIndex(q => getRecord(q.id).mastery < 70 && q.id !== lastId);
+    }
+    if (idx === -1) {
+      idx = pool.findIndex(q => getRecord(q.id).mastery < 70);
+    }
     if (idx === -1) {
       idx = session.ladderIndex % pool.length;
       session.ladderIndex += 1;
