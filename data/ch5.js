@@ -481,6 +481,126 @@
     ],
     "answer": 0,
     "explain": "1) Mức dự phòng giảm giá HTK đúng = Giá gốc - Giá trị thuần có thể thực hiện được = 2.000 - 1.750 = 250 triệu (kế toán trích 400 triệu → loại 150 triệu vượt mức). Chi phí được trừ = 15.000 + 250 = 15.250 triệu. 2) Khoản nợ phải trả không xác định được chủ nợ 150 triệu phải tính vào Thu nhập khác. 3) TNTT = 20.000 - 15.250 + 150 = 4.900 triệu. Thuế TNDN = 4.900 x 20% = 980 triệu đồng."
+  },
+  {
+    "id": "C5_33",
+    "chapter": 5,
+    "level": 1,
+    "topic": "3 đặc điểm cơ bản của thuế TNDN",
+    "q": "Theo mục 1.2 Chương 5, đâu là 3 đặc điểm cơ bản của thuế Thu nhập doanh nghiệp?",
+    "options": [
+      "Đánh vào thu nhập của tổ chức/pháp nhân kinh doanh (thường coi như thuế đánh vào vốn); Phụ thuộc kết quả kinh doanh; Có nhiều chính sách ưu đãi vì mục tiêu kinh tế - xã hội",
+      "Thu theo tỷ lệ % trên doanh thu bất kể lỗ hay lãi; Chỉ đánh vào hộ cá thể; Không có ưu đãi",
+      "Là thuế gián thu; Chỉ thu 1 lần ở khâu nhập khẩu; Không cho phép chuyển lỗ",
+      "Áp dụng biểu thuế lũy tiến 5 bậc như thuế TNCN"
+    ],
+    "answer": 0,
+    "explain": "Trang 5 Chương 5 nêu 3 đặc điểm của thuế TNDN: (1) Đánh vào thu nhập của tổ chức/pháp nhân; (2) Phụ thuộc kết quả kinh doanh; (3) Gắn với chính sách ưu đãi vì mục tiêu KT-XH."
+  },
+  {
+    "id": "C5_34",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Khái niệm Cơ sở thường trú (CSTT) của doanh nghiệp nước ngoài",
+    "q": "Theo mục 2.3 (trang 9 Chương 5), 'Cơ sở thường trú của doanh nghiệp nước ngoài' là gì?",
+    "options": [
+      "Cơ sở sản xuất, kinh doanh mà thông qua cơ sở này, doanh nghiệp nước ngoài tiến hành một phần hoặc toàn bộ hoạt động sản xuất, kinh doanh tại Việt Nam",
+      "Bất kỳ khách hàng cá nhân nào mua hàng trực tuyến từ nước ngoài",
+      "Website bán hàng đặt máy chủ ở nước ngoài và không có người đại diện tại Việt Nam",
+      "Cơ quan hải quan tại cửa khẩu nơi hàng hóa đi qua"
+    ],
+    "answer": 0,
+    "explain": "Trang 9 Chương 5: Cơ sở thường trú của DN nước ngoài là cơ sở SXKD mà thông qua đó DN nước ngoài tiến hành một phần hoặc toàn bộ hoạt động SXKD tại Việt Nam."
+  },
+  {
+    "id": "C5_35",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Thu nhập miễn thuế TNDN lĩnh vực nông nghiệp & xã hội hóa",
+    "q": "Khoản thu nhập nào sau đây được MIỄN thuế TNDN theo mục 3 Chương 5 (Luật 67/2025/QH15)?",
+    "options": [
+      "Thu nhập từ đánh bắt hải sản, làm muối; dịch vụ kỹ thuật trực tiếp phục vụ nông nghiệp; phần thu nhập không chia của cơ sở xã hội hóa giáo dục, y tế để lại đầu tư phát triển",
+      "Thu nhập từ kinh doanh bất động sản cao cấp tại thành phố trực thuộc Trung ương",
+      "Thu nhập từ cho thuê văn phòng thương mại của doanh nghiệp tư nhân",
+      "Tiền phạt vi phạm hợp đồng thu được từ đối tác thương mại"
+    ],
+    "answer": 0,
+    "explain": "Khoản 1, 2, 3, 12 mục 3 Chương 5: Miễn thuế cho đánh bắt hải sản, muối, nông lâm thủy sản ở địa bàn ĐBKK, HTX nông nghiệp địa bàn khó khăn/ĐBKK, dịch vụ kỹ thuật trực tiếp phục vụ nông nghiệp, và phần thu nhập không chia của cơ sở xã hội hóa giáo dục-y tế."
+  },
+  {
+    "id": "C5_36",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Thu nhập miễn thuế của đơn vị sự nghiệp công lập & nhiệm vụ Nhà nước giao",
+    "q": "Theo khoản 11 và 14 mục 3 Chương 5 (Luật 67/2025/QH15), tổ chức nào được miễn thuế TNDN đối với phần thu nhập thực hiện nhiệm vụ Nhà nước giao hoặc dịch vụ công thiết yếu?",
+    "options": [
+      "Ngân hàng Phát triển VN, Ngân hàng Chính sách xã hội, VAMC (quản lý tài sản TCTD), quỹ tài chính NN không vì lợi nhuận và đơn vị sự nghiệp công lập cung cấp dịch vụ sự nghiệp công cơ bản, thiết yếu",
+      "Tất cả các ngân hàng thương mại cổ phần tư nhân trên toàn quốc",
+      "Mọi công ty chứng khoán và quỹ đầu tư tư nhân",
+      "Doanh nghiệp FDI kinh doanh thương mại điện tử xuyên biên giới"
+    ],
+    "answer": 0,
+    "explain": "Trang 17–20 Chương 5 quy định miễn thuế TNDN cho NHPT, NHCSXH, VAMC, các quỹ tài chính NN hoạt động không vì lợi nhuận và ĐVSN công lập cung cấp DV sự nghiệp công cơ bản thiết yếu hoặc ở địa bàn ĐBKK."
+  },
+  {
+    "id": "C5_37",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Các khoản chi được trừ đặc thù cho quốc phòng, đoàn thể, đào tạo nghề, HIV",
+    "q": "Khoản chi thực tế phát sinh nào sau đây ĐƯỢC tính vào chi phí được trừ theo mục 4b Chương 5?",
+    "options": [
+      "Chi giáo dục quốc phòng an ninh/dân quân tự vệ; hỗ trợ hoạt động tổ chức Đảng/đoàn thể trong DN; đào tạo nghề cho người lao động; phòng chống HIV/AIDS nơi làm việc",
+      "Chi phí mua quà biếu tặng cho cá nhân không phục vụ SXKD và không có chứng từ",
+      "Tiền nộp phạt vi phạm hành chính về giao thông và thuế",
+      "Chi đầu tư xây dựng cơ bản hình thành tài sản cố định đưa thẳng vào chi phí trong kỳ"
+    ],
+    "answer": 0,
+    "explain": "Điểm b1–b4 (trang 26–27 Chương 5): Các khoản chi cho nhiệm vụ QP-AN/dân quân tự vệ, hỗ trợ tổ chức Đảng/chính trị-xã hội trong DN, đào tạo nghề cho NLĐ và phòng chống HIV/AIDS nơi làm việc đều được tính vào chi phí được trừ."
+  },
+  {
+    "id": "C5_38",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Xử lý tổn thất do thiên tai, dịch bệnh không được bồi thường",
+    "q": "Phần giá trị tổn thất do thiên tai, dịch bệnh và trường hợp bất khả kháng khác KHÔNG được cơ quan bảo hiểm hoặc tổ chức bồi thường được xử lý thế nào khi tính thuế TNDN?",
+    "options": [
+      "Được tính vào chi phí được trừ khi xác định thu nhập chịu thuế TNDN",
+      "Bị loại khỏi chi phí được trừ và phải nộp phạt thêm",
+      "Phải trừ trực tiếp vào vốn điều lệ của doanh nghiệp",
+      "Chỉ được trừ 30% giá trị tổn thất thực tế"
+    ],
+    "answer": 0,
+    "explain": "Điểm b7 (trang 29 Chương 5): Phần giá trị tổn thất do thiên tai, dịch bệnh và trường hợp bất khả kháng khác không được bồi thường là khoản chi phí được trừ."
+  },
+  {
+    "id": "C5_39",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Khung thời gian trích khấu hao các loại TSCĐ (TT45/2013/TT-BTC)",
+    "q": "Theo bảng khung thời gian trích khấu hao TSCĐ mới (trang 36 Chương 5), khung thời gian trích khấu hao của 'Nhà cửa loại kiên cố' và 'Phương tiện vận tải đường bộ' lần lượt là:",
+    "options": [
+      "Nhà cửa kiên cố: 25 – 50 năm; Phương tiện vận tải đường bộ: 6 – 10 năm",
+      "Nhà cửa kiên cố: 5 – 10 năm; Phương tiện vận tải đường bộ: 25 – 50 năm",
+      "Nhà cửa kiên cố: 3 – 8 năm; Phương tiện vận tải đường bộ: 1 – 3 năm",
+      "Cả hai đều có khung khấu hao cố định 15 năm"
+    ],
+    "answer": 0,
+    "explain": "Bảng trang 36 Chương 5 (Phụ lục 1 TT45/2013/TT-BTC): Nhà cửa kiên cố 25–50 năm; Máy móc động lực 6–15 năm; Máy móc công tác 5–12 năm; Thiết bị điện tử/máy vi tính 3–8 năm; Phương tiện vận tải đường bộ 6–10 năm; Dụng cụ quản lý 3–10 năm."
+  },
+  {
+    "id": "C5_40",
+    "chapter": 5,
+    "level": 1,
+    "topic": "Các khoản thu nhập khác phổ biến (tiền gửi, ngoại tệ, bỏ sót năm trước)",
+    "q": "Khoản thu nào sau đây phải kê khai vào 'Thu nhập khác' để tính thuế TNDN (trang 42–44 Chương 5)?",
+    "options": [
+      "Lãi tiền gửi ngân hàng, lãi cho vay vốn; thu nhập từ bán ngoại tệ; thu nhập SXKD của những năm trước bị bỏ sót phát hiện ra",
+      "Thuế GTGT đầu ra thu hộ Nhà nước của doanh nghiệp nộp theo phương pháp khấu trừ",
+      "Tiền ký quỹ, đặt cọc nhận lại nguyên vẹn khi kết thúc hợp đồng",
+      "Khoản vốn chủ sở hữu góp thêm trong năm"
+    ],
+    "answer": 0,
+    "explain": "Trang 42–44 Chương 5: Thu nhập khác bao gồm lãi tiền gửi/cho vay, bán ngoại tệ, cho thuê tài sản, thanh lý/chuyển nhượng tài sản/vốn/BĐS, nợ khó đòi đã xóa nay đòi được, thu nhập năm trước bỏ sót, tiền phạt/bồi thường thu được, phế liệu."
   }
 ]);
 })(window);

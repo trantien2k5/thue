@@ -451,6 +451,156 @@
     ],
     "answer": 0,
     "explain": "Điều 1–2 Luật 108/2025/QH15 quy định rõ người nộp thuế bao gồm tổ chức, cá nhân nước ngoài kinh doanh trên nền tảng số, TMĐT có thu nhập phát sinh tại Việt Nam; và ở cấp TW có Chi cục Thuế thương mại điện tử chuyên trách."
+  },
+  {
+    "id": "C1_31",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Khái niệm đầy đủ về Thuế theo luật",
+    "q": "Theo định nghĩa trong Chương 1 (mục 1.2.1), thuế là gì?",
+    "options": [
+      "Một khoản nộp ngân sách nhà nước bắt buộc của tổ chức, hộ gia đình, hộ kinh doanh, cá nhân theo quy định của các luật thuế",
+      "Một khoản phí dịch vụ hành chính tự nguyện đóng khi có nhu cầu sử dụng dịch vụ công",
+      "Khoản đóng góp vào quỹ phúc lợi nội bộ của doanh nghiệp",
+      "Khoản vay bắt buộc của Nhà nước và sẽ hoàn trả kèm lãi suất sau 5 năm"
+    ],
+    "answer": 0,
+    "explain": "Trang 8 Chương 1 định nghĩa nguyên văn: Thuế là một khoản nộp ngân sách nhà nước bắt buộc của tổ chức, hộ gia đình, hộ kinh doanh, cá nhân theo quy định của các luật thuế."
+  },
+  {
+    "id": "C1_32",
+    "chapter": 1,
+    "level": 1,
+    "topic": "5 vai trò của thuế trong nền kinh tế",
+    "q": "Nội dung nào sau đây KHÔNG phải là vai trò của thuế được nêu trong Chương 1 (mục 1.2.3)?",
+    "options": [
+      "Đảm bảo lợi nhuận cố định cho mọi doanh nghiệp tư nhân",
+      "Nguồn thu quan trọng của ngân sách nhà nước và chi cho hoạt động quản lý nhà nước, phục vụ cộng đồng",
+      "Công cụ điều tiết vĩ mô nền kinh tế và phân phối lại thu nhập",
+      "Định hướng tiêu dùng"
+    ],
+    "answer": 0,
+    "explain": "Mục 1.2.3 (trang 13) liệt kê 5 vai trò của thuế: nguồn thu quan trọng NSNN; chi cho quản lý NN & cộng đồng; điều tiết vĩ mô; phân phối lại thu nhập; định hướng tiêu dùng."
+  },
+  {
+    "id": "C1_33",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Chi tiết thuế thân và thuế điền thời nhà Trần",
+    "q": "Theo sử sách thời nhà Trần (mục 1.1.2), thuế thân và thuế điền được quy định căn bản như thế nào?",
+    "options": [
+      "Thuế thân tính theo diện tích ruộng bằng quan tiền (ai không có ruộng không phải đóng); thuế điền đóng bằng thóc (100 thăng thóc/mẫu ruộng tư)",
+      "Thuế thân thu bằng thóc, thuế điền thu bằng bạc nén",
+      "Mọi người dân không phân biệt có ruộng hay không đều phải nộp 10 quan tiền mỗi năm",
+      "Thuế điền chỉ đánh vào đất ở đô thị, miễn hoàn toàn cho ruộng tư"
+    ],
+    "answer": 0,
+    "explain": "Trang 4 Chương 1: Thời nhà Trần, thuế thân phụ thuộc diện tích ruộng (1–2 mẫu đóng 1 quan, 4 mẫu 2 quan, >=5 mẫu 3 quan, không có ruộng không đóng); thuế điền thu 100 thăng thóc/1 mẫu ruộng tư."
+  },
+  {
+    "id": "C1_34",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Giai đoạn thứ nhất và thứ ba lịch sử thuế thế giới",
+    "q": "Trong lịch sử phát triển thuế trên thế giới (mục 1.1.1), giai đoạn thứ nhất (từ thế giới cổ đại đến thế kỷ XVI) có đặc trưng gì?",
+    "options": [
+      "Hình thành các loại thuế sơ khai và nhà nước chưa có bộ máy thu thuế hoàn chỉnh",
+      "Đã hoàn thiện toàn bộ hệ thống thuế và các đạo luật thuế hiện đại",
+      "Áp dụng rộng rãi hóa đơn điện tử và thuế tối thiểu toàn cầu",
+      "Áp dụng phương pháp đấu giá quyền thu thuế ở hầu hết các nước châu Á"
+    ],
+    "answer": 0,
+    "explain": "Mục 1.1.1 (trang 3): Giai đoạn 1 (cổ đại – TK XVI) đặc trưng bởi thuế sơ khai, chưa có bộ máy thu hoàn chỉnh; Giai đoạn 2 (TK XVI – đầu TK XIX) đấu giá quyền thu; Giai đoạn 3 (TK XIX – nay) hoàn chỉnh hệ thống luật & bộ máy thu."
+  },
+  {
+    "id": "C1_35",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Hệ thống thuế Việt Nam giai đoạn 1975–1980 và từ 1990",
+    "q": "Giai đoạn nào ở Việt Nam đánh dấu sự ra đời của hệ thống chính sách thuế và hệ thống quản lý thuế hoàn chỉnh nhất từ trước đến nay?",
+    "options": [
+      "Giai đoạn từ năm 1990 đến nay (gắn với công cuộc đổi mới và mở cửa nền kinh tế)",
+      "Giai đoạn 1975–1980",
+      "Giai đoạn 1980–1990",
+      "Giai đoạn 1945–1954"
+    ],
+    "answer": 0,
+    "explain": "Trang 7 Chương 1: Đến năm 1990, hệ thống thuế mới gồm hệ thống chính sách thuế và hệ thống quản lý thuế hình thành, đặc trưng bởi sự hoàn chỉnh nhất từ trước đến nay."
+  },
+  {
+    "id": "C1_36",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Ba chức năng cơ bản của thuế",
+    "q": "Theo mục 1.5 Chương 1, thuế thực hiện ba chức năng cơ bản nào?",
+    "options": [
+      "Đảm bảo nguồn thu cho NSNN; Phân phối và phân phối lại; Điều tiết nền kinh tế",
+      "Cấp tín dụng; Bảo hiểm xã hội; Điều hành tỷ giá",
+      "In tiền; Kiểm soát lạm phát trực tiếp; Ấn định giá bán lẻ",
+      "Bảo hộ độc quyền doanh nghiệp nhà nước; Cưỡng chế hợp đồng dân sự; Thu phí lệ phí"
+    ],
+    "answer": 0,
+    "explain": "Trang 21–23 Chương 1 trình bày 3 chức năng của thuế: (1) Đảm bảo nguồn thu cho NSNN, (2) Phân phối và phân phối lại, (3) Điều tiết nền kinh tế (tổng cầu, tiền lương, mua sắm)."
+  },
+  {
+    "id": "C1_37",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Khái niệm Cơ sở thuế (Tax base)",
+    "q": "Trong các yếu tố của một luật thuế (mục 1.6e), 'Cơ sở thuế' (căn cứ tính thuế) cho biết điều gì?",
+    "options": [
+      "Thuế được tính trên cái gì (ví dụ: thu nhập chịu thuế, giá bán chưa GTGT)",
+      "Tên gọi hành chính của cơ quan thu thuế",
+      "Thời hạn cuối cùng phải nộp hồ sơ quyết toán",
+      "Mức tiền phạt khi doanh nghiệp nộp chậm tờ khai"
+    ],
+    "answer": 0,
+    "explain": "Mục 1.6e (trang 26): Cơ sở thuế (tax base) cho biết thuế được tính trên cái gì (VD: cơ sở thuế TNDN là tổng thu nhập chịu thuế trong kỳ)."
+  },
+  {
+    "id": "C1_38",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Cấu trúc tổng thể Luật Quản lý thuế 108/2025/QH15",
+    "q": "Luật Quản lý thuế số 108/2025/QH15 được Quốc hội khóa XV thông qua ngày 10/12/2025 có cấu trúc gồm bao nhiêu chương và bao nhiêu điều?",
+    "options": [
+      "9 chương và 53 điều",
+      "15 chương và 152 điều",
+      "7 chương và 40 điều",
+      "12 chương và 95 điều"
+    ],
+    "answer": 0,
+    "explain": "Trang 32 Chương 1: Luật Quản lý thuế số 108/2025/QH15 gồm 9 chương, 53 điều, thay thế Luật 38/2019/QH14 và có hiệu lực từ 01/07/2026."
+  },
+  {
+    "id": "C1_39",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Chứng từ điện tử theo Điều 27 Luật 108/2025/QH15",
+    "q": "Theo Điều 27 Luật Quản lý thuế số 108/2025/QH15, chứng từ điện tử là gì?",
+    "options": [
+      "Chứng từ khấu trừ thuế, thu thuế, phí, lệ phí ở dạng dữ liệu điện tử do cơ quan quản lý thuế hoặc tổ chức khấu trừ thuế cấp cho người nộp thuế",
+      "Bản scan PDF từ biên lai viết tay để lưu nội bộ",
+      "Hợp đồng mua bán hàng hóa giữa hai doanh nghiệp",
+      "Thông báo nộp tiền điện nước hàng tháng"
+    ],
+    "answer": 0,
+    "explain": "Trang 37 Chương 1: Chứng từ điện tử (Điều 27) là chứng từ khấu trừ thuế, thu thuế, phí, lệ phí ở dạng dữ liệu điện tử do cơ quan quản lý thuế hoặc tổ chức khấu trừ thuế cấp cho NNT."
+  },
+  {
+    "id": "C1_40",
+    "chapter": 1,
+    "level": 1,
+    "topic": "Các chức năng quản lý thuế cốt lõi (Điều 10–25 Luật 108/2025)",
+    "q": "Nội dung nào sau đây thuộc 8 chức năng quản lý thuế cốt lõi quy định tại Chương II (Điều 10–25) Luật Quản lý thuế 108/2025/QH15?",
+    "options": [
+      "Đăng ký thuế/MST; Khai-tính-khấu trừ thuế; Nộp-gia hạn; Hoàn thuế; Miễn-giảm-không thu; Khoanh nợ-xóa nợ; Kiểm tra thuế; Ấn định thuế",
+      "Cấp giấy phép kinh doanh thương mại điện tử và định giá chứng khoán",
+      "Quản lý tỷ giá hối đoái và lãi suất cho vay thương mại",
+      "Thanh tra lao động và cấp sổ bảo hiểm xã hội"
+    ],
+    "answer": 0,
+    "explain": "Trang 35 Chương 1 liệt kê đủ 8 chức năng quản lý thuế cốt lõi tại Điều 10–25 Luật 108/2025/QH15."
   }
 ]);
 })(window);

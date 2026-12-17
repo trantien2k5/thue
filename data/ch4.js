@@ -511,6 +511,96 @@
     ],
     "answer": 0,
     "explain": "Trang 49 Chương 4: Giá tính thuế GTGT đối với kinh doanh casino, trò chơi điện tử có thưởng, đặt cược = Số tiền thu được - Tiền đã đổi trả cho khách không dùng hết - Tiền trả thưởng cho khách = 1.500 - 200 - 300 = 1.000 triệu đồng."
+  },
+  {
+    "id": "C4_35",
+    "chapter": 4,
+    "level": 1,
+    "topic": "4 đặc điểm cơ bản của thuế GTGT",
+    "q": "Theo mục 1.1 Chương 4, đặc điểm nào sau đây ĐÚNG về đối tượng và phạm vi của thuế GTGT?",
+    "options": [
+      "Đối tượng chịu thuế là hàng hóa được tiêu dùng, dịch vụ được sử dụng trên lãnh thổ Việt Nam; phạm vi tác động rộng và phát sinh ở mỗi khâu kinh doanh",
+      "Chỉ đánh một lần duy nhất ở khâu sản xuất đầu tiên",
+      "Đánh vào hàng hóa sản xuất tại Việt Nam dù đã xuất khẩu và tiêu dùng hoàn toàn ở nước ngoài",
+      "Là loại thuế trực thu không thể hiện trên hóa đơn bán hàng"
+    ],
+    "answer": 0,
+    "explain": "Trang 5 Chương 4 nêu 4 đặc điểm của thuế GTGT: tiêu dùng trên lãnh thổ VN; căn cứ là giá trị tăng thêm; phạm vi rộng; phát sinh ở mỗi khâu từ SX, lưu thông đến tiêu dùng."
+  },
+  {
+    "id": "C4_36",
+    "chapter": 4,
+    "level": 1,
+    "topic": "Muối, nông sản sơ chế, tưới tiêu, nhà ở công thuộc diện không chịu thuế GTGT",
+    "q": "Mặt hàng hoặc dịch vụ nào sau đây thuộc đối tượng KHÔNG chịu thuế GTGT (mục 1.5 Chương 4)?",
+    "options": [
+      "Sản phẩm muối (NaCl); nhà ở thuộc tài sản công do Nhà nước bán cho người đang thuê; dịch vụ tưới tiêu, cày bừa, thu hoạch nông nghiệp",
+      "Nước giải khát có đường đóng chai bán trong siêu thị",
+      "Dịch vụ bảo trì hệ thống máy lạnh tại cao ốc văn phòng",
+      "Quần áo may sẵn sản xuất bán trong nước"
+    ],
+    "answer": 0,
+    "explain": "Trang 12–13 Chương 4 (khoản 1–6): Nông sản/thủy sản tự SX chưa chế biến hoặc sơ chế thông thường; giống; thức ăn chăn nuôi/thủy sản; muối NaCl; nhà ở công bán cho người đang thuê; tưới tiêu cày bừa thu hoạch thuộc diện KHÔNG chịu thuế GTGT."
+  },
+  {
+    "id": "C4_37",
+    "chapter": 4,
+    "level": 1,
+    "topic": "Báo chí, sách giáo khoa, tiền, phát sóng NSNN không chịu thuế GTGT",
+    "q": "Hoạt động xuất bản, nhập khẩu, phát hành nào sau đây thuộc đối tượng KHÔNG chịu thuế GTGT?",
+    "options": [
+      "Báo, tạp chí, bản tin, sách giáo khoa, giáo trình, sách chính trị, văn bản pháp luật, sách khoa học-kỹ thuật; tiền và in tiền",
+      "Sách tiểu thuyết giải trí, truyện tranh giải trí và văn phòng phẩm",
+      "Dịch vụ quảng cáo thương mại trên truyền hình tư nhân",
+      "Giấy in bao bì carton công nghiệp"
+    ],
+    "answer": 0,
+    "explain": "Khoản 14–15 mục 1.5 (trang 17 Chương 4): Phát sóng bằng vốn NSNN; xuất bản/NK/phát hành báo, tạp chí, sách chính trị, SGK, giáo trình, sách văn bản pháp luật, KHKT, thông tin đối ngoại, chữ dân tộc thiểu số; tiền, in tiền đều KHÔNG chịu thuế GTGT."
+  },
+  {
+    "id": "C4_38",
+    "chapter": 4,
+    "level": 1,
+    "topic": "Nhóm hàng hóa dịch vụ áp dụng thuế suất GTGT 5%",
+    "q": "Mặt hàng hoặc dịch vụ nào sau đây thuộc diện áp dụng thuế suất GTGT 5% theo Điều 9 Luật Thuế GTGT 48/2024/QH15?",
+    "options": [
+      "Thiết bị y tế, thuốc chữa bệnh; đồ dùng giảng dạy và học tập (bảng, phấn, thước, com-pa); đồ chơi trẻ em; bán/cho thuê mua nhà ở xã hội",
+      "Dịch vụ ăn uống nhà hàng và khách sạn 5 sao",
+      "Xe ô tô con dưới 9 chỗ ngồi và mô tô trên 125 cm³",
+      "Dịch vụ chuyển quyền sử dụng đất ở"
+    ],
+    "answer": 0,
+    "explain": "Trang 55–58 Chương 4 liệt kê nhóm 5%: nước sạch SX/sinh hoạt; phân bón/thuốc BVTV; thiết bị y tế/thuốc; đồ dùng dạy học; đồ chơi trẻ em; sách chịu thuế; KHKT; nghệ thuật dân gian; nhà ở xã hội; tàu cá/máy nông nghiệp."
+  },
+  {
+    "id": "C4_39",
+    "chapter": 4,
+    "level": 1,
+    "topic": "Đối tượng áp dụng phương pháp khấu trừ vs phương pháp trực tiếp",
+    "q": "Theo mục 4 Chương 4, đối tượng nào KHÔNG được áp dụng phương pháp khấu trừ thuế GTGT (mà phải áp dụng phương pháp tính trực tiếp trên doanh thu)?",
+    "options": [
+      "Hộ, cá nhân sản xuất, kinh doanh (kể cả khi doanh thu trên 1 tỷ đồng)",
+      "Doanh nghiệp có doanh thu hằng năm từ 1 tỷ đồng trở lên thực hiện đầy đủ chế độ kế toán, hóa đơn",
+      "Hợp tác xã có doanh thu dưới 1 tỷ đồng nhưng tự nguyện đăng ký áp dụng phương pháp khấu trừ",
+      "Tổ chức nước ngoài thăm dò khai thác dầu khí do bên Việt Nam kê khai, nộp thay"
+    ],
+    "answer": 0,
+    "explain": "Trang 60 & 68 Chương 4: Phương pháp khấu trừ áp dụng cho cơ sở KD >= 1 tỷ hoặc tự nguyện (TRỪ hộ, cá nhân sản xuất kinh doanh). Hộ, cá nhân kinh doanh áp dụng phương pháp trực tiếp trên doanh thu (nếu vượt ngưỡng 1 tỷ)."
+  },
+  {
+    "id": "C4_40",
+    "chapter": 4,
+    "level": 1,
+    "topic": "Các trường hợp hoàn thuế GTGT khác (đầu tư, người nước ngoài, ODA, ngoại giao)",
+    "q": "Ngoài xuất khẩu và cơ sở chỉ sản xuất hàng 5%, trường hợp nào sau đây được hoàn thuế GTGT theo mục 5 Chương 4?",
+    "options": [
+      "Dự án đầu tư mới còn GTGT đầu vào chưa khấu trừ >= 300 triệu sau bù trừ; người nước ngoài mang hàng hóa mua tại VN khi xuất cảnh; dự án ODA không hoàn lại; đối tượng miễn trừ ngoại giao",
+      "Mọi doanh nghiệp thương mại cứ phát sinh thuế đầu vào lớn hơn đầu ra trong 1 tháng bất kỳ đều được hoàn ngay",
+      "Cá nhân trong nước đi du lịch nội địa mua hàng tại siêu thị",
+      "Cơ sở kinh doanh hàng hóa không chịu thuế GTGT"
+    ],
+    "answer": 0,
+    "explain": "Trang 75–80 Chương 4: Các trường hợp hoàn thuế GTGT gồm xuất khẩu (>=300 tr), dự án đầu tư (>=300 tr), cơ sở chỉ KD hàng 5% (>=300 tr sau 12 tháng/4 quý), người nước ngoài xuất cảnh, ODA không hoàn lại/viện trợ nhân đạo, miễn trừ ngoại giao và quyết định cơ quan thẩm quyền."
   }
 ]);
 })(window);

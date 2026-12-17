@@ -511,6 +511,96 @@
     ],
     "answer": 0,
     "explain": "(a) Cổ tức (đầu tư vốn): 100 tr x 5% = 5.000.000đ. (b) Lãi tiết kiệm ngân hàng: được MIỄN thuế = 0đ. (c) Tiền công vãng lai 10 tr (> 5 tr): khấu trừ 10% = 1.000.000đ. (d) Bản quyền 50 tr: 5% x phần vượt 20 tr = (50 - 20) tr x 5% = 1.500.000đ. Tổng cộng = 5.000.000 + 0 + 1.000.000 + 1.500.000 = 7.500.000 đồng."
+  },
+  {
+    "id": "C6_35",
+    "chapter": 6,
+    "level": 1,
+    "topic": "Các khoản tiền thưởng KHÔNG tính vào thu nhập chịu thuế TNCN",
+    "q": "Khoản tiền thưởng nào sau đây KHÔNG tính vào thu nhập chịu thuế TNCN theo mục 3 (trang 24–25 Chương 6)?",
+    "options": [
+      "Tiền thưởng kèm theo danh hiệu được Nhà nước phong tặng, giải thưởng quốc gia/quốc tế được NN thừa nhận, thưởng sáng chế/phát minh được công nhận và thưởng phát hiện khai báo vi phạm pháp luật",
+      "Tiền thưởng tháng lương thứ 13 và thưởng KPI cuối năm của công ty",
+      "Tiền thưởng bằng cổ phiếu (ESOP) cho nhân viên xuất sắc",
+      "Tiền thưởng doanh số bán hàng hàng quý"
+    ],
+    "answer": 0,
+    "explain": "Trang 24–25 Chương 6: 4 nhóm tiền thưởng không tính vào TNCT gồm: (1) danh hiệu NN phong tặng; (2) giải thưởng quốc gia/quốc tế được NN thừa nhận; (3) cải tiến kỹ thuật/sáng chế/phát minh được công nhận; (4) phát hiện, khai báo vi phạm PL."
+  },
+  {
+    "id": "C6_36",
+    "chapter": 6,
+    "level": 1,
+    "topic": "Phân loại thu nhập từ tiền lương, tiền công (thù lao, HĐQT, lợi ích)",
+    "q": "Khoản thu nhập nào sau đây được tính vào thu nhập chịu thuế từ TIỀN LƯƠNG, TIỀN CÔNG của người lao động (mục 2.2)?",
+    "options": [
+      "Tiền hoa hồng đại lý/môi giới, tiền nhuận bút, tiền giảng dạy, thù lao tham gia HĐQT/Ban kiểm soát, tiền nhà ở/điện nước do người sử dụng lao động trả hộ",
+      "Tiền trúng thưởng xổ số kiến thiết",
+      "Lợi nhuận từ việc bán mảnh đất thuộc quyền sử dụng cá nhân",
+      "Cổ tức chia từ cổ phần nắm giữ tại công ty đại chúng"
+    ],
+    "answer": 0,
+    "explain": "Trang 9–13 Chương 6: Thu nhập từ tiền lương, tiền công bao gồm tiền lương, thưởng, hoa hồng đại lý/môi giới, nhuận bút, giảng dạy, tham gia đề tài/dự án, thù lao HĐQT/BKS, và các lợi ích bằng tiền/không bằng tiền như nhà ở, điện nước, phí hội viên đích danh."
+  },
+  {
+    "id": "C6_37",
+    "chapter": 6,
+    "level": 1,
+    "topic": "Miễn thuế nhà ở duy nhất, lương hưu, học bổng, làm thêm giờ ban đêm",
+    "q": "Nhóm thu nhập nào sau đây thuộc diện ĐƯỢC MIỄN thuế thu nhập cá nhân (mục 4 Chương 6)?",
+    "options": [
+      "Chuyển nhượng nhà ở/đất ở duy nhất tại Việt Nam; tiền lương hưu do Quỹ BHXH chi trả; học bổng; phần tiền lương làm việc ban đêm, làm thêm giờ và trả cho những ngày không nghỉ phép",
+      "Tiền lương chính thức hàng tháng vượt trên 15,5 triệu đồng",
+      "Tiền hoa hồng môi giới bất động sản của cá nhân",
+      "Tiền trúng thưởng chương trình khuyến mại trị giá 100 triệu đồng"
+    ],
+    "answer": 0,
+    "explain": "Trang 30–35 Chương 6 liệt kê các khoản miễn thuế TNCN: nhà ở/đất ở duy nhất tại VN; lương hưu BHXH/hưu trí bổ sung; học bổng; bồi thường bảo hiểm/TNLĐ; tiền lương làm đêm, làm thêm giờ, những ngày không nghỉ phép."
+  },
+  {
+    "id": "C6_38",
+    "chapter": 6,
+    "level": 1,
+    "topic": "Thủ tục miễn/giảm thuế TNCN khi gặp thiên tai, hỏa hoạn, bệnh hiểm nghèo",
+    "q": "Cá nhân gặp khó khăn do thiên tai, hỏa hoạn, tai nạn, bệnh hiểm nghèo ảnh hưởng đến khả năng nộp thuế được xét giảm thuế TNCN ở mức nào (mục 5)?",
+    "options": [
+      "Tương ứng với mức độ thiệt hại (căn cứ số thuế phải nộp và tỷ lệ giữa mức thiệt hại trên tổng thu nhập trong năm), nhưng không vượt quá số thuế phải nộp",
+      "Được miễn 100% thuế TNCN trong 5 năm liên tiếp tiếp theo",
+      "Chỉ được giảm cố định tối đa 5 triệu đồng/năm",
+      "Không được xét giảm đối với thuế thu nhập cá nhân"
+    ],
+    "answer": 0,
+    "explain": "Trang 37 Chương 6: Mức giảm tương ứng mức độ thiệt hại trên tổng thu nhập năm, tối đa không vượt quá số thuế phải nộp (thực hiện sau khi kết thúc năm quyết toán thuế)."
+  },
+  {
+    "id": "C6_39",
+    "chapter": 6,
+    "level": 1,
+    "topic": "Nhóm người phụ thuộc khác không nơi nương tựa",
+    "q": "Ngoài con, vợ/chồng và cha mẹ, đối tượng nào sau đây có thể được tính là người phụ thuộc nếu không nơi nương tựa và người nộp thuế đang phải trực tiếp nuôi dưỡng?",
+    "options": [
+      "Anh/chị/em ruột; ông/bà nội ngoại; cô/dì/cậu/chú/bác ruột; cháu ruột (con của anh/chị/em ruột) của người nộp thuế",
+      "Bạn thân cùng thuê chung nhà trọ nhưng thất nghiệp",
+      "Hàng xóm cao tuổi sống cùng khu phố",
+      "Con đã tốt nghiệp đại học và đang đi làm hưởng lương 10 triệu đồng/tháng"
+    ],
+    "answer": 0,
+    "explain": "Trang 45 Chương 6 quy định nhóm cá nhân khác không nơi nương tựa mà NNT trực tiếp nuôi dưỡng gồm: anh chị em ruột; ông bà nội/ngoại; cô dì cậu chú bác ruột; cháu ruột (con của anh chị em ruột) và người nuôi dưỡng khác theo PL."
+  },
+  {
+    "id": "C6_40",
+    "chapter": 6,
+    "level": 1,
+    "topic": "Thời điểm tính thuế TNCN đối với BĐS, trúng thưởng, bản quyền, thừa kế",
+    "q": "Thời điểm xác định thu nhập tính thuế TNCN đối với thu nhập từ trúng thưởng và thu nhập từ thừa kế/quà tặng lần lượt là:",
+    "options": [
+      "Trúng thưởng: thời điểm tổ chức/cá nhân trả thưởng; Thừa kế/quà tặng: thời điểm làm thủ tục đăng ký quyền sở hữu, quyền sử dụng tài sản",
+      "Trúng thưởng: khi mua vé số; Thừa kế/quà tặng: ngày sinh nhật người nhận",
+      "Cả hai đều tính vào ngày 31/12 cuối năm dương lịch",
+      "Trúng thưởng: sau 1 năm nhận giải; Thừa kế: khi người cho lập di chúc"
+    ],
+    "answer": 0,
+    "explain": "Trang 65 & 68 Chương 6: Trúng thưởng tính tại thời điểm trả thưởng; bản quyền tính khi trả tiền bản quyền; nhượng quyền tính khi thanh toán; thừa kế/quà tặng tính tại thời điểm đăng ký quyền sở hữu/quyền sử dụng tài sản."
   }
 ]);
 })(window);

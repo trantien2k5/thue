@@ -451,6 +451,156 @@
     ],
     "answer": 0,
     "explain": "Giá tính thuế NK là giá thực tế phải trả tính đến CỬA KHẨU NHẬP ĐẦU TIÊN (tức là giá CIF = 15 USD/sp, đã gồm I và F quốc tế; KHÔNG trừ I+F và KHÔNG cộng chi phí vận chuyển nội địa sau cảng nhập). Thuế NK = 2.000 x 15 x 25.000 x 20% = 150.000.000 đồng."
+  },
+  {
+    "id": "C2_31",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Chức năng ngắn hạn của thuế xuất nhập khẩu",
+    "q": "Trong ngắn hạn, thuế xuất khẩu và thuế nhập khẩu đóng vai trò gì đối với nền kinh tế (mục 1.2)?",
+    "options": [
+      "Là công cụ tham gia điều hành xuất nhập khẩu, điều chỉnh cung cầu trong-ngoài nước và can thiệp thị trường vì mục tiêu kinh tế vĩ mô",
+      "Chỉ nhằm xóa bỏ hoàn toàn hoạt động nhập khẩu nguyên liệu",
+      "Thay thế hoàn toàn chức năng của thuế thu nhập doanh nghiệp",
+      "Cố định mức thuế suất bằng 0% cho tất cả hàng hóa tiêu dùng"
+    ],
+    "answer": 0,
+    "explain": "Trang 4 Chương 2: Ngoài chức năng trung/dài hạn (bảo hộ sản xuất trong nước & tạo thu NSNN), trong ngắn hạn thuế XNK điều chỉnh cung cầu, điều tiết NK và can thiệp thị trường vĩ mô."
+  },
+  {
+    "id": "C2_32",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Đặc điểm nhận diện Khu phi thuế quan",
+    "q": "Theo quy định tại mục 1.3 Chương 2, đặc điểm vật lý và pháp lý bắt buộc của 'khu phi thuế quan' là gì?",
+    "options": [
+      "Nằm trong lãnh thổ Việt Nam, có ranh giới địa lý xác định, ngăn cách với bên ngoài bằng hàng rào cứng và bảo đảm kiểm tra giám sát của cơ quan hải quan",
+      "Nằm ngoài lãnh thổ Việt Nam và không chịu sự kiểm soát của cơ quan hải quan Việt Nam",
+      "Là bất kỳ cửa hàng miễn thuế nào đặt trong trung tâm thương mại nội địa",
+      "Không cần hàng rào cứng ngăn cách với khu dân cư bên ngoài"
+    ],
+    "answer": 0,
+    "explain": "Trang 7 Chương 2: Khu phi thuế quan là khu vực kinh tế nằm trong lãnh thổ VN, có ranh giới địa lý xác định, ngăn cách với bên ngoài bằng hàng rào cứng để cơ quan hải quan kiểm tra, giám sát."
+  },
+  {
+    "id": "C2_33",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Công thức tính thuế XNK theo tỷ lệ % và tuyệt đối",
+    "q": "Theo mục 2 Chương 2, số tiền thuế XNK phải nộp trong trường hợp áp dụng thuế suất tỷ lệ phần trăm được tính như thế nào?",
+    "options": [
+      "Số lượng đơn vị từng mặt hàng thực tế XK, NK ghi trên Tờ khai hải quan × Trị giá tính thuế trên một đơn vị × Thuế suất từng mặt hàng",
+      "Số lượng hàng hóa × Mức thuế tuyệt đối quy định trên một đơn vị",
+      "Giá bán lẻ trong nước đã có thuế GTGT × Thuế suất ưu đãi",
+      "Trị giá hợp đồng ngoại thương trừ (-) phí bốc xếp tại cảng nội địa"
+    ],
+    "answer": 0,
+    "explain": "Trang 12 Chương 2: Thuế XNK (tỷ lệ %) = Số lượng thực tế XK/NK ghi trong Tờ khai hải quan × Trị giá tính thuế/đơn vị × Thuế suất (%)."
+  },
+  {
+    "id": "C2_34",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Tên gọi 6 phương pháp xác định trị giá tính thuế nhập khẩu",
+    "q": "Phương pháp nào sau đây KHÔNG nằm trong 6 phương pháp tuần tự xác định trị giá tính thuế đối với hàng hóa nhập khẩu?",
+    "options": [
+      "Phương pháp giá bán lẻ niêm yết tại siêu thị nội địa",
+      "Phương pháp trị giá giao dịch và trị giá giao dịch của hàng hóa giống hệt, tương tự",
+      "Phương pháp trị giá khấu trừ và phương pháp trị giá tính toán",
+      "Phương pháp trị giá suy luận"
+    ],
+    "answer": 0,
+    "explain": "Trang 19 Chương 2 nêu đủ 6 phương pháp tuần tự: (1) Trị giá giao dịch; (2) Hàng giống hệt; (3) Hàng tương tự; (4) Trị giá khấu trừ; (5) Trị giá tính toán; (6) Suy luận."
+  },
+  {
+    "id": "C2_35",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Công thức quy đổi FOB và CIF",
+    "q": "Trong tính thuế xuất nhập khẩu (với I là phí bảo hiểm, F là cước vận tải quốc tế), mối quan hệ đúng giữa giá FOB và giá CIF là gì?",
+    "options": [
+      "CIF = FOB + I + F (và FOB = CIF - I - F)",
+      "FOB = CIF + I + F",
+      "CIF = FOB - I - F",
+      "CIF luôn bằng 150% giá FOB"
+    ],
+    "answer": 0,
+    "explain": "Trang 15 & 21 Chương 2: Giá CIF đã bao gồm bảo hiểm (I) và vận tải (F), nên CIF = FOB + I + F và FOB = CIF - I - F."
+  },
+  {
+    "id": "C2_36",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Phân biệt 3 loại thuế suất nhập khẩu cơ bản",
+    "q": "Thuế suất ưu đãi đặc biệt đối với hàng hóa nhập khẩu được áp dụng khi nào?",
+    "options": [
+      "Khi hàng hóa nhập khẩu từ nước, nhóm nước có thỏa thuận ưu đãi đặc biệt về thuế nhập khẩu trong quan hệ thương mại với Việt Nam (FTA)",
+      "Khi hàng hóa nhập khẩu từ nước chưa có bất kỳ thỏa thuận thương mại nào với Việt Nam",
+      "Khi doanh nghiệp nhập khẩu tự nguyện nộp cao hơn thuế suất ưu đãi",
+      "Chỉ áp dụng cho hàng hóa xuất khẩu qua đường hàng không"
+    ],
+    "answer": 0,
+    "explain": "Mục 4 Chương 2 phân biệt 3 loại thuế suất NK: Ưu đãi (MFN), Ưu đãi đặc biệt (theo các hiệp định FTA/thỏa thuận đặc biệt), và Thông thường (= 150% ưu đãi)."
+  },
+  {
+    "id": "C2_37",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Miễn thuế hàng phi thương mại, hội chợ triển lãm",
+    "q": "Trường hợp nào sau đây được MIỄN thuế xuất khẩu, thuế nhập khẩu theo mục 5.1 Chương 2?",
+    "options": [
+      "Hàng hóa không nhằm mục đích thương mại (hàng mẫu, ấn phẩm quảng cáo số lượng nhỏ) và hàng tạm nhập/tạm xuất dự hội chợ, triển lãm, bảo hành",
+      "Hàng tiêu dùng xa xỉ nhập khẩu về bán lẻ trong siêu thị",
+      "Ô tô du lịch dưới 9 chỗ nhập khẩu kinh doanh thương mại",
+      "Nguyên liệu nhập khẩu để sản xuất hàng tiêu thụ hoàn toàn trong nước"
+    ],
+    "answer": 0,
+    "explain": "Trang 26 Chương 2: Miễn thuế cho nguyên liệu gia công/SXXK, hàng kinh doanh TNTX có bảo lãnh/đặt cọc, hàng tạm nhập/xuất hội chợ-triển lãm-bảo hành-thử nghiệm, và hàng không nhằm mục đích thương mại (hàng mẫu, ấn phẩm quảng cáo số lượng nhỏ)."
+  },
+  {
+    "id": "C2_38",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Miễn thuế ngoại giao, hành lý, quà biếu tặng",
+    "q": "Nhóm hàng hóa phi mậu dịch nào sau đây thuộc diện được MIỄN thuế nhập khẩu trong định mức quy định?",
+    "options": [
+      "Hàng của tổ chức/cá nhân nước ngoài hưởng miễn trừ ngoại giao; hành lý miễn thuế của người XNC; tài sản di chuyển, quà biếu, quà tặng trong định mức",
+      "Hàng hóa nhập lậu bị tịch thu bán đấu giá",
+      "Quà biếu tặng vượt gấp 10 lần định mức miễn thuế",
+      "Hàng hóa doanh nghiệp mua về làm quà khuyến mại bán kèm sản phẩm"
+    ],
+    "answer": 0,
+    "explain": "Trang 27 Chương 2 liệt kê nhóm miễn thuế ngoại giao, phi mậu dịch, nhân đạo: hàng ưu đãi miễn trừ ngoại giao, hành lý miễn thuế, hàng bán tại cửa hàng miễn thuế, tài sản di chuyển, quà biếu tặng và mua bán cư dân biên giới trong định mức."
+  },
+  {
+    "id": "C2_39",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Miễn thuế máy móc tạo TSCĐ dự án ưu đãi & nông nghiệp",
+    "q": "Máy móc, thiết bị, phương tiện vận tải chuyên dùng để tạo tài sản cố định của dự án đầu tư ưu đãi được miễn thuế nhập khẩu với điều kiện quan trọng nào?",
+    "options": [
+      "Thuộc loại trong nước chưa sản xuất được",
+      "Phải là máy móc đã qua sử dụng trên 10 năm",
+      "Phải do doanh nghiệp nhà nước trực tiếp nhập khẩu",
+      "Chỉ miễn thuế nếu giá trị dưới 100 triệu đồng"
+    ],
+    "answer": 0,
+    "explain": "Trang 28 Chương 2: Hàng tạo TSCĐ của dự án đầu tư ưu đãi (máy móc, thiết bị, phương tiện chuyên dùng, vật tư XD) và giống cây trồng/vật nuôi/phân bón/thuốc BVTV được miễn thuế khi thuộc loại trong nước chưa sản xuất được."
+  },
+  {
+    "id": "C2_40",
+    "chapter": 2,
+    "level": 1,
+    "topic": "Thời hạn nộp thuế xuất nhập khẩu thông thường",
+    "q": "Theo quy định chung tại mục 5.3 (trang 32 Chương 2), hàng hóa xuất khẩu, nhập khẩu thuộc đối tượng chịu thuế (không có bảo lãnh và không thuộc chế độ ưu tiên) phải nộp thuế vào thời điểm nào?",
+    "options": [
+      "Trước khi thông quan hoặc giải phóng hàng hóa theo quy định của Luật Hải quan",
+      "Sau khi bán hết hàng hóa ra thị trường nội địa",
+      "Vào ngày 30 tháng 12 cuối năm dương lịch",
+      "Trong vòng 90 ngày kể từ ngày hàng về đến kho doanh nghiệp"
+    ],
+    "answer": 0,
+    "explain": "Trang 32 Chương 2: Hàng hóa XK, NK thuộc đối tượng chịu thuế phải nộp thuế trước khi thông quan hoặc giải phóng hàng hóa (trừ trường hợp có TCTD bảo lãnh tối đa 30 ngày hoặc DN ưu tiên nộp ngày 10 tháng sau)."
   }
 ]);
 })(window);

@@ -481,6 +481,126 @@
     ],
     "answer": 0,
     "explain": "Luật 66/2025/QH15 quy định điều hòa công suất >24.000 đến 90.000 BTU chịu thuế TTĐB 10%, và nêu rõ: trường hợp bán hoặc nhập tách riêng từng bộ phận là cục nóng hoặc cục lạnh thì vẫn chịu thuế TTĐB như sản phẩm hoàn chỉnh."
+  },
+  {
+    "id": "C3_33",
+    "chapter": 3,
+    "level": 1,
+    "topic": "4 vai trò của thuế Tiêu thụ đặc biệt",
+    "q": "Vai trò nào sau đây thuộc 4 vai trò chính của thuế Tiêu thụ đặc biệt (mục 1.3 Chương 3)?",
+    "options": [
+      "Định hướng sản xuất-nhập khẩu-tiêu dùng; Huy động nguồn thu cho NSNN; Huy động thuận lợi do thu một lần; Điều tiết thu nhập",
+      "Hoàn thuế đầu vào cho mọi hàng hóa thiết yếu hàng ngày",
+      "Đánh thuế trùng nhiều lần ở tất cả các khâu bán buôn và bán lẻ",
+      "Cố định giá bán lẻ xăng dầu và điện sinh hoạt"
+    ],
+    "answer": 0,
+    "explain": "Trang 8 Chương 3 nêu 4 vai trò của thuế TTĐB: (1) Định hướng SX, NK và tiêu dùng xã hội; (2) Huy động nguồn thu cho NSNN; (3) Huy động thuận lợi do thu 1 lần; (4) Điều tiết thu nhập."
+  },
+  {
+    "id": "C3_34",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Thuế suất TTĐB cơ bản của Rượu và Bia năm 2026 (Luật 66/2025)",
+    "q": "Theo Luật Thuế TTĐB số 66/2025/QH15 (năm 2026 — năm đầu có hiệu lực), mức thuế suất TTĐB đối với rượu từ 20 độ trở lên, rượu dưới 20 độ và bia lần lượt là:",
+    "options": [
+      "Rượu >= 20 độ: 65%; Rượu < 20 độ: 35%; Bia: 65%",
+      "Rượu >= 20 độ: 35%; Rượu < 20 độ: 15%; Bia: 50%",
+      "Đồng loạt 75% cho tất cả các loại rượu và bia",
+      "Rượu >= 20 độ: 90%; Rượu < 20 độ: 60%; Bia: 90%"
+    ],
+    "answer": 0,
+    "explain": "Theo Luật 66/2025/QH15: Năm 2026 áp dụng mức khởi đầu lộ trình là 65% (rượu >= 20 độ và bia) và 35% (rượu < 20 độ), sau đó tăng mỗi năm 5% đến 2031 (đạt 90% và 60%)."
+  },
+  {
+    "id": "C3_35",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Thuế suất TTĐB của Xăng, Bài lá, Vàng mã, Điều hòa",
+    "q": "Theo Luật Thuế TTĐB 66/2025/QH15, mức thuế suất áp dụng đối với xăng các loại, điều hòa chịu thuế (>24.000–90.000 BTU), bài lá và vàng mã lần lượt là:",
+    "options": [
+      "Xăng 10%; Điều hòa 10%; Bài lá 40%; Vàng mã 70%",
+      "Xăng 20%; Điều hòa 25%; Bài lá 50%; Vàng mã 30%",
+      "Xăng 5%; Điều hòa 15%; Bài lá 30%; Vàng mã 50%",
+      "Đồng loạt 40% cho cả 4 mặt hàng"
+    ],
+    "answer": 0,
+    "explain": "Biểu thuế Luật 66/2025/QH15: Xăng các loại 10%, Điều hòa (>24.000 đến 90.000 BTU) 10%, Bài lá 40%, Vàng mã/hàng mã 70%."
+  },
+  {
+    "id": "C3_36",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Thuế suất TTĐB nhóm dịch vụ giải trí (Vũ trường, Karaoke, Casino, Đặt cược)",
+    "q": "Theo Luật Thuế TTĐB 66/2025/QH15, mức thuế suất đối với kinh doanh vũ trường, casino và karaoke/mát-xa/đặt cược lần lượt là:",
+    "options": [
+      "Vũ trường 40%; Casino 35%; Karaoke, mát-xa, đặt cược 30%",
+      "Vũ trường 30%; Casino 40%; Karaoke 20%",
+      "Vũ trường 50%; Casino 50%; Karaoke 35%",
+      "Đồng loạt 20% cho tất cả các dịch vụ"
+    ],
+    "answer": 0,
+    "explain": "Điều 8 Luật 66/2025/QH15: Vũ trường 40%; Casino & trò chơi điện tử có thưởng 35%; Karaoke, mát-xa, đặt cược 30%; Golf 20%; Xổ số 15%."
+  },
+  {
+    "id": "C3_37",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Công thức tính thuế TTĐB áp dụng thuế tuyệt đối",
+    "q": "Công ty A sản xuất và bán 2.000 điếu thuốc lá thuộc diện áp dụng mức thuế tuyệt đối 2.000 đồng/điếu (bán giá 1.500 đồng/điếu). Số thuế TTĐB theo phương pháp tuyệt đối Công ty A phải nộp là:",
+    "options": [
+      "4.000.000 đồng",
+      "3.000.000 đồng",
+      "2.000.000 đồng",
+      "1.500.000 đồng"
+    ],
+    "answer": 0,
+    "explain": "Trang 27 Chương 3: Thuế TTĐB tuyệt đối = Mức thuế tuyệt đối × Lượng hàng hóa chịu thuế = 2.000 × 2.000 = 4.000.000 đồng (không phụ thuộc giá bán 1.500đ)."
+  },
+  {
+    "id": "C3_38",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Thời điểm xác định thuế TTĐB đối với dịch vụ và hàng nhập khẩu",
+    "q": "Thời điểm xác định thuế TTĐB đối với kinh doanh dịch vụ và đối với hàng hóa nhập khẩu lần lượt là:",
+    "options": [
+      "Dịch vụ: thời điểm hoàn thành việc cung ứng dịch vụ hoặc lập hóa đơn; Hàng nhập khẩu: thời điểm đăng ký tờ khai hải quan",
+      "Dịch vụ: khi khách hàng đặt cọc 10%; Hàng nhập khẩu: khi bán ra thị trường nội địa",
+      "Cả hai đều tính vào ngày cuối cùng của năm tài chính",
+      "Dịch vụ: khi kết thúc hợp đồng thuê mặt bằng; Hàng nhập khẩu: khi tàu cập cảng"
+    ],
+    "answer": 0,
+    "explain": "Trang 48 Chương 3: Đối với dịch vụ là thời điểm hoàn thành việc cung ứng dịch vụ hoặc thời điểm lập hóa đơn; đối với hàng nhập khẩu là thời điểm đăng ký tờ khai hải quan."
+  },
+  {
+    "id": "C3_39",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Các trường hợp hoàn thuế TTĐB cơ bản",
+    "q": "Người nộp thuế TTĐB được hoàn lại số tiền thuế TTĐB đã nộp trong trường hợp nào sau đây (mục 4 Chương 3)?",
+    "options": [
+      "Hàng tạm nhập khẩu-tái xuất khẩu; nguyên liệu nhập khẩu để sản xuất/gia công hàng đã thực tế xuất khẩu; số thuế đã nộp lớn hơn số thuế phải nộp khi quyết toán",
+      "Hàng hóa bán chậm bị tồn kho quá 6 tháng trong nước",
+      "Doanh nghiệp kinh doanh bị lỗ do chi phí quản lý tăng cao",
+      "Hàng hóa đã nộp thuế TTĐB sau đó bán giảm giá khuyến mại trong nước"
+    ],
+    "answer": 0,
+    "explain": "Trang 49–50 Chương 3: Được hoàn thuế TTĐB đối với hàng TNTX; nguyên liệu NK dùng SX/gia công hàng thực tế XK; nộp thừa khi quyết toán; theo quyết định cơ quan thẩm quyền hoặc điều ước quốc tế."
+  },
+  {
+    "id": "C3_40",
+    "chapter": 3,
+    "level": 1,
+    "topic": "Điều kiện được khấu trừ thuế TTĐB",
+    "q": "Để được khấu trừ thuế TTĐB đã nộp ở khâu nguyên liệu hoặc khâu nhập khẩu, người nộp thuế cần đáp ứng điều kiện cơ bản nào (mục 5)?",
+    "options": [
+      "Có đầy đủ chứng từ hợp pháp và thuộc 1 trong 2 trường hợp: dùng NVL đã nộp TTĐB để SX hàng hóa cũng chịu TTĐB, hoặc hàng NK (trừ xăng) đã nộp TTĐB khi bán nội địa",
+      "Chỉ cần có bản kê tự lập bằng tay, không cần hóa đơn chứng từ",
+      "Áp dụng cho mọi hàng hóa kể cả dùng NVL chịu TTĐB để sản xuất hàng không chịu TTĐB",
+      "Chỉ áp dụng khi doanh nghiệp xuất khẩu toàn bộ 100% sản phẩm"
+    ],
+    "answer": 0,
+    "explain": "Trang 54 Chương 3: Điều kiện khấu trừ gồm có đầy đủ chứng từ hợp pháp và sử dụng NVL (đã nộp TTĐB) để SX hàng hóa cũng chịu TTĐB, hoặc hàng hóa nhập khẩu (trừ xăng) đã nộp TTĐB khi bán nội địa."
   }
 ]);
 })(window);
