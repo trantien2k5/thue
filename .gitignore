@@ -1,0 +1,7 @@
+# Large source PDFs kept locally (not needed in web app bundle / git repo)
+*.pdf
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log

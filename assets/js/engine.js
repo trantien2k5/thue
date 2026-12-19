@@ -20,26 +20,35 @@
 
   // Cross-chapter Vietnamese tax concept patterns for Concept Graph linking
   const CONCEPT_RULES = [
+    { tag: "lịch sử & bản chất thuế", re: /lịch sử|phong kiến|thuế thân|thuế điền|1975|1990|đặc tính|đặc điểm|tính chất|khái niệm|không tương thích|trực thu|gián thu|chức năng|vai trò|cơ sở thuế|thẩm quyền|yếu tố của một luật|bản chất/i },
+    { tag: "quản lý & xử phạt thuế", re: /cục thuế|quản lý thuế|hóa đơn điện tử|chứng từ điện tử|quyền của người nộp|nguyên tắc quản lý|quản lý rủi ro|giao dịch độc lập|thuế tối thiểu|cưỡng chế|trốn thuế|thời hạn nộp|doanh nghiệp ưu tiên|chuyển phát nhanh|tạm hoãn xuất cảnh|kê khai/i },
     { tag: "khu phi thuế quan", re: /khu phi thuế quan|doanh nghiệp chế xuất|dncx|khu chế xuất/i },
-    { tag: "ngưỡng 5 triệu không tiền mặt", re: /5 triệu|5\.000\.000|không dùng tiền mặt|chuyển khoản/i },
-    { tag: "ngưỡng 1 tỷ đồng", re: /1 tỷ|01 tỷ|100 triệu/i },
+    { tag: "ngưỡng 5 triệu không tiền mặt", re: /5 triệu|5\.000\.000|không dùng tiền mặt|chuyển khoản|tiền mặt/i },
+    { tag: "ngưỡng 1 tỷ đồng", re: /1 tỷ|01 tỷ/i },
+    { tag: "ngưỡng 100 triệu đồng", re: /100 triệu|100\.000\.000/i },
     { tag: "giá FOB / CIF", re: /\bfob\b|\bcif\b|cửa khẩu/i },
     { tag: "khấu trừ & hoàn thuế", re: /khấu trừ|hoàn thuế|300 triệu/i },
-    { tag: "miễn thuế & không chịu thuế", re: /không chịu thuế|miễn thuế/i },
+    { tag: "miễn giảm & không chịu thuế", re: /không chịu thuế|miễn thuế|giảm thuế|thiên tai|hỏa hoạn|tổn thất|bệnh hiểm nghèo/i },
     { tag: "chuyển lỗ 5 năm", re: /chuyển lỗ|kết chuyển lỗ|lỗ lũy kế/i },
     { tag: "giảm trừ gia cảnh & phụ thuộc", re: /giảm trừ|15,5|15\.500|6,2|6\.200|phụ thuộc|y tế|giáo dục/i },
     { tag: "biểu thuế lũy tiến", re: /lũy tiến|5 bậc|từng phần/i },
     { tag: "xe ô tô & vận tải", re: /ô tô|1,6 tỷ|24 chỗ|15 chỗ|mô tô/i },
     { tag: "xuất khẩu & tái nhập/tái xuất", re: /xuất khẩu|tái nhập|tái xuất|tạm nhập/i },
-    { tag: "TMĐT & nền tảng số", re: /thương mại điện tử|nền tảng số|sàn|tài sản số|vàng miếng/i },
-    { tag: "thuế suất & lộ trình mới", re: /66\/2025|67\/2025|108\/2025|109\/2025|48\/2024|90\/2025|181\/2025|320\/2025/i }
+    { tag: "TMĐT & nền tảng số", re: /thương mại điện tử|nền tảng số|tài sản số|vàng miếng/i },
+    { tag: "hàng hóa & dịch vụ TTĐB đặc thù", re: /điều hòa|nước giải khát|rượu|bia|thuốc lá|dịch vụ chịu thuế|chịu ttđb|người nộp thuế ttđb/i },
+    { tag: "giá tính thuế & thời điểm", re: /giá tính thuế|thời điểm xác định|thời điểm ghi nhận|thời điểm tính|trả góp|trả chậm|khuyến mại|biếu tặng|nội bộ|gia công|đã bao gồm thuế|hợp tác kinh doanh|tỷ lệ %/i },
+    { tag: "chi phí được trừ & khấu hao", re: /không được trừ|được trừ|khấu hao|tscđ|khoa học và công nghệ|kh&cn|dự phòng|tiền lương|tiền thưởng|phúc lợi/i },
+    { tag: "thu nhập chịu thuế & tính thuế", re: /thu nhập chịu thuế|thu nhập tính thuế|thu nhập khác|trúng thưởng|vé số|lợi tức|chủ dntn|dầu khí|tài nguyên quý/i },
+    { tag: "chuyển nhượng BĐS & vốn", re: /chuyển nhượng|đầu tư vốn|chứng khoán|vốn góp|đồng sở hữu|cá nhân cư trú|cơ sở thường trú/i },
+    { tag: "phương pháp tính & thuế suất", re: /phương pháp tính|thuế suất|3 loại thuế suất|mức thuế|phân bón/i }
   ];
 
   const _tagCache = {};
 
   function getQuestionConcepts(q) {
     if (_tagCache[q.id]) return _tagCache[q.id];
-    const hay = `${q.topic} ${q.q} ${q.explain}`;
+    // Match against topic + question text to avoid linking unrelated questions by shared law citations in explain
+    const hay = `${q.topic} ${q.q}`;
     const tags = [];
     for (const rule of CONCEPT_RULES) {
       if (rule.re.test(hay)) tags.push(rule.tag);
@@ -85,12 +94,17 @@
     return { theta, targetBeta: 3.7, label: `Chuyên sâu (θ=${tStr})` };
   }
 
-  function shuffleOptions(q) {
-    const indexed = q.options.map((text, idx) => ({ text, isRight: idx === q.answer }));
-    for (let i = indexed.length - 1; i > 0; i--) {
+  function shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      [out[i], out[j]] = [out[j], out[i]];
     }
+    return out;
+  }
+
+  function shuffleOptions(q) {
+    const indexed = shuffleArray(q.options.map((text, idx) => ({ text, isRight: idx === q.answer })));
     return {
       shuffledOpts: indexed.map(x => x.text),
       correctIdx: indexed.findIndex(x => x.isRight)
@@ -176,33 +190,26 @@
 
       r.gapTurns = nextGap;
       r.dueTurn = turn + nextGap;
-
-      // Also keep lightweight real-time anchor
-      if (r.intervalHours === 0) r.intervalHours = 6;
-      else r.intervalHours = Math.round(r.intervalHours * r.ease);
-      r.ease = Math.min(3.0, +(r.ease + 0.1).toFixed(2));
-      r.nextDueAt = now + r.intervalHours * 3600 * 1000;
       r.lastResult = true;
 
       if (sessionState) sessionState.wrongStreak = 0;
     } else {
       r.streak = 0;
       r.mastery = Math.max(0, r.mastery - 30);
-      r.ease = Math.max(1.3, +(r.ease - 0.25).toFixed(2));
       r.gapTurns = 3;
       r.dueTurn = turn + 3;
-      r.intervalHours = 0;
-      r.nextDueAt = now + 2 * 60 * 1000;
       r.lastResult = false;
 
       if (sessionState) sessionState.wrongStreak = (sessionState.wrongStreak || 0) + 1;
 
       if (Array.isArray(requeueQueue)) {
         const exists = requeueQueue.find(x => x.id === q.id);
-        // Back off slightly (3 -> 5 turns) if missed repeatedly so it doesn't feel nagging
-        const nextDelay = r.attempts >= 2 ? 5 : 3;
-        if (!exists) requeueQueue.push({ id: q.id, countdown: nextDelay });
-        else exists.countdown = nextDelay;
+        const wrongCount = r.attempts - r.correct;
+        // Back off slightly (3 -> 5 turns) only after repeated mistakes on this question
+        const nextDelay = wrongCount >= 2 ? 5 : 3;
+        const dueTurn = turn + nextDelay;
+        if (!exists) requeueQueue.push({ id: q.id, dueTurn });
+        else exists.dueTurn = dueTurn;
       }
     }
 
@@ -223,11 +230,6 @@
     const turn = STATE.turnCount || 0;
     const poolIds = new Set(pool.map(q => q.id));
 
-    // Advance short-term requeue countdowns on every smart turn
-    session.requeueQueue.forEach(item => {
-      item.countdown -= 1;
-    });
-
     // 1. Flow Shield (anti-tilt): after >= 2 consecutive mistakes, serve 1 confidence-builder Mức 1-2
     // Prefer unseen Mức 1-2 first so Flow Shield both restores confidence AND advances syllabus coverage
     if ((session.wrongStreak || 0) >= 2 && session.levelFilter === "auto") {
@@ -245,8 +247,8 @@
       }
     }
 
-    // 2. Short-term mistake reinforcement (3 turns after missing)
-    const dueRequeue = session.requeueQueue.find(item => item.countdown <= 0 && poolIds.has(item.id));
+    // 2. Short-term mistake reinforcement (turn-based so switching tabs/views never eats countdown)
+    const dueRequeue = session.requeueQueue.find(item => turn >= item.dueTurn && poolIds.has(item.id));
     if (dueRequeue) {
       session.requeueQueue = session.requeueQueue.filter(x => x.id !== dueRequeue.id);
       const q = pool.find(x => x.id === dueRequeue.id);
@@ -378,7 +380,9 @@
     const byLv = { 1: [], 2: [], 3: [], 4: [] };
 
     scope.forEach(q => byLv[q.level].push(q));
-    Object.values(byLv).forEach(arr => arr.sort(() => Math.random() - 0.5));
+    [1, 2, 3, 4].forEach(lv => {
+      byLv[lv] = shuffleArray(byLv[lv]);
+    });
 
     const selected = [];
     const targets = {
@@ -389,16 +393,14 @@
     };
 
     for (let lv = 1; lv <= 4; lv++) {
-      while (
-        selected.length < count &&
-        byLv[lv].length &&
-        selected.filter(x => x.level === lv).length < targets[lv]
-      ) {
+      let added = 0;
+      while (selected.length < count && byLv[lv].length && added < targets[lv]) {
         selected.push(byLv[lv].pop());
+        added += 1;
       }
     }
 
-    const rest = [...byLv[1], ...byLv[2], ...byLv[3], ...byLv[4]].sort(() => Math.random() - 0.5);
+    const rest = shuffleArray([...byLv[1], ...byLv[2], ...byLv[3], ...byLv[4]]);
     while (selected.length < count && rest.length) selected.push(rest.pop());
     selected.sort((a, b) => a.level - b.level);
 
@@ -415,6 +417,7 @@
     getScopedQuestions,
     getLevelMastery,
     getAdaptiveTargetLevel,
+    shuffleArray,
     shuffleOptions,
     recordAnswer,
     pickNextSmartQuestion,

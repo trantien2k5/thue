@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ứng dụng ôn luyện trắc nghiệm Thuế Việt Nam 2025–2026 theo thuật toán thích ứng Elo và lặp lại ngắt quãng.">
+  <meta name="theme-color" content="#4f46e5" id="metaThemeColor">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>Ôn Luyện Thuế Việt Nam 2025–2026</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("tax_vn_2026_smart_v1");
+        if (raw) {
+          var theme = JSON.parse(raw).theme;
+          if (theme === "dark" || theme === "light") {
+            document.documentElement.setAttribute("data-theme", theme);
+            var meta = document.getElementById("metaThemeColor");
+            if (meta) meta.setAttribute("content", theme === "dark" ? "#080d1a" : "#4f46e5");
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
@@ -12,68 +30,127 @@
 </head>
 <body>
   <div class="app">
-    <header class="topbar" id="mainTopbar">
-      <div class="brand">
-        <h1>Ôn Luyện Thuế 2025–2026</h1>
-        <small id="subtitleTotal">240 câu • 6 chương • Chuẩn luật mới nhất</small>
-      </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="btnStats" title="Thống kê chi tiết">Thống kê</button>
-        <button class="icon-btn" id="btnTheme" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
-      </div>
-    </header>
+    <div id="screenStack" class="screen-stack">
 
-    <!-- Màn hình 1: Thông tin cơ bản & nút Luyện tập ngay -->
-    <section id="homeView" class="home-view">
-      <div class="card home-card">
-        <div class="home-stats">
-          <div class="home-stat">
-            <span class="hs-val" id="stMasteryPct">0%</span>
-            <span class="hs-lbl">Thành thạo</span>
+      <!-- MÀN HÌNH CHÍNH (gọn 1 trang kiểu iOS/Android) -->
+      <section id="homeView" class="screen home-view" aria-label="Trang chủ">
+        <header class="topbar">
+          <div class="brand">
+            <h1>Ôn Luyện Thuế 2025–2026</h1>
+            <small id="subtitleTotal">240 câu • 6 chương • Chuẩn luật mới nhất</small>
           </div>
-          <div class="home-stat">
-            <span class="hs-val" id="stMasteredWrap"><b id="stMastered">0</b>/240</span>
-            <span class="hs-lbl">Câu đã thuộc</span>
+          <div class="top-actions">
+            <button class="icon-btn js-theme-toggle" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
           </div>
-          <div class="home-stat">
-            <span class="hs-val" id="stAcc">0%</span>
-            <span class="hs-lbl">Chính xác</span>
-          </div>
-          <div class="home-stat">
-            <span class="hs-val" id="stDue">0</span>
-            <span class="hs-lbl">Cần ôn lại</span>
-          </div>
-        </div>
+        </header>
 
-        <div class="prog-block">
-          <div class="prog-label">
-            <span id="progTitle">Tiến độ toàn bộ</span>
-            <span class="muted" id="progAdaptive">Tầng thích ứng: Nền tảng</span>
+        <!-- Thẻ tóm tắt tiến độ (ấn vào mở màn hình con Thống kê) -->
+        <button type="button" class="card hero-stats-card" id="btnOpenStats" aria-label="Xem thống kê chi tiết và sao lưu">
+          <div class="hero-stats-head">
+            <div class="hero-stats-title">
+              <span class="hst-main">Tiến độ toàn bộ</span>
+              <span class="hst-sub" id="progAdaptive">Tầng thích ứng: Nền tảng</span>
+            </div>
+            <span class="row-link">Chi tiết <span class="chevron" aria-hidden="true">›</span></span>
           </div>
           <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
-        </div>
-
-        <div class="home-section">
-          <div class="sec-label">Chọn phạm vi ôn tập</div>
-          <nav class="chapter-bar" id="chapterBar"></nav>
-          <div class="focus-info" id="focusInfo"></div>
-        </div>
-
-        <div class="home-section home-options-row">
-          <div class="mode-wrap">
-            <div class="sec-label">Chế độ học</div>
-            <div class="mode-tabs" id="modeTabs">
-              <button class="mode-tab active" data-mode="smart">Ôn thông minh</button>
-              <button class="mode-tab" data-mode="ladder">Dễ → Khó</button>
-              <button class="mode-tab" data-mode="weak">Câu sai</button>
-              <button class="mode-tab" data-mode="exam">Thi thử</button>
-              <button class="mode-tab" data-mode="browse">Tra cứu</button>
+          <div class="home-stats">
+            <div class="home-stat">
+              <span class="hs-val" id="stMasteryPct">0%</span>
+              <span class="hs-lbl">Thành thạo</span>
+            </div>
+            <div class="home-stat">
+              <span class="hs-val" id="stMasteredWrap"><b id="stMastered">0</b>/<span id="stTotal">240</span></span>
+              <span class="hs-lbl">Đã thuộc</span>
+            </div>
+            <div class="home-stat">
+              <span class="hs-val" id="stAcc">0%</span>
+              <span class="hs-lbl">Chính xác</span>
+            </div>
+            <div class="home-stat">
+              <span class="hs-val" id="stDue">0</span>
+              <span class="hs-lbl">Cần ôn</span>
             </div>
           </div>
-          <div class="level-wrap">
-            <div class="sec-label">Độ khó</div>
+        </button>
+
+        <!-- Danh sách menu gọn (mỗi mục mở ra màn hình con có nút Quay lại) -->
+        <div class="home-menu-group">
+          <div class="sec-label">Chế độ học</div>
+          <div class="card menu-card" role="navigation" aria-label="Chọn chế độ học">
+            <button type="button" class="menu-row" data-open-mode="smart">
+              <span class="menu-icon ic-smart" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <span class="menu-text">
+                <span class="menu-title">Ôn thông minh</span>
+                <span class="menu-sub">Thích ứng Elo θ &amp; kéo câu cùng bẫy luật</span>
+              </span>
+              <span class="menu-badge" id="badgeSmartDue" hidden>0</span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-mode="ladder">
+              <span class="menu-icon ic-ladder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </span>
+              <span class="menu-text">
+                <span class="menu-title">Dễ → Khó</span>
+                <span class="menu-sub">Lộ trình tăng dần từ Mức 1 đến Mức 4</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-mode="weak">
+              <span class="menu-icon ic-weak" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+              </span>
+              <span class="menu-text">
+                <span class="menu-title">Câu hay sai</span>
+                <span class="menu-sub">Tập trung củng cố câu dưới 70%</span>
+              </span>
+              <span class="menu-badge badge-danger" id="badgeWeakCount" hidden>0</span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-mode="exam">
+              <span class="menu-icon ic-exam" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+              </span>
+              <span class="menu-text">
+                <span class="menu-title">Thi thử 20 câu</span>
+                <span class="menu-sub">Trộn đều 4 mức, bấm giờ &amp; chấm điểm</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-mode="browse">
+              <span class="menu-icon ic-browse" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <span class="menu-text">
+                <span class="menu-title">Sổ tay tra cứu</span>
+                <span class="menu-sub">Tìm nhanh câu hỏi, đáp án &amp; giải thích</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÀN HÌNH CON 1: Chọn chương & độ khó trước khi bắt đầu -->
+      <section id="scopeView" class="screen scope-view" hidden aria-label="Chọn phạm vi ôn tập">
+        <header class="nav-header">
+          <button type="button" class="btn-secondary btn-back" data-nav-back>← Quay lại</button>
+          <div class="nav-title" id="scopeTitle">Ôn thông minh</div>
+          <button type="button" class="icon-btn js-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+        </header>
+
+        <div class="scope-body">
+          <div class="card scope-options-card" id="levelWrap">
+            <label class="sec-label" for="levelFilter">Độ khó câu hỏi</label>
             <select class="level-select" id="levelFilter" title="Lọc mức độ câu hỏi">
-              <option value="auto">Tự động thích ứng</option>
+              <option value="auto">Tự động thích ứng (khuyên dùng)</option>
               <option value="0">Tất cả (Mức 1 → 4)</option>
               <option value="1">Mức 1: Cơ bản</option>
               <option value="2">Mức 2: Trung bình</option>
@@ -81,39 +158,57 @@
               <option value="4">Mức 4: Khó</option>
             </select>
           </div>
+
+          <div class="scope-list-wrap">
+            <div class="sec-label">Chọn phạm vi chương</div>
+            <nav class="card chapter-list" id="chapterBar" aria-label="Danh sách chương"></nav>
+          </div>
         </div>
 
-        <button class="btn-cta" id="btnStartPractice">Luyện tập ngay →</button>
-      </div>
-    </section>
+        <div class="scope-footer">
+          <button type="button" class="btn-cta" id="btnStartPractice">Bắt đầu luyện tập →</button>
+        </div>
+      </section>
 
-    <!-- Màn hình 2: Giao diện làm trắc nghiệm 4 đáp án (chỉ hiện sau khi bấm nút) -->
-    <section id="practiceView" class="practice-view" hidden>
-      <div class="practice-bar">
-        <button class="btn-secondary btn-back" id="btnBackHome">← Quay lại</button>
-        <div class="practice-status" id="practiceStatus"></div>
-        <button class="icon-btn" id="btnThemePractice" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
-      </div>
-      <main id="workspace"></main>
-    </section>
-  </div>
+      <!-- MÀN HÌNH CON 2: Thống kê chi tiết & sao lưu -->
+      <section id="statsView" class="screen stats-view" hidden aria-label="Thống kê học tập">
+        <header class="nav-header">
+          <button type="button" class="btn-secondary btn-back" data-nav-back>← Quay lại</button>
+          <div class="nav-title">Thống kê &amp; Sao lưu</div>
+          <button type="button" class="icon-btn js-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+        </header>
 
-  <!-- Modal Thống kê -->
-  <div class="modal-backdrop" id="statsModal">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2>Thống kê học tập &amp; Luật áp dụng</h2>
-        <button class="icon-btn" id="closeModal">Đóng</button>
-      </div>
-      <p style="font-size:0.83rem;color:var(--muted);margin:0 0 12px;">
-        <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
-        Không phụ thuộc lịch cố định — câu sai quay lại sau 3 lượt và tự động kéo các câu cùng bẫy luật lên kiểm chứng;
-        câu đúng giãn cách theo số lượt cày (8 → 18 → 35 → 65 lượt); trả lời đúng liên tục sẽ tự tăng chỉ số năng lực <b>θ</b> để nhảy nhanh lên câu Nâng cao &amp; Khó.
-      </p>
-      <div id="modalBody"></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
-        <button class="btn-secondary" id="btnResetProgress" style="color:var(--danger);border-color:var(--danger-border);">Xóa tiến độ học</button>
-      </div>
+        <div class="card stats-card">
+          <p class="modal-desc">
+            <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
+            Không phụ thuộc lịch cố định — câu sai quay lại sau 3 lượt (5 lượt nếu sai lặp lại) và tự động kéo các câu cùng bẫy luật lên kiểm chứng;
+            câu đúng giãn cách theo số lượt cày (36 → 72 → 144 → 220 lượt, hoặc 10/18 lượt nếu trả lời vội/chậm); trả lời đúng liên tục sẽ tự tăng chỉ số năng lực <b>θ</b> để nhảy nhanh lên câu Nâng cao &amp; Khó.
+          </p>
+          <div id="statsBody"></div>
+        </div>
+
+        <div class="card stats-backup-card">
+          <div class="sec-label" style="margin-bottom:8px;">Dữ liệu học tập</div>
+          <div class="stats-actions">
+            <button type="button" class="btn-secondary" id="btnExportProgress">Xuất sao lưu</button>
+            <button type="button" class="btn-secondary" id="btnImportProgress">Nhập sao lưu</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+            <button type="button" class="btn-secondary btn-danger-outline" id="btnResetProgress">Xóa tiến độ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÀN HÌNH CON 3: Làm trắc nghiệm / Thi thử / Tra cứu -->
+      <section id="practiceView" class="screen practice-view" hidden aria-label="Luyện tập">
+        <header class="nav-header">
+          <button type="button" class="btn-secondary btn-back" id="btnBackHome" data-nav-back>← Quay lại</button>
+          <div class="practice-status" id="practiceStatus"></div>
+          <button type="button" class="icon-btn js-theme-toggle" id="btnThemePractice" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+        </header>
+        <div class="browse-ch-strip" id="browseChapterBar" hidden></div>
+        <main id="workspace"></main>
+      </section>
+
     </div>
   </div>
 

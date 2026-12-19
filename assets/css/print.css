@@ -21,14 +21,15 @@
   }
 
   .top-actions,
-  .progress-strip,
-  .chapter-bar,
-  .control-bar,
-  .practice-bar,
+  .nav-header,
+  .browse-ch-strip,
+  .home-menu-group,
+  .scope-footer,
+  .stats-backup-card,
   .card-footer,
+  .quiz-action-bar,
   .q-dots,
   .search-input,
-  .modal-backdrop,
   .btn-primary,
   .btn-secondary {
     display: none !important;
