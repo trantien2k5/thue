@@ -135,6 +135,11 @@
         healed.push("Đặt lại turnCount không hợp lệ.");
         dirty = true;
       }
+      if (typeof st.rtRatioEma !== "number" || !Number.isFinite(st.rtRatioEma) || st.rtRatioEma < 0.45 || st.rtRatioEma > 2.2) {
+        st.rtRatioEma = 1.0;
+        healed.push("Đặt lại rtRatioEma về mặc định 1.0.");
+        dirty = true;
+      }
       if (st.theta && typeof st.theta === "object") {
         for (const [k, v] of Object.entries(st.theta)) {
           if (typeof v !== "number" || !Number.isFinite(v) || v < 1.0 || v > 4.2) {

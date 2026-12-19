@@ -44,12 +44,18 @@
     const { STATE, getRecord, saveState } = TAX_APP.Storage;
     const r = getRecord(q.id);
     const now = Date.now();
-    STATE.turnCount = (STATE.turnCount || 0) + 1;
+    const prevTurn = STATE.turnCount || 0;
+    const prevRetrievability = r.attempts > 0 ? IRT.getRetrievability(r, prevTurn, now) : 0;
+
+    STATE.turnCount = prevTurn + 1;
     const turn = STATE.turnCount;
 
-    const expMs = IRT.EXPECTED_MS[q.level] || 30000;
+    const expMs = IRT.getPersonalExpectedMs(q.level);
     const isGuess = elapsedMs > 0 && elapsedMs < 2000;
     const isSlow = elapsedMs > expMs * 1.8;
+    // Slip detection: accidental hasty tap on a previously mastered question
+    const isSlip = !isCorrect && isGuess && (r.mastery >= 70 || r.streak >= 2);
+    const effectiveBeta = IRT.getEffectiveBeta(q.level, r);
 
     r.attempts += 1;
     STATE.totalAnswered += 1;
@@ -63,6 +69,9 @@
       const gain = (isGuess ? 14 : 26) + fluencyBonus + (r.streak > 1 ? 10 : 0);
       r.mastery = Math.min(100, Math.max(r.mastery + gain, isGuess ? 35 : 56));
 
+      r.stabilityHours = IRT.updateStability(r, true, prevRetrievability, isGuess, isSlow, false);
+      // Desirable-difficulty boost on turn spacing when answered right near forgetting threshold
+      const rBoost = prevRetrievability > 0 && prevRetrievability < 0.85 ? 1.15 : 1.0;
       const leechFactor = 1 / (1 + Math.min(3, r.lapses || 0) * 0.22);
       const prevGap = r.gapTurns || 0;
       let nextGap = 36;
@@ -71,16 +80,33 @@
       else if (prevGap < 80) nextGap = Math.round(prevGap * (isSlow ? 1.7 : 2.0));
       else nextGap = Math.min(220, Math.round(prevGap * 1.8));
 
-      nextGap = Math.max(8, Math.round(nextGap * leechFactor));
+      nextGap = Math.max(8, Math.min(220, Math.round(nextGap * rBoost * leechFactor)));
       r.gapTurns = nextGap;
       r.dueTurn = turn + nextGap;
+      r.diffBias = Math.max(-0.8, +(r.diffBias - (isGuess ? 0.02 : 0.08)).toFixed(3));
       r.lastResult = true;
       if (sessionState) sessionState.wrongStreak = 0;
+    } else if (isSlip) {
+      // Gentle penalty for accidental slip: no lapse increment, short verification retry
+      r.streak = Math.max(0, r.streak - 1);
+      r.mastery = Math.max(0, r.mastery - 10);
+      r.stabilityHours = IRT.updateStability(r, false, prevRetrievability, isGuess, isSlow, true);
+      r.gapTurns = 2;
+      r.dueTurn = turn + 2;
+      r.lastResult = false;
+      if (Array.isArray(requeueQueue)) {
+        const exists = requeueQueue.find(x => x.id === q.id);
+        const dueTurn = turn + 2;
+        if (!exists) requeueQueue.push({ id: q.id, dueTurn });
+        else exists.dueTurn = dueTurn;
+      }
     } else {
       const wasKnown = r.mastery >= 55 || r.streak >= 1;
       if (wasKnown) r.lapses = (r.lapses || 0) + 1;
       r.streak = 0;
       r.mastery = Math.max(0, r.mastery - 30);
+      r.stabilityHours = IRT.updateStability(r, false, prevRetrievability, isGuess, isSlow, false);
+      r.diffBias = Math.min(1.2, +(r.diffBias + 0.22).toFixed(3));
 
       const wrongCount = r.attempts - r.correct;
       const retryGap = wrongCount >= 2 ? 5 : 3;
@@ -97,13 +123,15 @@
       }
     }
 
-    IRT.updateElo(q.chapter, q.level, isCorrect, isGuess, isSlow);
-    Concepts.updateConceptWeakness(q, isCorrect);
+    IRT.updateElo(q.chapter, effectiveBeta, isCorrect, isGuess, isSlow, isSlip);
+    IRT.updateReadingSpeed(q.level, elapsedMs, isCorrect, isGuess);
+    if (!isSlip) Concepts.updateConceptWeakness(q, isCorrect);
 
     r.lastAnsweredAt = now;
     r.lastAnsweredTurn = turn;
     STATE.records[q.id] = r;
     saveState();
+    return { isSlip, effectiveBeta, stabilityHours: r.stabilityHours };
   }
 
   function pickNextSmartQuestion(session) {
@@ -115,7 +143,7 @@
     const nowMs = Date.now();
     const poolIds = new Set(pool.map(q => q.id));
 
-    // 1. Flow Shield (anti-tilt): after >= 2 consecutive mistakes, serve 1 confidence-builder Mức 1-2
+    // 1. Flow Shield (anti-tilt): after >= 2 consecutive real mistakes, serve 1 confidence-builder Mức 1-2
     if ((session.wrongStreak || 0) >= 2 && session.levelFilter === "auto") {
       const recentSet = new Set(session.recentIds.slice(-6));
       const easyPool = pool.filter(q => q.level <= 2 && !recentSet.has(q.id));
@@ -152,6 +180,13 @@
       : null;
     const lastConcepts = lastQ ? new Set(Concepts.getQuestionConcepts(lastQ)) : null;
 
+    // Session pacing wave: after 3 consecutive high-effort items (Mức 3-4), gently boost a quick warm-up recall
+    const recent3 = session.recentQuestions ? session.recentQuestions.slice(-3) : [];
+    const needsBreather =
+      session.levelFilter === "auto" &&
+      recent3.length === 3 &&
+      recent3.every(item => item.level >= 3);
+
     const chTheta = {};
     const chSeenRatio = {};
     const chTotals = {};
@@ -171,40 +206,48 @@
 
     const scored = candidates.map(q => {
       const r = getRecord(q.id);
-      let score = 0;
+      const theta = chTheta[q.chapter] ?? IRT.getEffectiveTheta(session.chapter);
+      const effectiveBeta = IRT.getEffectiveBeta(q.level, r);
 
-      const weakConcept = Concepts.getTopWeakConcept(q);
-      const conceptBoost = weakConcept.weight > 0 ? Math.min(36, weakConcept.weight * 13) : 0;
+      // CAT-grade Fisher Information score (peaks where item yields maximum info about θ)
+      const fisherInfo = IRT.fisherInformation(theta, effectiveBeta);
+      const infoScore = Math.min(30, fisherInfo * 52);
 
-      const targetBeta = IRT.thetaToTargetBeta(chTheta[q.chapter] ?? IRT.getEffectiveTheta(session.chapter));
-      const eloScore = Math.max(0, 28 - Math.abs(q.level - targetBeta) * 10);
+      // Cross-chapter Concept Transfer boost for weak shared tax rules
+      const conceptBoost = Concepts.getTransferBonus(q, lastQ);
       const coverageBonus = session.chapter === 0 ? (1 - (chSeenRatio[q.chapter] || 0)) * 10 : 0;
       const leechBoost = Math.min(18, (r.lapses || 0) * 6);
 
       let diversityPenalty = 0;
       if (session.chapter === 0 && lastQ && q.chapter === lastQ.chapter) diversityPenalty += 14;
       if (lastQ && prevQ && q.level === lastQ.level && q.level === prevQ.level) diversityPenalty += 8;
-      if (lastConcepts && Concepts.getQuestionConcepts(q).some(t => lastConcepts.has(t))) diversityPenalty += 7;
+      // Only cool down same-chapter concept repetition so cross-chapter transfer still fires!
+      if (lastQ && q.chapter === lastQ.chapter && lastConcepts && Concepts.getQuestionConcepts(q).some(t => lastConcepts.has(t))) {
+        diversityPenalty += 8;
+      }
+      // Subtle pacing boost for Mức 1-2 after 3 consecutive heavy items
+      const pacingBonus = needsBreather && q.level <= 2 ? 16 : 0;
 
       const retrievability = IRT.getRetrievability(r, turn, nowMs);
       const forgettingUrgency = r.attempts > 0 ? (1 - retrievability) * 42 : 0;
 
+      let score = 0;
       if (r.attempts === 0) {
-        score = 96 + (session.levelFilter === "auto" ? eloScore * 0.78 : 16) + conceptBoost + coverageBonus;
+        score = 96 + (session.levelFilter === "auto" ? infoScore * 0.85 : 16) + conceptBoost + coverageBonus + pacingBonus;
       } else if (r.lastResult === false && turn >= r.dueTurn) {
         const turnsSince = Math.max(1, turn - (r.lastAnsweredTurn || 0));
-        score = 120 + (55 - r.mastery) + Math.min(22, turnsSince * 1.2) + leechBoost + conceptBoost * 0.4;
+        score = 120 + (55 - r.mastery) + Math.min(22, turnsSince * 1.2) + leechBoost + conceptBoost * 0.4 + pacingBonus * 0.5;
       } else if ((r.dueTurn > 0 && turn >= r.dueTurn) || retrievability < 0.45) {
         const overdueTurns = Math.min(45, Math.max(0, turn - r.dueTurn));
         if (r.mastery >= 85 && retrievability >= 0.45) {
-          score = 54 + overdueTurns * 0.45 + forgettingUrgency * 0.35 + conceptBoost * 0.25;
+          score = 54 + overdueTurns * 0.45 + forgettingUrgency * 0.35 + conceptBoost * 0.25 + pacingBonus;
         } else {
-          score = 72 + Math.min(22, overdueTurns * 0.45) + (85 - r.mastery) * 0.22 + forgettingUrgency * 0.65 + leechBoost + conceptBoost * 0.25;
+          score = 72 + Math.min(22, overdueTurns * 0.45) + (85 - r.mastery) * 0.22 + forgettingUrgency * 0.65 + leechBoost + conceptBoost * 0.25 + pacingBonus;
         }
       } else if (r.lastResult === false) {
         score = 26 + leechBoost * 0.5 + conceptBoost * 0.2;
       } else {
-        score = Math.max(4, 34 - r.mastery * 0.3) + eloScore * 0.28 + forgettingUrgency * 0.4 + conceptBoost * 0.35;
+        score = Math.max(4, 34 - r.mastery * 0.3) + infoScore * 0.28 + forgettingUrgency * 0.4 + conceptBoost * 0.35 + pacingBonus;
       }
 
       score = score - diversityPenalty + Math.random() * 6;
@@ -241,29 +284,62 @@
 
   function pickNextWeakQuestion(session) {
     const pool = getScopedQuestions(session.chapter, session.mode, session.levelFilter);
-    const { getRecord } = TAX_APP.Storage;
+    const { STATE, getRecord } = TAX_APP.Storage;
+    const turn = STATE.turnCount || 0;
     const weak = pool.filter(q => {
       const r = getRecord(q.id);
       return r.attempts > 0 && (r.lastResult === false || r.mastery < 70);
     });
     if (!weak.length) return null;
 
-    const recentSet = new Set(session.recentIds.slice(-Math.max(1, weak.length - 1)));
+    const recentSet = new Set(session.recentIds.slice(-Math.max(1, Math.min(6, weak.length - 1))));
     let candidates = weak.filter(q => !recentSet.has(q.id));
     if (!candidates.length) candidates = weak;
-    candidates.sort((a, b) => getRecord(a.id).mastery - getRecord(b.id).mastery);
-    return { q: candidates[0] };
+
+    const lastQ = session.recentQuestions ? session.recentQuestions[session.recentQuestions.length - 1] : null;
+    const lastConcepts = lastQ ? new Set(Concepts.getQuestionConcepts(lastQ)) : null;
+
+    const scored = candidates.map(q => {
+      const r = getRecord(q.id);
+      const turnsSince = Math.max(0, turn - (r.lastAnsweredTurn || 0));
+      const leechBoost = Math.min(24, (r.lapses || 0) * 8);
+      const staleness = Math.min(22, turnsSince * 0.9);
+      const conceptBoost = Concepts.getTransferBonus(q, lastQ) * 0.35;
+      const samePenalty = lastQ && q.chapter === lastQ.chapter && lastConcepts && Concepts.getQuestionConcepts(q).some(t => lastConcepts.has(t)) ? 10 : 0;
+      const score = (100 - r.mastery) + leechBoost + staleness + conceptBoost - samePenalty + Math.random() * 6;
+      return { q, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    return { q: scored[0].q };
+  }
+
+  function scoreExamCandidate(q, turn, nowMs) {
+    const r = TAX_APP.Storage.getRecord(q.id);
+    if (r.attempts === 0) return 32 + Math.random() * 14; // unseen syllabus priority
+    const retrievability = IRT.getRetrievability(r, turn, nowMs);
+    const staleBonus = (1 - retrievability) * 28;
+    const lapseBonus = Math.min(20, (r.lapses || 0) * 7);
+    const weakBonus = r.lastResult === false ? 18 : Math.max(0, (70 - r.mastery) * 0.25);
+    return staleBonus + lapseBonus + weakBonus + Math.random() * 12;
   }
 
   function buildExamItems(chapterId, totalCount) {
     const questions = TAX_APP.QUESTIONS;
     const scope = chapterId === 0 ? questions : questions.filter(q => q.chapter === chapterId);
     const count = Math.min(totalCount || 20, scope.length);
+    const { STATE } = TAX_APP.Storage;
+    const turn = STATE.turnCount || 0;
+    const nowMs = Date.now();
     const byLv = { 1: [], 2: [], 3: [], 4: [] };
 
     scope.forEach(q => byLv[q.level].push(q));
     [1, 2, 3, 4].forEach(lv => {
-      byLv[lv] = shuffleArray(byLv[lv]);
+      // Weighted ordering: prefer unseen/stale/lapsed items while keeping randomness
+      byLv[lv] = byLv[lv]
+        .map(q => ({ q, w: scoreExamCandidate(q, turn, nowMs) }))
+        .sort((a, b) => b.w - a.w)
+        .map(x => x.q);
     });
 
     const selected = [];
@@ -305,12 +381,38 @@
     });
   }
 
-  // Keep TAX_APP.Engine facade clean and familiar
+  // Projected real-time Exam Readiness % weighted by FSRS retrievability across all 240 items
+  function getExamReadiness(chapterId) {
+    const qs = chapterId === 0 ? TAX_APP.QUESTIONS : TAX_APP.QUESTIONS.filter(q => q.chapter === chapterId);
+    if (!qs.length) return { readiness: 0, thetaSE: 1.0, speedFactor: 1.0 };
+    const { STATE, getRecord } = TAX_APP.Storage;
+    const turn = STATE.turnCount || 0;
+    const nowMs = Date.now();
+    let weightedSum = 0;
+    let totalWeight = 0;
+
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i];
+      const r = getRecord(q.id);
+      const lvWeight = q.level === 2 ? 1.15 : q.level === 3 ? 1.1 : 1.0;
+      const retrievability = r.attempts > 0 ? IRT.getRetrievability(r, turn, nowMs) : 0;
+      weightedSum += lvWeight * r.mastery * retrievability;
+      totalWeight += lvWeight;
+    }
+
+    return {
+      readiness: Math.round(weightedSum / totalWeight),
+      thetaSE: IRT.getThetaSE(chapterId),
+      speedFactor: +(STATE.rtRatioEma || 1.0).toFixed(2)
+    };
+  }
+
   TAX_APP.Engine = {
     LEVEL_META: IRT.LEVEL_META,
     EXPECTED_MS: IRT.EXPECTED_MS,
     getScopedQuestions,
     getLevelMastery,
+    getExamReadiness,
     getAdaptiveTargetLevel: IRT.getAdaptiveTargetLevel,
     shuffleOptions,
     recordAnswer,

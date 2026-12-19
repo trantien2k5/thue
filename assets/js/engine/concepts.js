@@ -42,9 +42,52 @@
     return tags;
   }
 
+  let _coGraph = null;
+
+  // Build normalized concept co-occurrence graph across all questions (runs once in <1ms)
+  function getCoOccurrenceGraph() {
+    if (_coGraph) return _coGraph;
+    const graph = {};
+    const tagFreq = {};
+    const qs = TAX_APP.QUESTIONS || [];
+
+    for (let i = 0; i < qs.length; i++) {
+      const tags = getQuestionConcepts(qs[i]);
+      for (let a = 0; a < tags.length; a++) {
+        const ta = tags[a];
+        tagFreq[ta] = (tagFreq[ta] || 0) + 1;
+        for (let b = a + 1; b < tags.length; b++) {
+          const tb = tags[b];
+          if (!graph[ta]) graph[ta] = {};
+          if (!graph[tb]) graph[tb] = {};
+          graph[ta][tb] = (graph[ta][tb] || 0) + 1;
+          graph[tb][ta] = (graph[tb][ta] || 0) + 1;
+        }
+      }
+    }
+
+    // Convert raw counts to cosine-like strength in [0, 1]
+    const normGraph = {};
+    for (const [ta, neighbors] of Object.entries(graph)) {
+      const list = [];
+      for (const [tb, count] of Object.entries(neighbors)) {
+        const denom = Math.sqrt((tagFreq[ta] || 1) * (tagFreq[tb] || 1));
+        const strength = +(count / denom).toFixed(3);
+        if (strength >= 0.14) list.push({ tag: tb, strength });
+      }
+      list.sort((a, b) => b.strength - a.strength);
+      if (list.length) normGraph[ta] = list;
+    }
+
+    _coGraph = normGraph;
+    return normGraph;
+  }
+
   function updateConceptWeakness(q, isCorrect) {
     const { STATE } = TAX_APP.Storage;
     const tags = getQuestionConcepts(q);
+    const graph = getCoOccurrenceGraph();
+
     tags.forEach(tag => {
       const cur = STATE.conceptWeakness[tag] || 0;
       if (isCorrect) {
@@ -53,6 +96,14 @@
         else STATE.conceptWeakness[tag] = next;
       } else {
         STATE.conceptWeakness[tag] = Math.min(5, +(cur + 1.2).toFixed(2));
+        // Propagate partial weakness to closely co-occurring neighbor concepts
+        const neighbors = graph[tag] || [];
+        neighbors.slice(0, 3).forEach(nb => {
+          if (tags.includes(nb.tag)) return;
+          const nbCur = STATE.conceptWeakness[nb.tag] || 0;
+          const delta = +(0.42 * nb.strength).toFixed(2);
+          if (delta > 0) STATE.conceptWeakness[nb.tag] = Math.min(4, +(nbCur + delta).toFixed(2));
+        });
       }
     });
   }
@@ -72,9 +123,20 @@
     return { tag: bestTag, weight: bestScore };
   }
 
+  function getTransferBonus(q, lastQ) {
+    const weak = getTopWeakConcept(q);
+    if (weak.weight < 0.8) return 0;
+    const base = Math.min(36, weak.weight * 13);
+    // Reward cross-chapter concept transfer when the learner missed a shared tax rule in another chapter
+    const isCrossChapter = lastQ && q.chapter !== lastQ.chapter;
+    return isCrossChapter ? Math.min(44, base + 10) : base;
+  }
+
   TAX_APP.Concepts = {
     getQuestionConcepts,
+    getCoOccurrenceGraph,
     updateConceptWeakness,
-    getTopWeakConcept
+    getTopWeakConcept,
+    getTransferBonus
   };
 })(window);

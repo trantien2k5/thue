@@ -46,8 +46,13 @@
          </div>`
       : "";
 
+    const readiness = Engine.getExamReadiness(0);
     rows += `
-      <div style="margin-top:12px;font-size:0.84rem;background:var(--surface-2);padding:10px 12px;border-radius:10px;">
+      <div style="margin-top:12px;font-size:0.84rem;background:var(--primary-soft);padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span><b>Độ sẵn sàng thi (theo trí nhớ thực):</b> <b style="color:var(--primary);">${readiness.readiness}%</b></span>
+        <span style="font-size:0.76rem;color:var(--muted);">SE(θ)=±${readiness.thetaSE.toFixed(2)} • Tốc độ=${readiness.speedFactor}×</span>
+      </div>
+      <div style="margin-top:10px;font-size:0.84rem;background:var(--surface-2);padding:10px 12px;border-radius:10px;">
         <b>Độ thành thạo theo cấp độ (Toàn bộ):</b>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
           <span>Mức 1 (Cơ bản): <b>${lm[1]}%</b></span>

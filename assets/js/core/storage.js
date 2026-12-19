@@ -12,7 +12,8 @@
       totalCorrect: 0,
       turnCount: 0,
       theta: {}, // chapterId (0 = overall) -> skill rating 1.0..4.2
-      conceptWeakness: {} // conceptTag -> weakness score >= 0
+      conceptWeakness: {}, // conceptTag -> weakness score >= 0
+      rtRatioEma: 1.0 // personalized reading-speed factor relative to EXPECTED_MS
     };
   }
 
@@ -32,7 +33,11 @@
             conceptWeakness:
               parsed.conceptWeakness && typeof parsed.conceptWeakness === "object"
                 ? parsed.conceptWeakness
-                : {}
+                : {},
+            rtRatioEma:
+              typeof parsed.rtRatioEma === "number" && Number.isFinite(parsed.rtRatioEma)
+                ? Math.max(0.45, Math.min(2.2, parsed.rtRatioEma))
+                : 1.0
           };
         }
       }
@@ -62,6 +67,12 @@
       correct,
       streak: Math.max(0, Number(v.streak) || 0),
       lapses: Math.max(0, Number(v.lapses) || 0),
+      stabilityHours: Number.isFinite(Number(v.stabilityHours))
+        ? Math.max(0, Math.min(4320, +Number(v.stabilityHours).toFixed(2)))
+        : 0,
+      diffBias: Number.isFinite(Number(v.diffBias))
+        ? Math.max(-0.8, Math.min(1.2, +Number(v.diffBias).toFixed(3)))
+        : 0,
       dueTurn: Math.max(0, Number(v.dueTurn) || 0),
       gapTurns: Math.max(0, Number(v.gapTurns) || 0),
       mastery: Math.max(0, Math.min(100, Number(v.mastery) || 0)),
@@ -79,6 +90,8 @@
         correct: 0,
         streak: 0,
         lapses: 0,
+        stabilityHours: 0,
+        diffBias: 0,
         dueTurn: 0,
         gapTurns: 0,
         mastery: 0,
@@ -130,6 +143,10 @@
       }
     }
     const totalAnswered = Math.max(0, Number(src.totalAnswered) || 0);
+    const rtRatio =
+      typeof src.rtRatioEma === "number" && Number.isFinite(src.rtRatioEma)
+        ? Math.max(0.45, Math.min(2.2, +src.rtRatioEma.toFixed(3)))
+        : 1.0;
     return {
       theme: src.theme === "dark" ? "dark" : "light",
       records: cleanRecords,
@@ -138,6 +155,7 @@
       turnCount: Math.max(0, Number(src.turnCount) || 0),
       theta: cleanTheta,
       conceptWeakness: cleanWeakness,
+      rtRatioEma: rtRatio,
       recordCount: Object.keys(cleanRecords).length
     };
   }
@@ -151,6 +169,7 @@
     STATE.turnCount = data.turnCount;
     STATE.theta = data.theta;
     STATE.conceptWeakness = data.conceptWeakness;
+    STATE.rtRatioEma = data.rtRatioEma;
     saveState();
     return data;
   }
@@ -174,6 +193,7 @@
     STATE.turnCount = 0;
     STATE.theta = {};
     STATE.conceptWeakness = {};
+    STATE.rtRatioEma = 1.0;
     saveState();
   }
 
