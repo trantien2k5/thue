@@ -367,7 +367,7 @@
     "chapter": 5,
     "level": 3,
     "topic": "Chi phí bổ sung cho R&D & giảm phát thải Net Zero (điểm mới Luật 67/2025)",
-    "q": "Theo điểm a và b11 khoản 4 Chương 5 (Luật Thuế TNDN 67/2025/QH15), khoản chi mới nào được ghi nhận vào chi phí được trừ để khuyến khích chuyển đổi xanh và đổi mới sáng tạo?",
+    "q": "Theo Luật Thuế TNDN 67/2025/QH15, khoản chi mới nào được ghi nhận vào chi phí được trừ để khuyến khích chuyển đổi xanh và đổi mới sáng tạo?",
     "options": [
       "Khoản tiền phạt vi phạm hành chính do xả thải vượt ngưỡng môi trường cho phép và toàn bộ chi phí khắc phục hậu quả ô nhiễm môi trường không gắn với hoạt động SXKD",
       "Chi phí đầu tư xây dựng khu nghỉ dưỡng, biệt thự riêng cho gia đình giám đốc và chi phí giải trí nội bộ phát sinh không có đầy đủ hóa đơn chứng từ hợp pháp",
@@ -487,7 +487,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "3 đặc điểm cơ bản của thuế TNDN",
-    "q": "Theo mục 1.2 Chương 5, đâu là 3 đặc điểm cơ bản của thuế Thu nhập doanh nghiệp?",
+    "q": "Đâu là 3 đặc điểm cơ bản của thuế Thu nhập doanh nghiệp?",
     "options": [
       "Thu theo tỷ lệ % cố định trên tổng doanh thu bất kể doanh nghiệp lãi hay lỗ; Chỉ áp dụng đối với hộ kinh doanh cá thể; Không có bất kỳ chính sách ưu đãi thuế nào hiện hành",
       "Đánh vào thu nhập của tổ chức/pháp nhân kinh doanh (thường coi như thuế đánh vào vốn); Phụ thuộc kết quả kinh doanh; Có nhiều chính sách ưu đãi vì mục tiêu kinh tế - xã hội",
@@ -502,7 +502,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "Khái niệm Cơ sở thường trú (CSTT) của doanh nghiệp nước ngoài",
-    "q": "Theo mục 2.3 (trang 9 Chương 5), 'Cơ sở thường trú của doanh nghiệp nước ngoài' là gì?",
+    "q": "'Cơ sở thường trú của doanh nghiệp nước ngoài' là gì?",
     "options": [
       "Trang thông tin điện tử hoặc ứng dụng bán hàng có máy chủ đặt hoàn toàn ở nước ngoài và không có địa điểm kinh doanh hay người đại diện nào tại Việt Nam",
       "Cơ quan hải quan hoặc kho ngoại quan tại cửa khẩu biên giới nơi hàng hóa nhập khẩu của doanh nghiệp nước ngoài thực hiện thủ tục thông quan vào Việt Nam",
@@ -517,7 +517,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "Thu nhập miễn thuế TNDN lĩnh vực nông nghiệp & xã hội hóa",
-    "q": "Khoản thu nhập nào sau đây được MIỄN thuế TNDN theo mục 3 Chương 5 (Luật 67/2025/QH15)?",
+    "q": "Khoản thu nhập nào sau đây được MIỄN thuế TNDN theo Luật 67/2025/QH15?",
     "options": [
       "Thu nhập từ kinh doanh bất động sản cao cấp tại thành phố trực thuộc Trung ương; chuyển nhượng quyền sử dụng đất thương mại; dịch vụ môi giới căn hộ nghỉ dưỡng",
       "Thu nhập từ đánh bắt hải sản, làm muối; dịch vụ kỹ thuật trực tiếp phục vụ nông nghiệp; phần thu nhập không chia của cơ sở xã hội hóa giáo dục, y tế để lại đầu tư phát triển",
@@ -532,7 +532,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "Thu nhập miễn thuế của đơn vị sự nghiệp công lập & nhiệm vụ Nhà nước giao",
-    "q": "Theo khoản 11 và 14 mục 3 Chương 5 (Luật 67/2025/QH15), tổ chức nào được miễn thuế TNDN đối với phần thu nhập thực hiện nhiệm vụ Nhà nước giao hoặc dịch vụ công thiết yếu?",
+    "q": "Theo Luật 67/2025/QH15, tổ chức nào được miễn thuế TNDN đối với phần thu nhập thực hiện nhiệm vụ Nhà nước giao hoặc dịch vụ công thiết yếu?",
     "options": [
       "Mọi công ty chứng khoán niêm yết, quỹ đầu tư mạo hiểm tư nhân, công ty quản lý quỹ mở và doanh nghiệp kinh doanh dịch vụ bảo hiểm thương mại trong lĩnh vực tài chính - ngân hàng",
       "Tất cả các ngân hàng thương mại cổ phần tư nhân trên toàn quốc, tổ chức tín dụng nước ngoài có chi nhánh tại Việt Nam và các công ty tài chính tiêu dùng hoạt động vì lợi nhuận thương mại",
@@ -547,7 +547,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "Các khoản chi được trừ đặc thù cho quốc phòng, đoàn thể, đào tạo nghề, HIV",
-    "q": "Khoản chi thực tế phát sinh nào sau đây ĐƯỢC tính vào chi phí được trừ theo mục 4b Chương 5?",
+    "q": "Khoản chi thực tế phát sinh nào sau đây ĐƯỢC tính vào chi phí được trừ?",
     "options": [
       "Chi đầu tư xây dựng cơ bản hình thành tài sản cố định đưa thẳng toàn bộ vào chi phí trong kỳ; chi mua sắm cổ phần vốn góp tại doanh nghiệp khác; chi trả nợ gốc vay",
       "Chi phí mua quà biếu tặng cho cá nhân bên ngoài không phục vụ SXKD; chi ủng hộ giải trí tự phát không có chứng từ hợp lệ; chi phí cá nhân của chủ sở hữu doanh nghiệp",
@@ -577,7 +577,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "Khung thời gian trích khấu hao các loại TSCĐ (TT45/2013/TT-BTC)",
-    "q": "Theo bảng khung thời gian trích khấu hao TSCĐ mới (trang 36 Chương 5), khung thời gian trích khấu hao của 'Nhà cửa loại kiên cố' và 'Phương tiện vận tải đường bộ' lần lượt là:",
+    "q": "Theo bảng khung thời gian trích khấu hao TSCĐ mới, khung thời gian trích khấu hao của 'Nhà cửa loại kiên cố' và 'Phương tiện vận tải đường bộ' lần lượt là:",
     "options": [
       "Nhà cửa kiên cố: 15 năm cố định; Phương tiện vận tải đường bộ: 15 năm cố định",
       "Nhà cửa kiên cố: 3 – 8 năm; Phương tiện vận tải đường bộ: 1 – 3 năm",
@@ -592,7 +592,7 @@
     "chapter": 5,
     "level": 1,
     "topic": "Các khoản thu nhập khác phổ biến (tiền gửi, ngoại tệ, bỏ sót năm trước)",
-    "q": "Khoản thu nào sau đây phải kê khai vào 'Thu nhập khác' để tính thuế TNDN (trang 42–44 Chương 5)?",
+    "q": "Khoản thu nào sau đây phải kê khai vào 'Thu nhập khác' để tính thuế TNDN?",
     "options": [
       "Lãi tiền gửi ngân hàng, lãi cho vay vốn; thu nhập từ bán ngoại tệ; thu nhập SXKD của những năm trước bị bỏ sót phát hiện ra",
       "Thuế GTGT đầu ra thu hộ Nhà nước của doanh nghiệp nộp theo phương pháp khấu trừ; khoản tiền thu hộ, chi hộ đúng theo thỏa thuận ủy quyền",

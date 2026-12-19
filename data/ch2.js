@@ -457,7 +457,7 @@
     "chapter": 2,
     "level": 1,
     "topic": "Chức năng ngắn hạn của thuế xuất nhập khẩu",
-    "q": "Trong ngắn hạn, thuế xuất khẩu và thuế nhập khẩu đóng vai trò gì đối với nền kinh tế (mục 1.2)?",
+    "q": "Trong ngắn hạn, thuế xuất khẩu và thuế nhập khẩu đóng vai trò gì đối với nền kinh tế?",
     "options": [
       "Là công cụ tham gia điều hành xuất nhập khẩu, điều chỉnh cung cầu trong-ngoài nước và can thiệp thị trường vì mục tiêu kinh tế vĩ mô",
       "Là công cụ nhằm xóa bỏ hoàn toàn hoạt động nhập khẩu nguyên liệu và máy móc thiết bị từ nước ngoài vào phục vụ sản xuất nội địa",
@@ -472,7 +472,7 @@
     "chapter": 2,
     "level": 1,
     "topic": "Đặc điểm nhận diện Khu phi thuế quan",
-    "q": "Theo quy định tại mục 1.3 Chương 2, đặc điểm vật lý và pháp lý bắt buộc của 'khu phi thuế quan' là gì?",
+    "q": "Theo quy định hiện hành, đặc điểm vật lý và pháp lý bắt buộc của 'khu phi thuế quan' là gì?",
     "options": [
       "Nằm ngoài lãnh thổ Việt Nam, có quy chế pháp lý độc lập và hoàn toàn không chịu sự kiểm tra, giám sát của cơ quan hải quan hay thuế vụ Việt Nam",
       "Nằm trong lãnh thổ Việt Nam, có ranh giới địa lý xác định, ngăn cách với bên ngoài bằng hàng rào cứng và bảo đảm kiểm tra giám sát của cơ quan hải quan",
@@ -487,7 +487,7 @@
     "chapter": 2,
     "level": 1,
     "topic": "Công thức tính thuế XNK theo tỷ lệ % và tuyệt đối",
-    "q": "Theo mục 2 Chương 2, số tiền thuế XNK phải nộp trong trường hợp áp dụng thuế suất tỷ lệ phần trăm được tính như thế nào?",
+    "q": "Số tiền thuế XNK phải nộp trong trường hợp áp dụng thuế suất tỷ lệ phần trăm được tính như thế nào?",
     "options": [
       "Số lượng đơn vị từng mặt hàng ghi trên hợp đồng ngoại thương × Mức thuế tuyệt đối cố định quy định trên một đơn vị hàng hóa đó",
       "Số lượng hàng hóa tiêu thụ thực tế trên thị trường nội địa × Giá bán lẻ niêm yết đã có thuế GTGT × Thuế suất nhập khẩu ưu đãi",
@@ -547,7 +547,7 @@
     "chapter": 2,
     "level": 1,
     "topic": "Miễn thuế hàng phi thương mại, hội chợ triển lãm",
-    "q": "Trường hợp nào sau đây được MIỄN thuế xuất khẩu, thuế nhập khẩu theo mục 5.1 Chương 2?",
+    "q": "Trường hợp nào sau đây được MIỄN thuế xuất khẩu, thuế nhập khẩu?",
     "options": [
       "Hàng hóa tiêu dùng xa xỉ nhập khẩu từ nước ngoài về trưng bày và bán lẻ trực tiếp trong các hệ thống siêu thị, trung tâm thương mại ở nội địa",
       "Nguyên liệu, vật tư, linh kiện nhập khẩu từ nước ngoài dùng để sản xuất hàng hóa tiêu thụ hoàn toàn trong thị trường nội địa tại Việt Nam",
@@ -592,7 +592,7 @@
     "chapter": 2,
     "level": 1,
     "topic": "Thời hạn nộp thuế xuất nhập khẩu thông thường",
-    "q": "Theo quy định chung tại mục 5.3 (trang 32 Chương 2), hàng hóa xuất khẩu, nhập khẩu thuộc đối tượng chịu thuế (không có bảo lãnh và không thuộc chế độ ưu tiên) phải nộp thuế vào thời điểm nào?",
+    "q": "Theo quy định chung, hàng hóa xuất khẩu, nhập khẩu thuộc đối tượng chịu thuế (không có bảo lãnh và không thuộc chế độ ưu tiên) phải nộp thuế vào thời điểm nào?",
     "options": [
       "Trước khi thông quan hoặc giải phóng hàng hóa theo quy định của Luật Hải quan",
       "Trong vòng 90 ngày kể từ ngày hàng hóa nhập khẩu được vận chuyển về kho doanh nghiệp",

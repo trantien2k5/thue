@@ -187,7 +187,7 @@
     "chapter": 6,
     "level": 2,
     "topic": "Ưu đãi thuế TNCN công nghệ cao & quỹ mở (Luật 109/2025)",
-    "q": "Chính sách ưu đãi miễn/giảm thuế TNCN mới nào được quy định tại Mục 5 Chương 6 (Luật 109/2025/QH15)?",
+    "q": "Chính sách ưu đãi miễn/giảm thuế TNCN mới nào được quy định tại Luật 109/2025/QH15?",
     "options": [
       "Miễn thuế TNCN vĩnh viễn cho cá nhân bán hàng trực tuyến và livestream có doanh thu dưới 5 tỷ đồng/năm; miễn thuế cho hoạt động cho thuê nhà ở xã hội và giảm 50% thuế cho người làm môi giới bất động sản",
       "Giảm 50% thuế TNCN cho thu nhập từ trúng thưởng xổ số, trò chơi có thưởng tại casino và quà tặng tài sản phải đăng ký; miễn thuế 03 năm cho tiền lương nhân viên kinh doanh tại doanh nghiệp khởi nghiệp",
@@ -367,7 +367,7 @@
     "chapter": 6,
     "level": 3,
     "topic": "Tính thuế chuyển nhượng tài sản số / vàng miếng (Luật 109/2025)",
-    "q": "Theo hướng dẫn tại Chương 6 về Luật Thuế TNCN 109/2025/QH15, nếu cá nhân thực hiện chuyển nhượng tài sản số với giá trị chuyển nhượng 500.000.000 đồng (thuộc diện điều chỉnh), thuế suất và số thuế tính theo từng lần chuyển nhượng được xác định là:",
+    "q": "Theo Luật Thuế TNCN 109/2025/QH15, nếu cá nhân thực hiện chuyển nhượng tài sản số với giá trị chuyển nhượng 500.000.000 đồng (thuộc diện điều chỉnh), thuế suất và số thuế tính theo từng lần chuyển nhượng được xác định là:",
     "options": [
       "Thuế suất 10%; Số thuế = 50.000.000 đồng",
       "Thuế suất 2%; Số thuế = 10.000.000 đồng",
@@ -412,7 +412,7 @@
     "chapter": 6,
     "level": 3,
     "topic": "Tính thuế cá nhân không cư trú có thu nhập kinh doanh",
-    "q": "Một cá nhân không cư trú tại Việt Nam phát sinh doanh thu kinh doanh tại Việt Nam gồm 300 triệu đồng từ bán hàng hóa và 100 triệu đồng từ cung cấp dịch vụ tư vấn. Theo mục 7.1 Chương 6, tổng số thuế TNCN phải nộp là:",
+    "q": "Một cá nhân không cư trú tại Việt Nam phát sinh doanh thu kinh doanh tại Việt Nam gồm 300 triệu đồng từ bán hàng hóa và 100 triệu đồng từ cung cấp dịch vụ tư vấn. Tổng số thuế TNCN phải nộp là:",
     "options": [
       "8.000.000 đồng (1% hàng hóa + 5% dịch vụ)",
       "3.500.000 đồng (0,5% hàng hóa + 2% dịch vụ)",
@@ -517,7 +517,7 @@
     "chapter": 6,
     "level": 1,
     "topic": "Các khoản tiền thưởng KHÔNG tính vào thu nhập chịu thuế TNCN",
-    "q": "Khoản tiền thưởng nào sau đây KHÔNG tính vào thu nhập chịu thuế TNCN theo mục 3 (trang 24–25 Chương 6)?",
+    "q": "Khoản tiền thưởng nào sau đây KHÔNG tính vào thu nhập chịu thuế TNCN?",
     "options": [
       "Tiền thưởng kèm theo danh hiệu được Nhà nước phong tặng, giải thưởng quốc gia/quốc tế được NN thừa nhận, thưởng sáng chế/phát minh được công nhận và thưởng phát hiện khai báo vi phạm pháp luật",
       "Tiền thưởng tháng lương thứ 13, thưởng KPI hoàn thành mục tiêu cuối năm, tiền thưởng nóng dự án và các khoản thưởng năng suất định kỳ do công ty chi trả theo quy chế tài chính nội bộ của doanh nghiệp",
@@ -532,7 +532,7 @@
     "chapter": 6,
     "level": 1,
     "topic": "Phân loại thu nhập từ tiền lương, tiền công (thù lao, HĐQT, lợi ích)",
-    "q": "Khoản thu nhập nào sau đây được tính vào thu nhập chịu thuế từ TIỀN LƯƠNG, TIỀN CÔNG của người lao động (mục 2.2)?",
+    "q": "Khoản thu nhập nào sau đây được tính vào thu nhập chịu thuế từ TIỀN LƯƠNG, TIỀN CÔNG của người lao động?",
     "options": [
       "Cổ tức chia từ cổ phần nắm giữ tại công ty đại chúng, lợi tức chia từ phần vốn góp trong công ty TNHH và lãi nhận được từ hợp đồng cho doanh nghiệp khác vay vốn",
       "Tiền trúng thưởng xổ số kiến thiết, trúng thưởng từ các chương trình khuyến mại thương mại, giải thưởng trò chơi có thưởng và các giải thưởng cuộc thi có giá trị",
@@ -547,7 +547,7 @@
     "chapter": 6,
     "level": 1,
     "topic": "Miễn thuế nhà ở duy nhất, lương hưu, học bổng, làm thêm giờ ban đêm",
-    "q": "Nhóm thu nhập nào sau đây thuộc diện ĐƯỢC MIỄN thuế thu nhập cá nhân (mục 4 Chương 6)?",
+    "q": "Nhóm thu nhập nào sau đây thuộc diện ĐƯỢC MIỄN thuế thu nhập cá nhân?",
     "options": [
       "Tiền lương chính thức hàng tháng vượt trên mức giảm trừ bản thân 15,5 triệu đồng, tiền phụ cấp chức vụ, phụ cấp trách nhiệm và khoản tiền thưởng năng suất hàng quý do doanh nghiệp chi trả",
       "Chuyển nhượng nhà ở/đất ở duy nhất tại Việt Nam; tiền lương hưu do Quỹ BHXH chi trả; học bổng; phần tiền lương làm việc ban đêm, làm thêm giờ và trả cho những ngày không nghỉ phép",
@@ -562,7 +562,7 @@
     "chapter": 6,
     "level": 1,
     "topic": "Thủ tục miễn/giảm thuế TNCN khi gặp thiên tai, hỏa hoạn, bệnh hiểm nghèo",
-    "q": "Cá nhân gặp khó khăn do thiên tai, hỏa hoạn, tai nạn, bệnh hiểm nghèo ảnh hưởng đến khả năng nộp thuế được xét giảm thuế TNCN ở mức nào (mục 5)?",
+    "q": "Cá nhân gặp khó khăn do thiên tai, hỏa hoạn, tai nạn, bệnh hiểm nghèo ảnh hưởng đến khả năng nộp thuế được xét giảm thuế TNCN ở mức nào?",
     "options": [
       "Không được xét giảm đối với thuế thu nhập cá nhân mà chỉ được hỗ trợ giãn nộp thuế đối với thu nhập tiền lương theo quyết định cơ quan thuế",
       "Được miễn 100% thuế TNCN đối với mọi khoản thu nhập chịu thuế trong vòng 05 năm tài chính liên tiếp kể từ khi xảy ra thiên tai hoặc bệnh hiểm nghèo",

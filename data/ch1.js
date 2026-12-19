@@ -457,7 +457,7 @@
     "chapter": 1,
     "level": 1,
     "topic": "Khái niệm đầy đủ về Thuế theo luật",
-    "q": "Theo định nghĩa trong Chương 1 (mục 1.2.1), thuế là gì?",
+    "q": "Theo định nghĩa pháp luật thuế, thuế là gì?",
     "options": [
       "Một khoản nộp ngân sách nhà nước bắt buộc của tổ chức, hộ gia đình, hộ kinh doanh, cá nhân theo quy định của các luật thuế",
       "Một khoản phí dịch vụ hành chính tự nguyện đóng khi tổ chức hoặc cá nhân có nhu cầu trực tiếp sử dụng dịch vụ công của Nhà nước",
@@ -472,7 +472,7 @@
     "chapter": 1,
     "level": 1,
     "topic": "5 vai trò của thuế trong nền kinh tế",
-    "q": "Nội dung nào sau đây KHÔNG phải là vai trò của thuế được nêu trong Chương 1 (mục 1.2.3)?",
+    "q": "Nội dung nào sau đây KHÔNG phải là vai trò của thuế?",
     "options": [
       "Công cụ điều tiết vĩ mô nền kinh tế và phân phối lại thu nhập",
       "Định hướng tiêu dùng",
@@ -487,7 +487,7 @@
     "chapter": 1,
     "level": 1,
     "topic": "Chi tiết thuế thân và thuế điền thời nhà Trần",
-    "q": "Theo sử sách thời nhà Trần (mục 1.1.2), thuế thân và thuế điền được quy định căn bản như thế nào?",
+    "q": "Theo sử sách thời nhà Trần, thuế thân và thuế điền được quy định căn bản như thế nào?",
     "options": [
       "Thuế điền chỉ đánh vào đất ở khu vực đô thị và miễn hoàn toàn cho ruộng tư; thuế thân thu bằng lao dịch bắt buộc thay vì nộp bằng tiền hoặc hiện vật",
       "Thuế thân được thu cố định bằng thóc theo từng nhân khẩu trưởng thành; thuế điền được thu bằng bạc nén theo giá trị sản lượng thu hoạch hàng năm",
@@ -502,7 +502,7 @@
     "chapter": 1,
     "level": 1,
     "topic": "Giai đoạn thứ nhất và thứ ba lịch sử thuế thế giới",
-    "q": "Trong lịch sử phát triển thuế trên thế giới (mục 1.1.1), giai đoạn thứ nhất (từ thế giới cổ đại đến thế kỷ XVI) có đặc trưng gì?",
+    "q": "Trong lịch sử phát triển thuế trên thế giới, giai đoạn thứ nhất (từ thế giới cổ đại đến thế kỷ XVI) có đặc trưng gì?",
     "options": [
       "Đã hoàn thiện toàn bộ hệ thống sắc thuế và các đạo luật thuế hiện đại",
       "Hình thành các loại thuế sơ khai và nhà nước chưa có bộ máy thu thuế hoàn chỉnh",
@@ -532,7 +532,7 @@
     "chapter": 1,
     "level": 1,
     "topic": "Ba chức năng cơ bản của thuế",
-    "q": "Theo mục 1.5 Chương 1, thuế thực hiện ba chức năng cơ bản nào?",
+    "q": "Thuế thực hiện ba chức năng cơ bản nào?",
     "options": [
       "Đảm bảo nguồn thu cho NSNN; Phân phối và phân phối lại; Điều tiết nền kinh tế",
       "Bảo hộ độc quyền doanh nghiệp nhà nước; Cưỡng chế hợp đồng dân sự; Thu phí lệ phí",
@@ -547,7 +547,7 @@
     "chapter": 1,
     "level": 1,
     "topic": "Khái niệm Cơ sở thuế (Tax base)",
-    "q": "Trong các yếu tố của một luật thuế (mục 1.6e), 'Cơ sở thuế' (căn cứ tính thuế) cho biết điều gì?",
+    "q": "Trong các yếu tố của một luật thuế, 'Cơ sở thuế' (căn cứ tính thuế) cho biết điều gì?",
     "options": [
       "Tên gọi pháp lý và thẩm quyền hành chính của cơ quan trực tiếp thu thuế",
       "Thuế được tính trên cái gì (ví dụ: thu nhập chịu thuế, giá bán chưa GTGT)",

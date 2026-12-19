@@ -487,7 +487,7 @@
     "chapter": 3,
     "level": 1,
     "topic": "4 vai trò của thuế Tiêu thụ đặc biệt",
-    "q": "Vai trò nào sau đây thuộc 4 vai trò chính của thuế Tiêu thụ đặc biệt (mục 1.3 Chương 3)?",
+    "q": "Vai trò nào sau đây thuộc 4 vai trò chính của thuế Tiêu thụ đặc biệt?",
     "options": [
       "Cố định giá bán lẻ xăng dầu và điện sinh hoạt; Khuyến khích tiêu dùng đại trà; Tài trợ toàn bộ an sinh; Giảm thuế xuất khẩu",
       "Định hướng sản xuất-nhập khẩu-tiêu dùng; Huy động nguồn thu cho NSNN; Huy động thuận lợi do thu một lần; Điều tiết thu nhập",
@@ -577,7 +577,7 @@
     "chapter": 3,
     "level": 1,
     "topic": "Các trường hợp hoàn thuế TTĐB cơ bản",
-    "q": "Người nộp thuế TTĐB được hoàn lại số tiền thuế TTĐB đã nộp trong trường hợp nào sau đây (mục 4 Chương 3)?",
+    "q": "Người nộp thuế TTĐB được hoàn lại số tiền thuế TTĐB đã nộp trong trường hợp nào sau đây?",
     "options": [
       "Doanh nghiệp kinh doanh bị thua lỗ do chi phí quản lý và chi phí tài chính tăng cao; hàng hóa bị hư hỏng do bảo quản kém; chuyển đổi mô hình công ty cổ phần",
       "Hàng tạm nhập khẩu-tái xuất khẩu; nguyên liệu nhập khẩu để sản xuất/gia công hàng đã thực tế xuất khẩu; số thuế đã nộp lớn hơn số thuế phải nộp khi quyết toán",
@@ -592,7 +592,7 @@
     "chapter": 3,
     "level": 1,
     "topic": "Điều kiện được khấu trừ thuế TTĐB",
-    "q": "Để được khấu trừ thuế TTĐB đã nộp ở khâu nguyên liệu hoặc khâu nhập khẩu, người nộp thuế cần đáp ứng điều kiện cơ bản nào (mục 5)?",
+    "q": "Để được khấu trừ thuế TTĐB đã nộp ở khâu nguyên liệu hoặc khâu nhập khẩu, người nộp thuế cần đáp ứng điều kiện cơ bản nào?",
     "options": [
       "Chỉ áp dụng khi doanh nghiệp xuất khẩu toàn bộ 100% sản lượng sản phẩm sản xuất ra nước ngoài và không phát sinh bất kỳ doanh thu bán hàng nào tại thị trường nội địa",
       "Chỉ cần có bảng kê tự lập nội bộ có xác nhận của giám đốc doanh nghiệp, không bắt buộc phải có hóa đơn GTGT hay chứng từ nộp thuế TTĐB hợp pháp của cơ quan thuế",

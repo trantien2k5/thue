@@ -1,7 +1,13 @@
 # Large source PDFs kept locally (not needed in web app bundle / git repo)
 *.pdf
 
-# OS / editor artifacts
+# Dependencies & local editors
+node_modules/
+.vscode/
+.idea/
+
+# OS / temp artifacts
 .DS_Store
 Thumbs.db
 *.log
+*.tmp

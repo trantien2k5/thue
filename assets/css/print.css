@@ -21,6 +21,7 @@
   }
 
   .top-actions,
+  .app-bar,
   .nav-header,
   .browse-ch-strip,
   .home-menu-group,
@@ -30,6 +31,8 @@
   .quiz-action-bar,
   .q-dots,
   .search-input,
+  .confirm-backdrop,
+  .app-toast,
   .btn-primary,
   .btn-secondary {
     display: none !important;

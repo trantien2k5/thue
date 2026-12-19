@@ -517,7 +517,7 @@
     "chapter": 4,
     "level": 1,
     "topic": "4 đặc điểm cơ bản của thuế GTGT",
-    "q": "Theo mục 1.1 Chương 4, đặc điểm nào sau đây ĐÚNG về đối tượng và phạm vi của thuế GTGT?",
+    "q": "Đặc điểm nào sau đây ĐÚNG về đối tượng và phạm vi của thuế GTGT?",
     "options": [
       "Chỉ đánh một lần duy nhất ở khâu sản xuất đầu tiên hoặc khâu nhập khẩu; các khâu thương mại, phân phối phía sau không còn phát sinh nghĩa vụ thuế",
       "Đánh vào toàn bộ hàng hóa sản xuất tại lãnh thổ Việt Nam, kể cả phần đã xuất khẩu hợp pháp và tiêu dùng hoàn toàn ở thị trường nước ngoài",
@@ -532,7 +532,7 @@
     "chapter": 4,
     "level": 1,
     "topic": "Muối, nông sản sơ chế, tưới tiêu, nhà ở công thuộc diện không chịu thuế GTGT",
-    "q": "Mặt hàng hoặc dịch vụ nào sau đây thuộc đối tượng KHÔNG chịu thuế GTGT (mục 1.5 Chương 4)?",
+    "q": "Mặt hàng hoặc dịch vụ nào sau đây thuộc đối tượng KHÔNG chịu thuế GTGT?",
     "options": [
       "Nước giải khát có đường đóng chai, đóng bình và các loại đồ uống chế biến sẵn phục vụ tiêu dùng bán tại hệ thống siêu thị toàn quốc",
       "Dịch vụ bảo trì, sửa chữa định kỳ hệ thống máy lạnh trung tâm và trang thiết bị văn phòng tại các tòa nhà cao ốc cho thuê thương mại",
@@ -577,7 +577,7 @@
     "chapter": 4,
     "level": 1,
     "topic": "Đối tượng áp dụng phương pháp khấu trừ vs phương pháp trực tiếp",
-    "q": "Theo mục 4 Chương 4, đối tượng nào KHÔNG được áp dụng phương pháp khấu trừ thuế GTGT (mà phải áp dụng phương pháp tính trực tiếp trên doanh thu)?",
+    "q": "Đối tượng nào KHÔNG được áp dụng phương pháp khấu trừ thuế GTGT (mà phải áp dụng phương pháp tính trực tiếp trên doanh thu)?",
     "options": [
       "Hộ, cá nhân sản xuất, kinh doanh (kể cả khi doanh thu trên 1 tỷ đồng)",
       "Hợp tác xã có doanh thu dưới 1 tỷ đồng nhưng tự nguyện đăng ký áp dụng phương pháp khấu trừ",
@@ -592,7 +592,7 @@
     "chapter": 4,
     "level": 1,
     "topic": "Các trường hợp hoàn thuế GTGT khác (đầu tư, người nước ngoài, ODA, ngoại giao)",
-    "q": "Ngoài xuất khẩu và cơ sở chỉ sản xuất hàng 5%, trường hợp nào sau đây được hoàn thuế GTGT theo mục 5 Chương 4?",
+    "q": "Ngoài xuất khẩu và cơ sở chỉ sản xuất hàng 5%, trường hợp nào sau đây được hoàn thuế GTGT?",
     "options": [
       "Cá nhân mang quốc tịch Việt Nam đi du lịch nội địa có hóa đơn giá trị gia tăng mua sắm hàng hóa tiêu dùng tại các siêu thị, trung tâm thương mại lớn trong nước",
       "Mọi doanh nghiệp thương mại trong nước cứ phát sinh số thuế GTGT đầu vào lớn hơn đầu ra trong một kỳ kê khai tháng bất kỳ đều được cơ quan thuế giải quyết hoàn ngay",

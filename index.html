@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="description" content="Ứng dụng ôn luyện trắc nghiệm Thuế Việt Nam 2025–2026 theo thuật toán thích ứng Elo và lặp lại ngắt quãng.">
-  <meta name="theme-color" content="#4f46e5" id="metaThemeColor">
+  <meta name="theme-color" content="#ffffff" id="metaThemeColor">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>Ôn Luyện Thuế Việt Nam 2025–2026</title>
   <script>
@@ -16,17 +19,17 @@
           if (theme === "dark" || theme === "light") {
             document.documentElement.setAttribute("data-theme", theme);
             var meta = document.getElementById("metaThemeColor");
-            if (meta) meta.setAttribute("content", theme === "dark" ? "#080d1a" : "#4f46e5");
+            if (meta) meta.setAttribute("content", theme === "dark" ? "#11182c" : "#ffffff");
           }
         }
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=10">
+  <link rel="stylesheet" href="assets/css/base.css?v=10">
+  <link rel="stylesheet" href="assets/css/components.css?v=10">
+  <link rel="stylesheet" href="assets/css/layout.css?v=10">
+  <link rel="stylesheet" href="assets/css/print.css?v=10" media="print">
 </head>
 <body>
   <div class="app">
@@ -34,18 +37,19 @@
 
       <!-- MÀN HÌNH CHÍNH (gọn 1 trang kiểu iOS/Android) -->
       <section id="homeView" class="screen home-view" aria-label="Trang chủ">
-        <header class="topbar">
+        <header class="app-bar topbar">
           <div class="brand">
             <h1>Ôn Luyện Thuế 2025–2026</h1>
             <small id="subtitleTotal">240 câu • 6 chương • Chuẩn luật mới nhất</small>
           </div>
           <div class="top-actions">
-            <button class="icon-btn js-theme-toggle" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+            <button type="button" class="nav-icon-btn js-theme-toggle" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
           </div>
         </header>
 
-        <!-- Thẻ tóm tắt tiến độ (ấn vào mở màn hình con Thống kê) -->
-        <button type="button" class="card hero-stats-card" id="btnOpenStats" aria-label="Xem thống kê chi tiết và sao lưu">
+        <div class="screen-body">
+          <!-- Thẻ tóm tắt tiến độ (ấn vào mở màn hình con Thống kê) -->
+          <button type="button" class="card hero-stats-card" id="btnOpenStats" aria-label="Xem thống kê chi tiết và sao lưu">
           <div class="hero-stats-head">
             <div class="hero-stats-title">
               <span class="hst-main">Tiến độ toàn bộ</span>
@@ -74,9 +78,15 @@
           </div>
         </button>
 
-        <!-- Danh sách menu gọn (mỗi mục mở ra màn hình con có nút Quay lại) -->
+        <!-- Danh sách menu gọn (ấn chế độ nào vào làm luôn!) -->
         <div class="home-menu-group">
-          <div class="sec-label">Chế độ học</div>
+          <div class="sec-head-row">
+            <span class="sec-label">Chế độ học</span>
+            <button type="button" class="scope-trigger-pill" id="btnOpenScope" aria-label="Đổi phạm vi chương và độ khó">
+              <span id="homeScopeLabel">Tất cả · Tự động</span>
+              <span class="chevron-sm" aria-hidden="true">›</span>
+            </button>
+          </div>
           <div class="card menu-card" role="navigation" aria-label="Chọn chế độ học">
             <button type="button" class="menu-row" data-open-mode="smart">
               <span class="menu-icon ic-smart" aria-hidden="true">
@@ -136,94 +146,164 @@
             </button>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- MÀN HÌNH CON 1: Chọn chương & độ khó trước khi bắt đầu -->
       <section id="scopeView" class="screen scope-view" hidden aria-label="Chọn phạm vi ôn tập">
-        <header class="nav-header">
-          <button type="button" class="btn-secondary btn-back" data-nav-back>← Quay lại</button>
-          <div class="nav-title" id="scopeTitle">Ôn thông minh</div>
-          <button type="button" class="icon-btn js-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+        <header class="app-bar nav-header">
+          <div class="nav-slot nav-left">
+            <button type="button" class="nav-back-btn" data-nav-back aria-label="Quay lại">
+              <svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              <span>Quay lại</span>
+            </button>
+          </div>
+          <div class="nav-title" id="scopeTitle">Phạm vi &amp; Độ khó</div>
+          <div class="nav-slot nav-right">
+            <button type="button" class="nav-icon-btn js-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+          </div>
         </header>
 
-        <div class="scope-body">
-          <div class="card scope-options-card" id="levelWrap">
-            <label class="sec-label" for="levelFilter">Độ khó câu hỏi</label>
-            <select class="level-select" id="levelFilter" title="Lọc mức độ câu hỏi">
-              <option value="auto">Tự động thích ứng (khuyên dùng)</option>
-              <option value="0">Tất cả (Mức 1 → 4)</option>
-              <option value="1">Mức 1: Cơ bản</option>
-              <option value="2">Mức 2: Trung bình</option>
-              <option value="3">Mức 3: Nâng cao</option>
-              <option value="4">Mức 4: Khó</option>
-            </select>
+        <div class="screen-body scope-body">
+          <div class="scope-section" id="levelWrap">
+            <div class="sec-label">Độ khó</div>
+            <div class="level-chips" id="levelChips" role="group" aria-label="Chọn độ khó câu hỏi">
+              <button type="button" class="lvl-chip active" data-lvl="auto" aria-pressed="true">Tự động</button>
+              <button type="button" class="lvl-chip" data-lvl="0" aria-pressed="false">Tất cả</button>
+              <button type="button" class="lvl-chip" data-lvl="1" aria-pressed="false">Mức 1</button>
+              <button type="button" class="lvl-chip" data-lvl="2" aria-pressed="false">Mức 2</button>
+              <button type="button" class="lvl-chip" data-lvl="3" aria-pressed="false">Mức 3</button>
+              <button type="button" class="lvl-chip" data-lvl="4" aria-pressed="false">Mức 4</button>
+            </div>
           </div>
 
-          <div class="scope-list-wrap">
-            <div class="sec-label">Chọn phạm vi chương</div>
+          <div class="scope-section">
+            <div class="sec-label">Phạm vi chương</div>
             <nav class="card chapter-list" id="chapterBar" aria-label="Danh sách chương"></nav>
           </div>
         </div>
 
-        <div class="scope-footer">
-          <button type="button" class="btn-cta" id="btnStartPractice">Bắt đầu luyện tập →</button>
-        </div>
+        <footer class="scope-footer">
+          <button type="button" class="btn-cta" id="btnStartPractice">Áp dụng phạm vi</button>
+        </footer>
       </section>
 
       <!-- MÀN HÌNH CON 2: Thống kê chi tiết & sao lưu -->
       <section id="statsView" class="screen stats-view" hidden aria-label="Thống kê học tập">
-        <header class="nav-header">
-          <button type="button" class="btn-secondary btn-back" data-nav-back>← Quay lại</button>
+        <header class="app-bar nav-header">
+          <div class="nav-slot nav-left">
+            <button type="button" class="nav-back-btn" data-nav-back aria-label="Quay lại">
+              <svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              <span>Quay lại</span>
+            </button>
+          </div>
           <div class="nav-title">Thống kê &amp; Sao lưu</div>
-          <button type="button" class="icon-btn js-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+          <div class="nav-slot nav-right">
+            <button type="button" class="nav-icon-btn js-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+          </div>
         </header>
 
-        <div class="card stats-card">
-          <p class="modal-desc">
-            <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
-            Không phụ thuộc lịch cố định — câu sai quay lại sau 3 lượt (5 lượt nếu sai lặp lại) và tự động kéo các câu cùng bẫy luật lên kiểm chứng;
-            câu đúng giãn cách theo số lượt cày (36 → 72 → 144 → 220 lượt, hoặc 10/18 lượt nếu trả lời vội/chậm); trả lời đúng liên tục sẽ tự tăng chỉ số năng lực <b>θ</b> để nhảy nhanh lên câu Nâng cao &amp; Khó.
-          </p>
-          <div id="statsBody"></div>
-        </div>
+        <div class="screen-body">
+          <div class="card stats-card">
+            <p class="modal-desc">
+              <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
+              Không phụ thuộc lịch cố định — câu sai quay lại sau 3 lượt (5 lượt nếu sai lặp lại) và tự động kéo các câu cùng bẫy luật lên kiểm chứng;
+              câu đúng giãn cách theo số lượt cày (36 → 72 → 144 → 220 lượt, hoặc 10/18 lượt nếu trả lời vội/chậm); trả lời đúng liên tục sẽ tự tăng chỉ số năng lực <b>θ</b> để nhảy nhanh lên câu Nâng cao &amp; Khó.
+            </p>
+            <div id="statsBody"></div>
+          </div>
 
-        <div class="card stats-backup-card">
-          <div class="sec-label" style="margin-bottom:8px;">Dữ liệu học tập</div>
-          <div class="stats-actions">
-            <button type="button" class="btn-secondary" id="btnExportProgress">Xuất sao lưu</button>
-            <button type="button" class="btn-secondary" id="btnImportProgress">Nhập sao lưu</button>
-            <input type="file" id="importFileInput" accept="application/json,.json" hidden>
-            <button type="button" class="btn-secondary btn-danger-outline" id="btnResetProgress">Xóa tiến độ</button>
+          <div class="card stats-backup-card">
+            <div class="sec-label" style="margin-bottom:8px;">Dữ liệu học tập</div>
+            <div class="stats-actions">
+              <button type="button" class="btn-secondary" id="btnExportProgress">Xuất sao lưu</button>
+              <button type="button" class="btn-secondary" id="btnImportProgress">Nhập sao lưu</button>
+              <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+              <button type="button" class="btn-secondary btn-danger-outline" id="btnResetProgress">Xóa tiến độ</button>
+            </div>
+          </div>
+
+          <div class="card stats-backup-card" id="diagBox" hidden>
+            <div class="sec-label" style="margin-bottom:6px;color:var(--danger);">Nhật ký chẩn đoán (<span id="diagCount">0</span>)</div>
+            <p class="modal-desc" style="margin-bottom:10px;">Hệ thống tự ghi nhận lỗi phát sinh hoặc dữ liệu đã tự khôi phục để dễ kiểm tra.</p>
+            <div class="stats-actions">
+              <button type="button" class="btn-secondary" id="btnCopyDiag">Sao chép báo lỗi</button>
+              <button type="button" class="btn-secondary" id="btnClearDiag">Xóa nhật ký</button>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- MÀN HÌNH CON 3: Làm trắc nghiệm / Thi thử / Tra cứu -->
       <section id="practiceView" class="screen practice-view" hidden aria-label="Luyện tập">
-        <header class="nav-header">
-          <button type="button" class="btn-secondary btn-back" id="btnBackHome" data-nav-back>← Quay lại</button>
+        <header class="app-bar nav-header">
+          <div class="nav-slot nav-left">
+            <button type="button" class="nav-back-btn" id="btnBackHome" data-nav-back aria-label="Quay lại">
+              <svg class="nav-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              <span>Quay lại</span>
+            </button>
+          </div>
           <div class="practice-status" id="practiceStatus"></div>
-          <button type="button" class="icon-btn js-theme-toggle" id="btnThemePractice" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">Tối</button>
+          <div class="nav-slot nav-right">
+            <button type="button" class="nav-icon-btn" id="btnToggleExplain" title="Hiện / Ẩn giải thích" aria-label="Hiện hoặc ẩn giải thích" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+            </button>
+            <button type="button" class="nav-icon-btn" id="btnPracticeScope" title="Đổi phạm vi chương và độ khó" aria-label="Đổi phạm vi chương và độ khó">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            </button>
+          </div>
         </header>
-        <div class="browse-ch-strip" id="browseChapterBar" hidden></div>
-        <main id="workspace"></main>
+        <div class="screen-body">
+          <div class="browse-ch-strip" id="browseChapterBar" hidden></div>
+          <main id="workspace"></main>
+        </div>
       </section>
 
     </div>
   </div>
 
-  <!-- Dữ liệu tách theo từng chương (tương thích cả mở file:// trực tiếp lẫn web server) -->
-  <script defer src="data/chapters.js"></script>
-  <script defer src="data/ch1.js"></script>
-  <script defer src="data/ch2.js"></script>
-  <script defer src="data/ch3.js"></script>
-  <script defer src="data/ch4.js"></script>
-  <script defer src="data/ch5.js"></script>
-  <script defer src="data/ch6.js"></script>
+  <!-- Hộp thoại xác nhận dùng chung (thay alert/confirm mặc định) -->
+  <div class="confirm-backdrop" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" aria-hidden="true">
+    <div class="confirm-card">
+      <h2 class="confirm-title" id="confirmTitle">Xác nhận</h2>
+      <p class="confirm-message" id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary" id="confirmCancelBtn">Hủy</button>
+        <button type="button" class="confirm-ok-btn" id="confirmOkBtn">Đồng ý</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- Core app modules -->
-  <script defer src="assets/js/storage.js"></script>
-  <script defer src="assets/js/engine.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <!-- Toast thông báo gọn -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <!-- Dữ liệu tách theo từng chương (tương thích cả mở file:// trực tiếp lẫn web server) -->
+  <script defer src="data/chapters.js?v=10"></script>
+  <script defer src="data/ch1.js?v=10"></script>
+  <script defer src="data/ch2.js?v=10"></script>
+  <script defer src="data/ch3.js?v=10"></script>
+  <script defer src="data/ch4.js?v=10"></script>
+  <script defer src="data/ch5.js?v=10"></script>
+  <script defer src="data/ch6.js?v=10"></script>
+
+  <!-- Core modules -->
+  <script defer src="assets/js/core/storage.js?v=10"></script>
+  <script defer src="assets/js/core/utils.js?v=10"></script>
+  <script defer src="assets/js/core/ui.js?v=10"></script>
+  <script defer src="assets/js/core/diagnostics.js?v=10"></script>
+  <script defer src="assets/js/core/router.js?v=10"></script>
+
+  <!-- Adaptive engine modules -->
+  <script defer src="assets/js/engine/concepts.js?v=10"></script>
+  <script defer src="assets/js/engine/irt.js?v=10"></script>
+  <script defer src="assets/js/engine/scheduler.js?v=10"></script>
+
+  <!-- Views & entry point -->
+  <script defer src="assets/js/views/home.js?v=10"></script>
+  <script defer src="assets/js/views/practice.js?v=10"></script>
+  <script defer src="assets/js/views/exam.js?v=10"></script>
+  <script defer src="assets/js/views/browse.js?v=10"></script>
+  <script defer src="assets/js/views/stats.js?v=10"></script>
+  <script defer src="assets/js/app.js?v=10"></script>
 </body>
 </html>
