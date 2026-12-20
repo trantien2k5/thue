@@ -195,7 +195,7 @@
       "Vật tư xây dựng thông thường và nguyên liệu phổ thông mà trong nước đã sản xuất thừa công suất"
     ],
     "answer": 2,
-    "explain": "& Luật 90/2025/QH15 nhấn mạnh miễn thuế đối với hàng hóa nhập khẩu để phát triển khoa học, công nghệ, đổi mới sáng tạo, công nghiệp công nghệ số."
+    "explain": "Luật 90/2025/QH15 nhấn mạnh miễn thuế đối với hàng hóa nhập khẩu để phát triển khoa học, công nghệ, đổi mới sáng tạo, công nghiệp công nghệ số."
   },
   {
     "id": "C2_14",

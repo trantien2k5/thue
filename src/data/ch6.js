@@ -15,7 +15,7 @@
       "Thuế gián thu đánh đồng loạt 10% lên mọi khoản chi tiêu mua sắm hàng hóa, dịch vụ của cá nhân tương tự cơ chế thu của thuế giá trị gia tăng và thuế tiêu thụ đặc biệt"
     ],
     "answer": 2,
-    "explain": "–1.2 Chương 6 & Luật 109/2025/QH15: Thuế TNCN là thuế trực thu nhạy cảm cao, tính đến hoàn cảnh cá nhân qua các khoản giảm trừ có tính chất xã hội và đánh theo biểu lũy tiến từng phần."
+    "explain": "Theo Luật 109/2025/QH15: Thuế TNCN là thuế trực thu nhạy cảm cao, tính đến hoàn cảnh cá nhân qua các khoản giảm trừ có tính chất xã hội và đánh theo biểu lũy tiến từng phần."
   },
   {
     "id": "C6_02",
@@ -45,7 +45,7 @@
       "Bản thân: 15,5 triệu đồng/tháng; Người phụ thuộc: 6,2 triệu đồng/người/tháng"
     ],
     "answer": 3,
-    "explain": "& Luật 109/2025/QH15: Từ 01/01/2026, mức giảm trừ cho bản thân là 15.500.000đ/tháng (186 triệu/năm) và mỗi người phụ thuộc là 6.200.000đ/tháng."
+    "explain": "Theo Luật 109/2025/QH15: Từ 01/01/2026, mức giảm trừ cho bản thân là 15.500.000đ/tháng (186 triệu/năm) và mỗi người phụ thuộc là 6.200.000đ/tháng."
   },
   {
     "id": "C6_04",

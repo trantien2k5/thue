@@ -201,6 +201,8 @@
       btn.title = title;
       btn.setAttribute("aria-label", title);
     });
+    const darkSw = document.getElementById("toggleDarkMode");
+    if (darkSw) darkSw.setAttribute("aria-checked", String(isDark));
   }
 
   function toggleTheme() {

@@ -7,6 +7,7 @@
     home: "homeView",
     scope: "scopeView",
     stats: "statsView",
+    settings: "settingsView",
     practice: "practiceView"
   };
 

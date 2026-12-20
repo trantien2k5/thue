@@ -1026,6 +1026,42 @@
   border-bottom: 1px solid var(--divider);
 }
 
+.pref-row-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.goal-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.goal-chip {
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.goal-chip.active {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: var(--primary-shadow);
+}
+
+.goal-chip:active {
+  transform: scale(0.95);
+}
+
 .pref-text {
   flex: 1;
   min-width: 0;

@@ -76,6 +76,9 @@
     const btnOpenStats = document.getElementById("btnOpenStats");
     if (btnOpenStats) btnOpenStats.addEventListener("click", () => pushScreen("stats"));
 
+    const btnOpenSettings = document.getElementById("btnOpenSettings");
+    if (btnOpenSettings) btnOpenSettings.addEventListener("click", () => pushScreen("settings"));
+
     const btnOpenScope = document.getElementById("btnOpenScope");
     if (btnOpenScope) btnOpenScope.addEventListener("click", () => TAX_APP.HomeView.openScope());
 
@@ -138,6 +141,7 @@
     onShow("home", () => TAX_APP.HomeView.renderHomeStats());
     onShow("scope", () => TAX_APP.HomeView.renderScopeScreen());
     onShow("stats", () => TAX_APP.StatsView.renderStatsScreen());
+    onShow("settings", () => TAX_APP.StatsView.renderSettingsScreen());
     onShow("practice", () => {
       TAX_APP.PracticeView.renderPracticeStatus();
       TAX_APP.BrowseView.syncBrowseChapterBar();

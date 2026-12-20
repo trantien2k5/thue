@@ -15,7 +15,7 @@
       "Thuế gián thu, đánh vào tất cả hàng hóa tiêu dùng thiết yếu hàng ngày để ổn định giá cả"
     ],
     "answer": 2,
-    "explain": "–1.2 Chương 3, thuế TTĐB là thuế gián thu chỉ thu 1 lần, phạm vi hẹp (chỉ đánh vào hàng hóa/dịch vụ cần điều tiết), mức thuế suất cao nhằm thay đổi hành vi tiêu dùng."
+    "explain": "Thuế TTĐB là thuế gián thu chỉ thu 1 lần, phạm vi hẹp (chỉ đánh vào hàng hóa/dịch vụ cần điều tiết), mức thuế suất cao nhằm thay đổi hành vi tiêu dùng."
   },
   {
     "id": "C3_02",

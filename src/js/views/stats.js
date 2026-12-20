@@ -9,10 +9,27 @@
 
   function syncPrefsUI() {
     const prefs = STATE.prefs || { autoExplainWrong: false, sound: true };
+    const swDark = document.getElementById("toggleDarkMode");
+    if (swDark) swDark.setAttribute("aria-checked", String(STATE.theme === "dark"));
     const swExplain = document.getElementById("toggleAutoExplainWrong");
     if (swExplain) swExplain.setAttribute("aria-checked", String(Boolean(prefs.autoExplainWrong)));
     const swSound = document.getElementById("toggleSound");
     if (swSound) swSound.setAttribute("aria-checked", String(prefs.sound !== false));
+
+    const goal = (STATE.daily && Number(STATE.daily.goal)) || 20;
+    const goalBox = document.getElementById("dailyGoalChips");
+    if (goalBox && typeof goalBox.querySelectorAll === "function") {
+      goalBox.querySelectorAll(".goal-chip").forEach(btn => {
+        const active = Number(btn.dataset.goal) === goal;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+  }
+
+  function renderSettingsScreen() {
+    syncPrefsUI();
+    renderDiagBanner();
   }
 
   function renderStatsScreen() {
@@ -117,6 +134,30 @@
   }
 
   function bindStatsActions() {
+    const swDark = document.getElementById("toggleDarkMode");
+    if (swDark) {
+      swDark.addEventListener("click", () => {
+        TAX_APP.Utils.toggleTheme();
+        syncPrefsUI();
+      });
+    }
+
+    const goalBox = document.getElementById("dailyGoalChips");
+    if (goalBox && typeof goalBox.querySelectorAll === "function") {
+      goalBox.querySelectorAll(".goal-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nextGoal = Math.max(5, Math.min(100, Number(btn.dataset.goal) || 20));
+          STATE.daily = STATE.daily || { date: "", count: 0, goal: nextGoal };
+          STATE.daily.goal = nextGoal;
+          saveState();
+          syncPrefsUI();
+          TAX_APP.HomeView.renderHomeStats();
+          haptic(6);
+          TAX_APP.UI.toast(`Đã đặt mục tiêu ${nextGoal} câu/ngày.`);
+        });
+      });
+    }
+
     const swExplain = document.getElementById("toggleAutoExplainWrong");
     if (swExplain) {
       swExplain.addEventListener("click", () => {
@@ -256,6 +297,7 @@
 
   TAX_APP.StatsView = {
     renderStatsScreen,
+    renderSettingsScreen,
     bindStatsActions
   };
 })(window);

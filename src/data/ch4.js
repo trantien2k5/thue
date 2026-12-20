@@ -165,7 +165,7 @@
       "Từ 50 triệu đồng trở lên đối với mọi giao dịch mua bán hàng hóa, dịch vụ"
     ],
     "answer": 0,
-    "explain": "& điểm b khoản 2 Điều 14 Luật 48/2024/QH15, khoản 2 Điều 26 NĐ 181/2025/NĐ-CP: Từ 01/07/2025, hóa đơn mua vào từ 5 triệu đồng trở lên bắt buộc thanh toán không dùng tiền mặt mới được khấu trừ GTGT đầu vào."
+    "explain": "Theo điểm b khoản 2 Điều 14 Luật 48/2024/QH15 và khoản 2 Điều 26 NĐ 181/2025/NĐ-CP: Từ 01/07/2025, hóa đơn mua vào từ 5 triệu đồng trở lên bắt buộc thanh toán không dùng tiền mặt mới được khấu trừ GTGT đầu vào."
   },
   {
     "id": "C4_12",
@@ -285,7 +285,7 @@
       "Không được hoàn thuế GTGT trong mọi trường hợp mà chỉ được kết chuyển số thuế chưa khấu trừ hết sang các kỳ tiếp theo"
     ],
     "answer": 1,
-    "explain": "(điểm mới Luật 48/2024/QH15): Cơ sở chỉ SX hàng hóa, cung cấp dịch vụ chịu thuế 5% nếu có GTGT đầu vào chưa khấu trừ hết từ 300 triệu đồng trở lên sau 12 tháng liên tục hoặc 04 quý liên tục thì được hoàn thuế."
+    "explain": "Điểm mới Luật 48/2024/QH15: Cơ sở chỉ SX hàng hóa, cung cấp dịch vụ chịu thuế 5% nếu có GTGT đầu vào chưa khấu trừ hết từ 300 triệu đồng trở lên sau 12 tháng liên tục hoặc 04 quý liên tục thì được hoàn thuế."
   },
   {
     "id": "C4_20",
@@ -540,7 +540,7 @@
       "Quần áo may sẵn, giày dép thời trang và sản phẩm dệt may công nghiệp được sản xuất hoàn chỉnh để tiêu thụ rộng rãi ở thị trường nội địa"
     ],
     "answer": 2,
-    "explain": "(khoản 1–6): Nông sản/thủy sản tự SX chưa chế biến hoặc sơ chế thông thường; giống; thức ăn chăn nuôi/thủy sản; muối NaCl; nhà ở công bán cho người đang thuê; tưới tiêu cày bừa thu hoạch thuộc diện KHÔNG chịu thuế GTGT."
+    "explain": "Theo khoản 1–6 Điều 5 Luật Thuế GTGT: Nông sản/thủy sản tự SX chưa chế biến hoặc sơ chế thông thường; giống; thức ăn chăn nuôi/thủy sản; muối NaCl; nhà ở công bán cho người đang thuê; tưới tiêu cày bừa thu hoạch thuộc diện KHÔNG chịu thuế GTGT."
   },
   {
     "id": "C4_37",

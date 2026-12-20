@@ -15,7 +15,7 @@
       "Thuế gián thu tính trên doanh thu gộp phát sinh trong kỳ bất kể doanh nghiệp có lãi hay bị lỗ"
     ],
     "answer": 1,
-    "explain": "–1.2 Chương 5: Thuế TNDN là thuế trực thu đánh vào thu nhập chịu thuế (doanh thu trừ chi phí hợp lý cộng thu nhập khác) và phụ thuộc vào kết quả kinh doanh của người nộp thuế."
+    "explain": "Thuế TNDN là thuế trực thu đánh vào thu nhập chịu thuế (doanh thu trừ chi phí hợp lý cộng thu nhập khác) và phụ thuộc vào kết quả kinh doanh của người nộp thuế."
   },
   {
     "id": "C5_02",
@@ -525,7 +525,7 @@
       "Tiền phạt vi phạm hợp đồng thu được từ đối tác thương mại; lãi tiền gửi ngân hàng không kỳ hạn; thu nhập từ thanh lý máy móc thiết bị đã khấu hao và bán phế liệu"
     ],
     "answer": 1,
-    "explain": "Khoản 1, 2, 3, 12 mục 3 Chương 5: Miễn thuế cho đánh bắt hải sản, muối, nông lâm thủy sản ở địa bàn ĐBKK, HTX nông nghiệp địa bàn khó khăn/ĐBKK, dịch vụ kỹ thuật trực tiếp phục vụ nông nghiệp, và phần thu nhập không chia của cơ sở xã hội hóa giáo dục-y tế."
+    "explain": "Theo quy định miễn thuế TNDN (khoản 1, 2, 3, 12 Luật 67/2025/QH15): Miễn thuế cho đánh bắt hải sản, muối, nông lâm thủy sản ở địa bàn ĐBKK, HTX nông nghiệp địa bàn khó khăn/ĐBKK, dịch vụ kỹ thuật trực tiếp phục vụ nông nghiệp, và phần thu nhập không chia của cơ sở xã hội hóa giáo dục-y tế."
   },
   {
     "id": "C5_36",
