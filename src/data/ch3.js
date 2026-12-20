@@ -15,7 +15,7 @@
       "Thuế gián thu, đánh vào tất cả hàng hóa tiêu dùng thiết yếu hàng ngày để ổn định giá cả"
     ],
     "answer": 2,
-    "explain": "Theo mục 1.1–1.2 Chương 3, thuế TTĐB là thuế gián thu chỉ thu 1 lần, phạm vi hẹp (chỉ đánh vào hàng hóa/dịch vụ cần điều tiết), mức thuế suất cao nhằm thay đổi hành vi tiêu dùng."
+    "explain": "–1.2 Chương 3, thuế TTĐB là thuế gián thu chỉ thu 1 lần, phạm vi hẹp (chỉ đánh vào hàng hóa/dịch vụ cần điều tiết), mức thuế suất cao nhằm thay đổi hành vi tiêu dùng."
   },
   {
     "id": "C3_02",
@@ -60,7 +60,7 @@
       "Kinh doanh rạp chiếu phim, bảo tàng, thư viện, công viên nước, biểu diễn nghệ thuật và thể thao"
     ],
     "answer": 1,
-    "explain": "Điều 2 / Mục 1.5 liệt kê 6 nhóm dịch vụ chịu thuế TTĐB: vũ trường; mát-xa & karaoke; casino & trò chơi điện tử có thưởng; đặt cược; golf (gồm thẻ hội viên, vé chơi); xổ số."
+    "explain": "Điều 2 Luật TTĐB quy định 6 nhóm dịch vụ chịu thuế TTĐB: vũ trường; mát-xa & karaoke; casino & trò chơi điện tử có thưởng; đặt cược; golf (gồm thẻ hội viên, vé chơi); xổ số."
   },
   {
     "id": "C3_05",
@@ -90,7 +90,7 @@
       "Hàng mã nhập khẩu nguyên bộ có giá trị thương mại trên 1 triệu đồng"
     ],
     "answer": 0,
-    "explain": "Mục 1.5 (trang 14): Vàng mã, hàng mã chịu thuế TTĐB (70%), KHÔNG bao gồm hàng mã là đồ chơi trẻ em, đồ dùng dạy học và dùng để trang trí."
+    "explain": "Vàng mã, hàng mã chịu thuế TTĐB (70%), KHÔNG bao gồm hàng mã là đồ chơi trẻ em, đồ dùng dạy học và dùng để trang trí."
   },
   {
     "id": "C3_07",
@@ -105,7 +105,7 @@
       "Giá tính thuế nhập khẩu + Thuế nhập khẩu + Thuế GTGT"
     ],
     "answer": 1,
-    "explain": "Mục 3 (trang 29): Giá tính thuế TTĐB đối với hàng nhập khẩu = Giá tính thuế nhập khẩu + Thuế nhập khẩu."
+    "explain": "Giá tính thuế TTĐB đối với hàng nhập khẩu = Giá tính thuế nhập khẩu + Thuế nhập khẩu."
   },
   {
     "id": "C3_08",
@@ -150,7 +150,7 @@
       "Nước giải khát theo TCVN có hàm lượng đường trên 5g/100mL; áp dụng 8% từ 01/01/2027 và 10% từ 01/01/2028"
     ],
     "answer": 3,
-    "explain": "Mục 1.5 (trang 12) nêu rõ: Nước giải khát theo Tiêu chuẩn quốc gia (TCVN) có hàm lượng đường trên 5g/100mL chịu thuế TTĐB 8% từ 01/01/2027 và tăng lên 10% từ đầu năm 2028."
+    "explain": "Nước giải khát theo Tiêu chuẩn quốc gia (TCVN) có hàm lượng đường trên 5g/100mL chịu thuế TTĐB 8% từ 01/01/2027 và tăng lên 10% từ đầu năm 2028."
   },
   {
     "id": "C3_11",
@@ -195,7 +195,7 @@
       "Khi sử dụng cho mục đích kinh doanh vận chuyển hàng hóa, hành khách, kinh doanh du lịch (và tàu bay dùng cho an ninh, quốc phòng)"
     ],
     "answer": 3,
-    "explain": "Mục 1.5 chỉ đánh thuế tàu bay, du thuyền sử dụng cho mục đích dân dụng cá nhân; mục 1.6 miễn/không chịu thuế nếu dùng kinh doanh vận chuyển hàng hóa, hành khách, du lịch hoặc an ninh quốc phòng."
+    "explain": "Chỉ đánh thuế tàu bay, du thuyền sử dụng cho mục đích dân dụng cá nhân; không chịu thuế nếu dùng kinh doanh vận chuyển hàng hóa, hành khách, du lịch hoặc an ninh quốc phòng."
   },
   {
     "id": "C3_14",
@@ -210,7 +210,7 @@
       "Là số tiền thực tế doanh nghiệp thu được ở kỳ thanh toán đầu tiên khi bàn giao hàng hóa, không tính các kỳ thanh toán sau"
     ],
     "answer": 1,
-    "explain": "Mục 3 (trang 46): Giá tính thuế TTĐB hàng bán trả góp, trả chậm là giá bán trả tiền 1 lần chưa có GTGT và chưa có TTĐB, không bao gồm lãi trả góp, lãi trả chậm."
+    "explain": "Giá tính thuế TTĐB hàng bán trả góp, trả chậm là giá bán trả tiền 1 lần chưa có GTGT và chưa có TTĐB, không bao gồm lãi trả góp, lãi trả chậm."
   },
   {
     "id": "C3_15",
@@ -225,7 +225,7 @@
       "Thời điểm doanh nghiệp bắt đầu xuất kho nguyên vật liệu chính đưa vào dây chuyền để sản xuất ra sản phẩm hoàn chỉnh"
     ],
     "answer": 0,
-    "explain": "Mục 3 (trang 48): Với hàng hóa là thời điểm chuyển giao quyền sở hữu hoặc sử dụng cho người mua; với dịch vụ là hoàn thành cung ứng hoặc lập hóa đơn; với hàng NK là đăng ký tờ khai hải quan."
+    "explain": "Với hàng hóa là thời điểm chuyển giao quyền sở hữu hoặc sử dụng cho người mua; với dịch vụ là hoàn thành cung ứng hoặc lập hóa đơn; với hàng NK là đăng ký tờ khai hải quan."
   },
   {
     "id": "C3_16",
@@ -240,7 +240,7 @@
       "Được miễn giảm 100% số thuế TTĐB phát sinh trong toàn bộ năm tài chính xảy ra thiên tai hoặc tai nạn bất ngờ đó"
     ],
     "answer": 2,
-    "explain": "Mục 4 (trang 51): Mức giảm căn cứ tổn thất thực tế nhưng không quá 30% số thuế phải nộp của năm xảy ra thiệt hại và không quá giá trị tài sản thiệt hại sau khi được bồi thường."
+    "explain": "Mức giảm căn cứ tổn thất thực tế nhưng không quá 30% số thuế phải nộp của năm xảy ra thiệt hại và không quá giá trị tài sản thiệt hại sau khi được bồi thường."
   },
   {
     "id": "C3_17",
@@ -255,7 +255,7 @@
       "Áp dụng mức thuế suất thấp nhất trong biểu thuế của cơ sở nhằm khuyến khích doanh nghiệp tự kê khai"
     ],
     "answer": 0,
-    "explain": "Mục 3 (trang 47): Nếu không xác định được theo từng mức thuế suất thì phải tính và nộp thuế TTĐB theo mức thuế suất cao nhất của hàng hóa, dịch vụ mà cơ sở sản xuất, kinh doanh."
+    "explain": "Nếu không xác định được theo từng mức thuế suất thì phải tính và nộp thuế TTĐB theo mức thuế suất cao nhất của hàng hóa, dịch vụ mà cơ sở sản xuất, kinh doanh."
   },
   {
     "id": "C3_18",
@@ -270,7 +270,7 @@
       "Được cơ quan hải quan hoàn trả trực tiếp bằng tiền mặt hoặc chuyển khoản ngay khi kết thúc tháng"
     ],
     "answer": 2,
-    "explain": "Mục 5 (trang 53): Chỉ được khấu trừ phần ứng với số lượng hàng nhập khẩu chịu thuế bán ra; đối với số thuế TTĐB không được khấu trừ thì được hạch toán vào chi phí để tính thuế TNDN."
+    "explain": "Chỉ được khấu trừ phần ứng với số lượng hàng nhập khẩu chịu thuế bán ra; đối với số thuế TTĐB không được khấu trừ thì được hạch toán vào chi phí để tính thuế TNDN."
   },
   {
     "id": "C3_19",
@@ -285,7 +285,7 @@
       "270.000.000 đồng"
     ],
     "answer": 3,
-    "explain": "Giá tính thuế TTĐB 1 sp = 580.000 / (1 + 45%) = 400.000 đồng. Thuế TTĐB phải nộp = 1.500 x 400.000 x 45% = 270.000.000 đồng (Ví dụ 2 trang 33)."
+    "explain": "Giá tính thuế TTĐB 1 sp = 580.000 / (1 + 45%) = 400.000 đồng. Thuế TTĐB phải nộp = 1.500 x 400.000 x 45% = 270.000.000 đồng."
   },
   {
     "id": "C3_20",
@@ -300,7 +300,7 @@
       "86.250.000 đồng"
     ],
     "answer": 1,
-    "explain": "Giá tính thuế TTĐB dịch vụ = 575.000.000 / (1 + 15%) = 500.000.000 đồng. Thuế TTĐB = 500.000.000 x 15% = 75.000.000 đồng (Bài tập 9 trang 43)."
+    "explain": "Giá tính thuế TTĐB dịch vụ = 575.000.000 / (1 + 15%) = 500.000.000 đồng. Thuế TTĐB = 500.000.000 x 15% = 75.000.000 đồng."
   },
   {
     "id": "C3_21",
@@ -315,7 +315,7 @@
       "650.000.000 đồng"
     ],
     "answer": 1,
-    "explain": "Thuế NK = 1.000 x 1.000.000 x 60% = 600.000.000đ. Giá tính thuế TTĐB = 1.000.000.000 + 600.000.000 = 1.600.000.000đ. Thuế TTĐB = 1.600.000.000 x 65% = 1.040.000.000 đồng (BT2 trang 35)."
+    "explain": "Thuế NK = 1.000 x 1.000.000 x 60% = 600.000.000đ. Giá tính thuế TTĐB = 1.000.000.000 + 600.000.000 = 1.600.000.000đ. Thuế TTĐB = 1.600.000.000 x 65% = 1.040.000.000 đồng."
   },
   {
     "id": "C3_22",
@@ -330,7 +330,7 @@
       "Xe ô tô chở người dưới 24 chỗ ngồi"
     ],
     "answer": 3,
-    "explain": "Mục 1.6 (trang 20) quy định rõ: hàng hóa vào khu PTQ không chịu thuế TTĐB TRỪ hai trường hợp: khu PTQ có dân cư sinh sống không hàng rào cứng và xe ô tô chở người dưới 24 chỗ."
+    "explain": "Rõ: hàng hóa vào khu PTQ không chịu thuế TTĐB TRỪ hai trường hợp: khu PTQ có dân cư sinh sống không hàng rào cứng và xe ô tô chở người dưới 24 chỗ."
   },
   {
     "id": "C3_23",
@@ -345,7 +345,7 @@
       "Giá vốn thành phẩm sản xuất tại kho của Công ty A cộng thêm mức lợi nhuận định mức do Công ty A tự kê khai theo quy định"
     ],
     "answer": 2,
-    "explain": "Mục 3 (trang 44): Với hàng gia công chịu thuế TTĐB, giá tính thuế TTĐB là giá bán ra của cơ sở giao gia công (hoặc sản phẩm cùng loại/tương đương) chưa GTGT, BVMT, TTĐB — khác với GTGT tính trên tiền công."
+    "explain": "Với hàng gia công chịu thuế TTĐB, giá tính thuế TTĐB là giá bán ra của cơ sở giao gia công (hoặc sản phẩm cùng loại/tương đương) chưa GTGT, BVMT, TTĐB — khác với GTGT tính trên tiền công."
   },
   {
     "id": "C3_24",
@@ -360,7 +360,7 @@
       "Chỉ được phép kê khai khấu trừ thuế TTĐB của xăng khoáng đầu vào khi doanh nghiệp trực tiếp xuất khẩu toàn bộ lô hàng xăng sinh học ra nước ngoài"
     ],
     "answer": 0,
-    "explain": "Mục 5b (trang 52): Với xăng sinh học, số thuế TTĐB được khấu trừ dựa trên số thuế TTĐB đã nộp/đã trả trên 1 đơn vị nguyên liệu xăng khoáng mua vào của kỳ khai thuế trước liền kề."
+    "explain": "Với xăng sinh học, số thuế TTĐB được khấu trừ dựa trên số thuế TTĐB đã nộp/đã trả trên 1 đơn vị nguyên liệu xăng khoáng mua vào của kỳ khai thuế trước liền kề."
   },
   {
     "id": "C3_25",
@@ -375,7 +375,7 @@
       "20.000 đồng"
     ],
     "answer": 3,
-    "explain": "Theo công thức mục 3 (trang 32): Giá tính thuế TTĐB = (Giá bán chưa GTGT - Thuế BVMT) / (1 + Thuế suất TTĐB) = (26.000 - 4.000) / (1 + 10%) = 22.000 / 1,1 = 20.000 đồng."
+    "explain": "Theo công thức mục 3: Giá tính thuế TTĐB = (Giá bán chưa GTGT - Thuế BVMT) / (1 + Thuế suất TTĐB) = (26.000 - 4.000) / (1 + 10%) = 22.000 / 1,1 = 20.000 đồng."
   },
   {
     "id": "C3_26",
@@ -390,7 +390,7 @@
       "Thuế XK = 1.000.000 đồng; Thuế TTĐB = 5.600.000 đồng"
     ],
     "answer": 0,
-    "explain": "Giá FOB = 100.000 - 20.000 = 80.000 đ/chai. Thuế XK = 200 x 80.000 x 5% = 800.000đ. Hàng do cơ sở sản xuất trực tiếp xuất khẩu ra nước ngoài KHÔNG chịu thuế TTĐB nên thuế TTĐB = 0 (BT7 trang 40)."
+    "explain": "Giá FOB = 100.000 - 20.000 = 80.000 đ/chai. Thuế XK = 200 x 80.000 x 5% = 800.000đ. Hàng do cơ sở sản xuất trực tiếp xuất khẩu ra nước ngoài KHÔNG chịu thuế TTĐB nên thuế TTĐB = 0."
   },
   {
     "id": "C3_27",
@@ -405,7 +405,7 @@
       "Thuế NK = 2.171.250.000 đồng; Thuế TTĐB = 3.498.125.000 đồng"
     ],
     "answer": 1,
-    "explain": "DNCX nhập khẩu ô tô chở người dưới 24 chỗ KHÔNG được miễn/không chịu thuế (BT6 trang 39). Trị giá tính thuế NK = 10 x 20.000 x 25.000 = 5.000.000.000đ (dùng giá CIF, không trừ I+F). Thuế NK = 5 tỷ x 45% = 2.250.000.000đ. Giá tính thuế TTĐB = 5 tỷ + 2,25 tỷ = 7,25 tỷ. Thuế TTĐB = 7,25 tỷ x 50% = 3.625.000.000đ."
+    "explain": "DNCX nhập khẩu ô tô chở người dưới 24 chỗ KHÔNG được miễn/không chịu thuế. Trị giá tính thuế NK = 10 x 20.000 x 25.000 = 5.000.000.000đ (dùng giá CIF, không trừ I+F). Thuế NK = 5 tỷ x 45% = 2.250.000.000đ. Giá tính thuế TTĐB = 5 tỷ + 2,25 tỷ = 7,25 tỷ. Thuế TTĐB = 7,25 tỷ x 50% = 3.625.000.000đ."
   },
   {
     "id": "C3_28",
@@ -420,7 +420,7 @@
       "Thuế NK = 562.500.000 đồng; Thuế TTĐB = 906.250.000 đồng"
     ],
     "answer": 2,
-    "explain": "Bẫy cực hay của BT8 (trang 42)! Hàng hóa (không phải ô tô <24 chỗ) nhập khẩu từ nước ngoài vào khu phi thuế quan có hàng rào cứng và chỉ sử dụng trong khu PTQ thuộc đối tượng KHÔNG chịu cả thuế NK lẫn thuế TTĐB!"
+    "explain": "Lưu ý quan trọng: Hàng hóa (không phải ô tô <24 chỗ) nhập khẩu từ nước ngoài vào khu phi thuế quan có hàng rào cứng và chỉ sử dụng trong khu PTQ thuộc đối tượng KHÔNG chịu cả thuế NK lẫn thuế TTĐB!"
   },
   {
     "id": "C3_29",
@@ -435,7 +435,7 @@
       "2.088.000.000 đồng"
     ],
     "answer": 2,
-    "explain": "1) Đầu vào 2.000L: Giá tính thuế TTĐB = 2.000 x 250.000 x (1 + 20%) = 600.000.000đ. Thuế TTĐB đã nộp cho 2.000L = 600 tr x 30% = 180.000.000đ (tức 90.000đ/lít). 2) Dùng 1.000L (= 90.000.000đ thuế TTĐB) SX ra 20.000 chai, nhưng chỉ xuất bán 18.000 chai (90% số SX) -> Thuế TTĐB đầu vào được khấu trừ = 90.000.000 x (18.000 / 20.000) = 81.000.000đ. 3) Đầu ra 18.000 chai: Giá tính thuế TTĐB 1 chai = 486.000 / 1,35 = 360.000đ. Thuế TTĐB đầu ra = 18.000 x 360.000 x 35% = 2.268.000.000đ. 4) Phải nộp = 2.268.000.000 - 81.000.000 = 2.187.000.000 đồng (BT9 trang 58)."
+    "explain": "1) Đầu vào 2.000L: Giá tính thuế TTĐB = 2.000 x 250.000 x (1 + 20%) = 600.000.000đ. Thuế TTĐB đã nộp cho 2.000L = 600 tr x 30% = 180.000.000đ (tức 90.000đ/lít). 2) Dùng 1.000L (= 90.000.000đ thuế TTĐB) SX ra 20.000 chai, nhưng chỉ xuất bán 18.000 chai (90% số SX) -> Thuế TTĐB đầu vào được khấu trừ = 90.000.000 x (18.000 / 20.000) = 81.000.000đ. 3) Đầu ra 18.000 chai: Giá tính thuế TTĐB 1 chai = 486.000 / 1,35 = 360.000đ. Thuế TTĐB đầu ra = 18.000 x 360.000 x 35% = 2.268.000.000đ. 4) Phải nộp = 2.268.000.000 - 81.000.000 = 2.187.000.000 đồng."
   },
   {
     "id": "C3_30",
@@ -450,7 +450,7 @@
       "1.102.500.000 đồng"
     ],
     "answer": 1,
-    "explain": "Giá CIF 1 chai = 95 + 5 = 100 USD. Trị giá tính thuế NK = 1.000 x 100 x 24.500 = 2.450.000.000đ. Thuế NK = 2,45 tỷ x 10% = 245.000.000đ. Giá tính thuế TTĐB = 2.450 tr + 245 tr = 2.695.000.000đ. Thuế TTĐB = 2.695.000.000 x 45% = 1.212.750.000 đồng (BT1 trang 31)."
+    "explain": "Giá CIF 1 chai = 95 + 5 = 100 USD. Trị giá tính thuế NK = 1.000 x 100 x 24.500 = 2.450.000.000đ. Thuế NK = 2,45 tỷ x 10% = 245.000.000đ. Giá tính thuế TTĐB = 2.450 tr + 245 tr = 2.695.000.000đ. Thuế TTĐB = 2.695.000.000 x 45% = 1.212.750.000 đồng."
   },
   {
     "id": "C3_31",
@@ -465,7 +465,7 @@
       "Khi tạm xuất và khi tái nhập đúng hạn không phải nộp thuế TTĐB; nhưng khi bán ra tại thị trường nội địa phải kê khai nộp thuế TTĐB"
     ],
     "answer": 3,
-    "explain": "Mục 1.6 (trang 16): Hàng tạm xuất - tái nhập trong thời hạn chưa phải nộp thuế XK, NK thì khi tái nhập không phải nộp thuế TTĐB, nhưng khi cơ sở sản xuất bán hàng hóa này trong nước thì phải nộp thuế TTĐB."
+    "explain": "Hàng tạm xuất - tái nhập trong thời hạn chưa phải nộp thuế XK, NK thì khi tái nhập không phải nộp thuế TTĐB, nhưng khi cơ sở sản xuất bán hàng hóa này trong nước thì phải nộp thuế TTĐB."
   },
   {
     "id": "C3_32",
@@ -495,7 +495,7 @@
       "Đánh thuế trùng nhiều lần ở tất cả các khâu bán buôn và bán lẻ; Xóa bỏ chênh lệch giá; Cố định lãi suất; Kiểm soát lạm phát"
     ],
     "answer": 1,
-    "explain": "Trang 8 Chương 3 nêu 4 vai trò của thuế TTĐB: (1) Định hướng SX, NK và tiêu dùng xã hội; (2) Huy động nguồn thu cho NSNN; (3) Huy động thuận lợi do thu 1 lần; (4) Điều tiết thu nhập."
+    "explain": "4 vai trò của thuế TTĐB: (1) Định hướng SX, NK và tiêu dùng xã hội; (2) Huy động nguồn thu cho NSNN; (3) Huy động thuận lợi do thu 1 lần; (4) Điều tiết thu nhập."
   },
   {
     "id": "C3_34",
@@ -555,7 +555,7 @@
       "1.500.000 đồng"
     ],
     "answer": 0,
-    "explain": "Trang 27 Chương 3: Thuế TTĐB tuyệt đối = Mức thuế tuyệt đối × Lượng hàng hóa chịu thuế = 2.000 × 2.000 = 4.000.000 đồng (không phụ thuộc giá bán 1.500đ)."
+    "explain": "Thuế TTĐB tuyệt đối = Mức thuế tuyệt đối × Lượng hàng hóa chịu thuế = 2.000 × 2.000 = 4.000.000 đồng (không phụ thuộc giá bán 1.500đ)."
   },
   {
     "id": "C3_38",
@@ -570,7 +570,7 @@
       "Dịch vụ: thời điểm hoàn thành việc cung ứng dịch vụ hoặc lập hóa đơn; Hàng nhập khẩu: thời điểm đăng ký tờ khai hải quan"
     ],
     "answer": 3,
-    "explain": "Trang 48 Chương 3: Đối với dịch vụ là thời điểm hoàn thành việc cung ứng dịch vụ hoặc thời điểm lập hóa đơn; đối với hàng nhập khẩu là thời điểm đăng ký tờ khai hải quan."
+    "explain": "Đối với dịch vụ là thời điểm hoàn thành việc cung ứng dịch vụ hoặc thời điểm lập hóa đơn; đối với hàng nhập khẩu là thời điểm đăng ký tờ khai hải quan."
   },
   {
     "id": "C3_39",
@@ -585,7 +585,7 @@
       "Hàng hóa đã nộp thuế TTĐB sau đó bán giảm giá xả hàng trong nước; hàng hóa dùng để biếu tặng khách hàng đại lý; hàng hóa luân chuyển nội bộ giữa các chi nhánh"
     ],
     "answer": 1,
-    "explain": "Trang 49–50 Chương 3: Được hoàn thuế TTĐB đối với hàng TNTX; nguyên liệu NK dùng SX/gia công hàng thực tế XK; nộp thừa khi quyết toán; theo quyết định cơ quan thẩm quyền hoặc điều ước quốc tế."
+    "explain": "Được hoàn thuế TTĐB đối với hàng TNTX; nguyên liệu NK dùng SX/gia công hàng thực tế XK; nộp thừa khi quyết toán; theo quyết định cơ quan thẩm quyền hoặc điều ước quốc tế."
   },
   {
     "id": "C3_40",
@@ -600,7 +600,7 @@
       "Áp dụng cho mọi trường hợp doanh nghiệp mua nguyên liệu chịu thuế TTĐB để sản xuất hàng hóa không chịu thuế TTĐB hoặc dùng trực tiếp cho quản lý doanh nghiệp"
     ],
     "answer": 2,
-    "explain": "Trang 54 Chương 3: Điều kiện khấu trừ gồm có đầy đủ chứng từ hợp pháp và sử dụng NVL (đã nộp TTĐB) để SX hàng hóa cũng chịu TTĐB, hoặc hàng hóa nhập khẩu (trừ xăng) đã nộp TTĐB khi bán nội địa."
+    "explain": "Điều kiện khấu trừ gồm có đầy đủ chứng từ hợp pháp và sử dụng NVL (đã nộp TTĐB) để SX hàng hóa cũng chịu TTĐB, hoặc hàng hóa nhập khẩu (trừ xăng) đã nộp TTĐB khi bán nội địa."
   }
 ]);
 })(window);

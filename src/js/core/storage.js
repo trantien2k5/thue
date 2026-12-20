@@ -13,8 +13,63 @@
       turnCount: 0,
       theta: {}, // chapterId (0 = overall) -> skill rating 1.0..4.2
       conceptWeakness: {}, // conceptTag -> weakness score >= 0
-      rtRatioEma: 1.0 // personalized reading-speed factor relative to EXPECTED_MS
+      rtRatioEma: 1.0, // personalized reading-speed factor relative to EXPECTED_MS
+      bookmarks: {}, // questionId -> true
+      streak: { count: 0, lastDate: "" },
+      daily: { date: "", count: 0, goal: 20 },
+      examHistory: [], // latest 5 exams: { at, chapter, right, total, score10 }
+      examDraft: null, // active exam draft snapshot
+      prefs: { autoExplainWrong: false, sound: true }
     };
+  }
+
+  function sanitizePrefs(p) {
+    const src = p && typeof p === "object" ? p : {};
+    return {
+      autoExplainWrong: Boolean(src.autoExplainWrong),
+      sound: src.sound !== false
+    };
+  }
+
+  function sanitizeStreak(s) {
+    const src = s && typeof s === "object" ? s : {};
+    return {
+      count: Math.max(0, Math.floor(Number(src.count) || 0)),
+      lastDate: typeof src.lastDate === "string" ? src.lastDate : ""
+    };
+  }
+
+  function sanitizeDaily(d) {
+    const src = d && typeof d === "object" ? d : {};
+    return {
+      date: typeof src.date === "string" ? src.date : "",
+      count: Math.max(0, Math.floor(Number(src.count) || 0)),
+      goal: Math.max(5, Math.min(100, Math.floor(Number(src.goal) || 20)))
+    };
+  }
+
+  function sanitizeExamHistory(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr
+      .filter(x => x && typeof x === "object" && Number(x.total) > 0)
+      .slice(0, 5)
+      .map(x => ({
+        at: Math.max(0, Number(x.at) || 0),
+        chapter: Math.max(0, Math.floor(Number(x.chapter) || 0)),
+        right: Math.max(0, Math.floor(Number(x.right) || 0)),
+        total: Math.max(1, Math.floor(Number(x.total) || 20)),
+        score10: typeof x.score10 === "string" ? x.score10 : "0.00"
+      }));
+  }
+
+  function sanitizeBookmarks(bm) {
+    const out = {};
+    if (bm && typeof bm === "object") {
+      for (const [k, v] of Object.entries(bm)) {
+        if (v) out[k] = true;
+      }
+    }
+    return out;
   }
 
   function loadState() {
@@ -37,7 +92,13 @@
             rtRatioEma:
               typeof parsed.rtRatioEma === "number" && Number.isFinite(parsed.rtRatioEma)
                 ? Math.max(0.45, Math.min(2.2, parsed.rtRatioEma))
-                : 1.0
+                : 1.0,
+            bookmarks: sanitizeBookmarks(parsed.bookmarks),
+            streak: sanitizeStreak(parsed.streak),
+            daily: sanitizeDaily(parsed.daily),
+            examHistory: sanitizeExamHistory(parsed.examHistory),
+            examDraft: parsed.examDraft && typeof parsed.examDraft === "object" ? parsed.examDraft : null,
+            prefs: sanitizePrefs(parsed.prefs)
           };
         }
       }
@@ -156,6 +217,11 @@
       theta: cleanTheta,
       conceptWeakness: cleanWeakness,
       rtRatioEma: rtRatio,
+      bookmarks: sanitizeBookmarks(src.bookmarks),
+      streak: sanitizeStreak(src.streak),
+      daily: sanitizeDaily(src.daily),
+      examHistory: sanitizeExamHistory(src.examHistory),
+      prefs: sanitizePrefs(src.prefs),
       recordCount: Object.keys(cleanRecords).length
     };
   }
@@ -170,8 +236,67 @@
     STATE.theta = data.theta;
     STATE.conceptWeakness = data.conceptWeakness;
     STATE.rtRatioEma = data.rtRatioEma;
+    STATE.bookmarks = data.bookmarks;
+    STATE.streak = data.streak;
+    STATE.daily = data.daily;
+    STATE.examHistory = data.examHistory;
+    STATE.examDraft = null;
+    STATE.prefs = data.prefs;
     saveState();
     return data;
+  }
+
+  function isBookmarked(id) {
+    return Boolean(STATE.bookmarks && STATE.bookmarks[id]);
+  }
+
+  function toggleBookmark(id) {
+    if (!STATE.bookmarks || typeof STATE.bookmarks !== "object") STATE.bookmarks = {};
+    const next = !STATE.bookmarks[id];
+    if (next) STATE.bookmarks[id] = true;
+    else delete STATE.bookmarks[id];
+    saveState();
+    return next;
+  }
+
+  function recordDailyActivity(todayKey, yesterdayKey) {
+    if (!STATE.daily || typeof STATE.daily !== "object") STATE.daily = { date: "", count: 0, goal: 20 };
+    if (!STATE.streak || typeof STATE.streak !== "object") STATE.streak = { count: 0, lastDate: "" };
+
+    const prevCount = STATE.daily.date === todayKey ? STATE.daily.count : 0;
+    const goal = Math.max(5, Number(STATE.daily.goal) || 20);
+    STATE.daily.date = todayKey;
+    STATE.daily.count = prevCount + 1;
+    STATE.daily.goal = goal;
+
+    if (STATE.streak.lastDate !== todayKey) {
+      STATE.streak.count = STATE.streak.lastDate === yesterdayKey ? (STATE.streak.count || 0) + 1 : 1;
+      STATE.streak.lastDate = todayKey;
+    }
+
+    return {
+      dailyCount: STATE.daily.count,
+      goal,
+      streakCount: STATE.streak.count,
+      reachedGoalNow: prevCount < goal && STATE.daily.count >= goal
+    };
+  }
+
+  function addExamHistory(entry) {
+    const clean = sanitizeExamHistory([entry, ...(Array.isArray(STATE.examHistory) ? STATE.examHistory : [])]);
+    STATE.examHistory = clean;
+    saveState();
+  }
+
+  function saveExamDraft(draft) {
+    STATE.examDraft = draft;
+    saveState();
+  }
+
+  function clearExamDraft() {
+    if (!STATE.examDraft) return;
+    STATE.examDraft = null;
+    saveState();
   }
 
   function getTheta(chapterId) {
@@ -194,6 +319,11 @@
     STATE.theta = {};
     STATE.conceptWeakness = {};
     STATE.rtRatioEma = 1.0;
+    STATE.bookmarks = {};
+    STATE.streak = { count: 0, lastDate: "" };
+    STATE.daily = { date: "", count: 0, goal: STATE.daily && STATE.daily.goal ? STATE.daily.goal : 20 };
+    STATE.examHistory = [];
+    STATE.examDraft = null;
     saveState();
   }
 
@@ -204,6 +334,12 @@
     getRecord,
     getTheta,
     setTheta,
+    isBookmarked,
+    toggleBookmark,
+    recordDailyActivity,
+    addExamHistory,
+    saveExamDraft,
+    clearExamDraft,
     resetProgress,
     exportProgress,
     parseBackupPayload,

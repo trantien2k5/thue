@@ -15,7 +15,7 @@
       "Thuế gián thu đánh đồng loạt 10% lên mọi khoản chi tiêu mua sắm hàng hóa, dịch vụ của cá nhân tương tự cơ chế thu của thuế giá trị gia tăng và thuế tiêu thụ đặc biệt"
     ],
     "answer": 2,
-    "explain": "Mục 1.1–1.2 Chương 6 & Luật 109/2025/QH15: Thuế TNCN là thuế trực thu nhạy cảm cao, tính đến hoàn cảnh cá nhân qua các khoản giảm trừ có tính chất xã hội và đánh theo biểu lũy tiến từng phần."
+    "explain": "–1.2 Chương 6 & Luật 109/2025/QH15: Thuế TNCN là thuế trực thu nhạy cảm cao, tính đến hoàn cảnh cá nhân qua các khoản giảm trừ có tính chất xã hội và đánh theo biểu lũy tiến từng phần."
   },
   {
     "id": "C6_02",
@@ -30,7 +30,7 @@
       "Phải có quốc tịch Việt Nam hoặc được cấp thẻ thường trú hợp pháp, đồng thời sở hữu ít nhất một bất động sản đứng tên chính chủ trên lãnh thổ Việt Nam"
     ],
     "answer": 0,
-    "explain": "Mục 1.3 Chương 6: Cá nhân cư trú là người có mặt tại VN >= 183 ngày trong 1 năm dương lịch hoặc 12 tháng liên tục, hoặc có nơi ở thường xuyên tại VN. Người không thỏa mãn điều kiện nào là cá nhân không cư trú."
+    "explain": "Cá nhân cư trú là người có mặt tại VN >= 183 ngày trong 1 năm dương lịch hoặc 12 tháng liên tục, hoặc có nơi ở thường xuyên tại VN. Người không thỏa mãn điều kiện nào là cá nhân không cư trú."
   },
   {
     "id": "C6_03",
@@ -45,7 +45,7 @@
       "Bản thân: 15,5 triệu đồng/tháng; Người phụ thuộc: 6,2 triệu đồng/người/tháng"
     ],
     "answer": 3,
-    "explain": "Trang 90 Chương 6 & Luật 109/2025/QH15: Từ 01/01/2026, mức giảm trừ cho bản thân là 15.500.000đ/tháng (186 triệu/năm) và mỗi người phụ thuộc là 6.200.000đ/tháng."
+    "explain": "& Luật 109/2025/QH15: Từ 01/01/2026, mức giảm trừ cho bản thân là 15.500.000đ/tháng (186 triệu/năm) và mỗi người phụ thuộc là 6.200.000đ/tháng."
   },
   {
     "id": "C6_04",
@@ -75,7 +75,7 @@
       "10% trên thu nhập tính thuế sau khi trừ giảm trừ bản thân 15,5 triệu"
     ],
     "answer": 2,
-    "explain": "Mục 7.2 (trang 174): Thuế TNCN từ tiền lương, tiền công của cá nhân không cư trú = Thu nhập chịu thuế x 20%, không áp dụng giảm trừ gia cảnh."
+    "explain": "Thuế TNCN từ tiền lương, tiền công của cá nhân không cư trú = Thu nhập chịu thuế x 20%, không áp dụng giảm trừ gia cảnh."
   },
   {
     "id": "C6_06",
@@ -90,7 +90,7 @@
       "Doanh thu từ 1 tỷ đồng/năm trở xuống"
     ],
     "answer": 3,
-    "explain": "Trang 49 & 83 Chương 6: Thu nhập từ sản xuất kinh doanh có doanh thu từ 1 tỷ đồng/năm trở xuống không phải chịu thuế TNCN, áp dụng từ ngày 01/01/2026."
+    "explain": "Thu nhập từ sản xuất kinh doanh có doanh thu từ 1 tỷ đồng/năm trở xuống không phải chịu thuế TNCN, áp dụng từ ngày 01/01/2026."
   },
   {
     "id": "C6_07",
@@ -105,7 +105,7 @@
       "Lãi cho doanh nghiệp hoặc cá nhân khác vay vốn theo hợp đồng vay, lãi chậm trả thương mại và thu nhập từ góp vốn hợp tác"
     ],
     "answer": 0,
-    "explain": "Trang 67-69 Chương 6: Lãi tiền gửi ngân hàng/TCTD, lãi bảo hiểm nhân thọ, lãi trái phiếu Chính phủ/chính quyền địa phương, kiều hối, lương hưu BHXH được miễn thuế TNCN; còn lãi cho vay và cổ tức chịu thuế đầu tư vốn 5%."
+    "explain": "Lãi tiền gửi ngân hàng/TCTD, lãi bảo hiểm nhân thọ, lãi trái phiếu Chính phủ/chính quyền địa phương, kiều hối, lương hưu BHXH được miễn thuế TNCN; còn lãi cho vay và cổ tức chịu thuế đầu tư vốn 5%."
   },
   {
     "id": "C6_08",
@@ -120,7 +120,7 @@
       "Đầu tư vốn: 20%; Chuyển nhượng BĐS: 10%"
     ],
     "answer": 1,
-    "explain": "Trang 135 & 147 Chương 6: Đầu tư vốn chịu 5% trên thu nhập tính thuế; Chuyển nhượng bất động sản chịu 2% trên giá chuyển nhượng từng lần."
+    "explain": "Đầu tư vốn chịu 5% trên thu nhập tính thuế; Chuyển nhượng bất động sản chịu 2% trên giá chuyển nhượng từng lần."
   },
   {
     "id": "C6_09",
@@ -135,7 +135,7 @@
       "Không tính vào thu nhập chịu thuế từ đầu tư vốn / được miễn thuế TNCN"
     ],
     "answer": 3,
-    "explain": "Trang 33 & 77 Chương 6: Không tính vào thu nhập chịu thuế từ đầu tư vốn / miễn thuế TNCN đối với thu nhập sau khi đã nộp thuế TNDN của cá nhân là chủ DNTN, chủ công ty TNHH MTV."
+    "explain": "Không tính vào thu nhập chịu thuế từ đầu tư vốn / miễn thuế TNCN đối với thu nhập sau khi đã nộp thuế TNDN của cá nhân là chủ DNTN, chủ công ty TNHH MTV."
   },
   {
     "id": "C6_10",
@@ -150,7 +150,7 @@
       "Thu nhập từ lãi tiền gửi tiết kiệm tại ngân hàng thương mại, lãi trái phiếu Chính phủ và tiền bồi thường hợp đồng bảo hiểm nhân thọ cho cá nhân"
     ],
     "answer": 2,
-    "explain": "Trang 45, 165-171 Chương 6: Luật 109/2025/QH15 bổ sung thu nhập từ TMĐT/nền tảng số, chuyển nhượng tên miền '.vn' (5% vượt 20tr), biển số xe đấu giá (5% vượt 20tr), tín chỉ các-bon (miễn lần đầu), tài sản số (0,1%) và vàng miếng (0,1% từ 01/07/2026)."
+    "explain": "Luật 109/2025/QH15 bổ sung thu nhập từ TMĐT/nền tảng số, chuyển nhượng tên miền '.vn' (5% vượt 20tr), biển số xe đấu giá (5% vượt 20tr), tín chỉ các-bon (miễn lần đầu), tài sản số (0,1%) và vàng miếng (0,1% từ 01/07/2026)."
   },
   {
     "id": "C6_11",
@@ -165,7 +165,7 @@
       "Phần giá trị từ 5 triệu đồng trở xuống mỗi lần (tính thuế trên phần vượt trên 5 triệu đồng)"
     ],
     "answer": 1,
-    "explain": "Trang 63, 152-168 Chương 6: Luật 109/2025/QH15 nâng ngưỡng chịu thuế từ 10 triệu lên vượt trên 20 triệu đồng cho các khoản trúng thưởng, thừa kế, quà tặng (10% phần vượt) và bản quyền, nhượng quyền thương mại, tên miền .vn, biển số xe đấu giá (5% phần vượt)."
+    "explain": "Luật 109/2025/QH15 nâng ngưỡng chịu thuế từ 10 triệu lên vượt trên 20 triệu đồng cho các khoản trúng thưởng, thừa kế, quà tặng (10% phần vượt) và bản quyền, nhượng quyền thương mại, tên miền.vn, biển số xe đấu giá (5% phần vượt)."
   },
   {
     "id": "C6_12",
@@ -180,7 +180,7 @@
       "Chi phí y tế tối đa 15 triệu đồng/năm; chi phí giáo dục tối đa 15 triệu đồng/năm và chỉ áp dụng cho người lao động nước ngoài"
     ],
     "answer": 0,
-    "explain": "Trang 90 Chương 6: Từ 01/01/2026 bổ sung giảm trừ chi phí y tế tối đa 23 triệu/năm (tại CSYT trong nước thuộc phạm vi danh mục BHYT chi trả) và giáo dục - đào tạo tối đa 24 triệu/năm, tổng tối đa 47 triệu/năm cho cả NNT và mỗi người phụ thuộc."
+    "explain": "Từ 01/01/2026 bổ sung giảm trừ chi phí y tế tối đa 23 triệu/năm (tại CSYT trong nước thuộc phạm vi danh mục BHYT chi trả) và giáo dục - đào tạo tối đa 24 triệu/năm, tổng tối đa 47 triệu/năm cho cả NNT và mỗi người phụ thuộc."
   },
   {
     "id": "C6_13",
@@ -195,7 +195,7 @@
       "Miễn thuế TNCN 10 năm cho mọi giao dịch mua bán bất động sản thứ hai trở đi; giảm 50% thuế đầu tư vốn cho lãi cho doanh nghiệp vay và miễn thuế chuyển nhượng cổ phiếu thông thường giữ từ 06 tháng"
     ],
     "answer": 2,
-    "explain": "Trang 81-83 Chương 6: Miễn 05 năm lương tiền công cho nhân lực công nghệ số chất lượng cao/R&D công nghệ cao; miễn thuế chuyển nhượng chứng chỉ quỹ mở giữ >= 2 năm; giảm 50% thuế lợi tức chia từ quỹ đầu tư CK, quỹ đầu tư BĐS."
+    "explain": "Miễn 05 năm lương tiền công cho nhân lực công nghệ số chất lượng cao/R&D công nghệ cao; miễn thuế chuyển nhượng chứng chỉ quỹ mở giữ >= 2 năm; giảm 50% thuế lợi tức chia từ quỹ đầu tư CK, quỹ đầu tư BĐS."
   },
   {
     "id": "C6_14",
@@ -210,7 +210,7 @@
       "Hỗ trợ khám chữa bệnh hiểm nghèo; tiền ăn giữa ca/ăn trưa; tiền chi đám hiếu, hỉ; vé máy bay khứ hồi về nước và học phí cho con của người lao động nước ngoài học tại Việt Nam"
     ],
     "answer": 3,
-    "explain": "Trang 29-31 và 57-61 Chương 6: Hỗ trợ bệnh hiểm nghèo, ăn giữa ca/trưa, đám hiếu/hỉ, vé máy bay khứ hồi & học phí con người nước ngoài tại VN không tính vào TNCT; còn thưởng, phụ cấp chức vụ, phí hội viên đích danh cá nhân đều phải tính thuế."
+    "explain": "Hỗ trợ bệnh hiểm nghèo, ăn giữa ca/trưa, đám hiếu/hỉ, vé máy bay khứ hồi & học phí con người nước ngoài tại VN không tính vào TNCT; còn thưởng, phụ cấp chức vụ, phí hội viên đích danh cá nhân đều phải tính thuế."
   },
   {
     "id": "C6_15",
@@ -225,7 +225,7 @@
       "Mỗi lần chi trả từ 10.000.000 đồng trở lên (áp dụng từ ngày 01/07/2026)"
     ],
     "answer": 1,
-    "explain": "Trang 129 Chương 6: Đối với lao động ký hợp đồng < 3 tháng, mỗi lần chi trả lương trên 5.000.000 đồng phải khấu trừ 10% thuế TNCN (từ 01/07/2026)."
+    "explain": "Đối với lao động ký hợp đồng < 3 tháng, mỗi lần chi trả lương trên 5.000.000 đồng phải khấu trừ 10% thuế TNCN (từ 01/07/2026)."
   },
   {
     "id": "C6_16",
@@ -240,7 +240,7 @@
       "Chỉ được tính là người phụ thuộc nếu theo học tại trường đại học công lập trong nước và chưa vượt quá 22 tuổi"
     ],
     "answer": 0,
-    "explain": "Trang 94-98 Chương 6: Con từ 18 tuổi trở lên học ĐH/CĐ/THCN/dạy nghề (hoặc con lớp 12 chờ kết quả T6–T9) và vợ/chồng/cha mẹ ngoài tuổi LĐ được tính là NPT nếu không có thu nhập hoặc thu nhập bình quân tháng từ tất cả các nguồn không vượt quá 1.000.000 đồng."
+    "explain": "Con từ 18 tuổi trở lên học ĐH/CĐ/THCN/dạy nghề (hoặc con lớp 12 chờ kết quả T6–T9) và vợ/chồng/cha mẹ ngoài tuổi LĐ được tính là NPT nếu không có thu nhập hoặc thu nhập bình quân tháng từ tất cả các nguồn không vượt quá 1.000.000 đồng."
   },
   {
     "id": "C6_17",
@@ -255,7 +255,7 @@
       "Giữa chú ruột, bác ruột, cô ruột, cậu ruột, dì ruột với cháu ruột"
     ],
     "answer": 3,
-    "explain": "Trang 65 Chương 6: Miễn thuế BĐS giữa vợ-chồng; cha mẹ đẻ/nuôi-con đẻ/nuôi; cha mẹ chồng-con dâu; bố mẹ vợ-con rể; ông bà nội/ngoại-cháu nội/ngoại; anh chị em ruột. Cô/dì/chú/bác với cháu KHÔNG nằm trong danh sách miễn thuế BĐS!"
+    "explain": "Miễn thuế BĐS giữa vợ-chồng; cha mẹ đẻ/nuôi-con đẻ/nuôi; cha mẹ chồng-con dâu; bố mẹ vợ-con rể; ông bà nội/ngoại-cháu nội/ngoại; anh chị em ruột. Cô/dì/chú/bác với cháu KHÔNG nằm trong danh sách miễn thuế BĐS!"
   },
   {
     "id": "C6_18",
@@ -270,7 +270,7 @@
       "Cả chuyển nhượng phần vốn góp và chuyển nhượng chứng khoán đều áp dụng thuế suất cố định 0,1% trên giá chuyển nhượng, không phân biệt lãi lỗ"
     ],
     "answer": 2,
-    "explain": "Trang 137 & 139 Chương 6: Chuyển nhượng phần vốn góp = 20% x (Giá chuyển nhượng - Giá mua - Chi phí liên quan); Chuyển nhượng chứng khoán = 0,1% x Giá chuyển nhượng từng lần."
+    "explain": "Chuyển nhượng phần vốn góp = 20% x (Giá chuyển nhượng - Giá mua - Chi phí liên quan); Chuyển nhượng chứng khoán = 0,1% x Giá chuyển nhượng từng lần."
   },
   {
     "id": "C6_19",
@@ -285,7 +285,7 @@
       "Áp dụng đồng loạt 2% cho mọi ngành nghề"
     ],
     "answer": 0,
-    "explain": "Bảng trang 133 Chương 6: Phân phối/cung cấp hàng hóa 0,5%; Sản xuất/vận tải/DV gắn HH/XD có bao thầu 1,5%; Dịch vụ/XD không bao thầu 2%; Cho thuê TS/đại lý BH-xổ số-đa cấp/nội dung thông tin số 5%; Hoạt động khác 1%."
+    "explain": "Phân phối/cung cấp hàng hóa 0,5%; Sản xuất/vận tải/DV gắn HH/XD có bao thầu 1,5%; Dịch vụ/XD không bao thầu 2%; Cho thuê TS/đại lý BH-xổ số-đa cấp/nội dung thông tin số 5%; Hoạt động khác 1%."
   },
   {
     "id": "C6_20",
@@ -300,7 +300,7 @@
       "588.500 đồng"
     ],
     "answer": 1,
-    "explain": "BH bắt buộc = 10,5% x 26.000.000 = 2.730.000đ. TNTT = 30.000.000 - 2.730.000 - 15.500.000 = 11.770.000đ. Bậc 1 (10 tr x 5% = 500.000đ) + Bậc 2 (1.770.000 x 10% = 177.000đ) = 677.000 đồng (VD1 trang 112)."
+    "explain": "BH bắt buộc = 10,5% x 26.000.000 = 2.730.000đ. TNTT = 30.000.000 - 2.730.000 - 15.500.000 = 11.770.000đ. Bậc 1 (10 tr x 5% = 500.000đ) + Bậc 2 (1.770.000 x 10% = 177.000đ) = 677.000 đồng."
   },
   {
     "id": "C6_21",
@@ -315,7 +315,7 @@
       "1.730.000 đồng"
     ],
     "answer": 3,
-    "explain": "Con 20 tuổi học ĐH không có thu nhập đủ ĐK là người phụ thuộc (6,2 triệu). TNTT = 45.000.000 - 1.000.000 - 15.500.000 - 6.200.000 = 22.300.000đ. Bậc 1: 10.000.000 x 5% = 500.000đ; Bậc 2: 12.300.000 x 10% = 1.230.000đ. Tổng = 1.730.000 đồng (BT1 trang 118)."
+    "explain": "Con 20 tuổi học ĐH không có thu nhập đủ ĐK là người phụ thuộc (6,2 triệu). TNTT = 45.000.000 - 1.000.000 - 15.500.000 - 6.200.000 = 22.300.000đ. Bậc 1: 10.000.000 x 5% = 500.000đ; Bậc 2: 12.300.000 x 10% = 1.230.000đ. Tổng = 1.730.000 đồng."
   },
   {
     "id": "C6_22",
@@ -330,7 +330,7 @@
       "20.000 đồng"
     ],
     "answer": 2,
-    "explain": "Thuế TNCN chuyển nhượng chứng khoán tính bằng 0,1% x Giá chuyển nhượng từng lần, không phụ thuộc giao dịch lãi hay lỗ. Thuế TNCN = 10.000.000 x 0,1% = 10.000 đồng (Ví dụ trang 145)."
+    "explain": "Thuế TNCN chuyển nhượng chứng khoán tính bằng 0,1% x Giá chuyển nhượng từng lần, không phụ thuộc giao dịch lãi hay lỗ. Thuế TNCN = 10.000.000 x 0,1% = 10.000 đồng."
   },
   {
     "id": "C6_23",
@@ -345,7 +345,7 @@
       "400.000.000 đồng"
     ],
     "answer": 1,
-    "explain": "Mỗi tờ vé số tính giảm trừ 20 triệu theo từng lần phát sinh: 1 tờ = (2.000.000.000 - 20.000.000) x 10% = 198.000.000đ. Hai tờ = 198 tr x 2 = 396.000.000 đồng (Ví dụ trang 161)."
+    "explain": "Mỗi tờ vé số tính giảm trừ 20 triệu theo từng lần phát sinh: 1 tờ = (2.000.000.000 - 20.000.000) x 10% = 198.000.000đ. Hai tờ = 198 tr x 2 = 396.000.000 đồng."
   },
   {
     "id": "C6_24",
@@ -360,7 +360,7 @@
       "10.000.000 đồng"
     ],
     "answer": 0,
-    "explain": "Trang 165 Chương 6: Thu nhập từ chuyển nhượng tên miền '.vn' chịu thuế suất 5% tính trên phần thu nhập vượt trên 20 triệu đồng từng lần phát sinh = (120.000.000 - 20.000.000) x 5% = 5.000.000 đồng."
+    "explain": "Thu nhập từ chuyển nhượng tên miền '.vn' chịu thuế suất 5% tính trên phần thu nhập vượt trên 20 triệu đồng từng lần phát sinh = (120.000.000 - 20.000.000) x 5% = 5.000.000 đồng."
   },
   {
     "id": "C6_25",
@@ -375,7 +375,7 @@
       "Thuế suất 0,1%; Số thuế = 500.000 đồng"
     ],
     "answer": 3,
-    "explain": "Trang 169 Chương 6: Thu nhập từ chuyển nhượng tài sản số, chuyển nhượng vàng miếng áp dụng công thức 0,1% x Giá chuyển nhượng từng lần → 500.000.000 x 0,1% = 500.000 đồng."
+    "explain": "Thu nhập từ chuyển nhượng tài sản số, chuyển nhượng vàng miếng áp dụng công thức 0,1% x Giá chuyển nhượng từng lần → 500.000.000 x 0,1% = 500.000 đồng."
   },
   {
     "id": "C6_26",
@@ -390,7 +390,7 @@
       "660.000 đồng"
     ],
     "answer": 1,
-    "explain": "Cá nhân không cư trú KHÔNG được giảm trừ gia cảnh (không trừ 15,5 tr hay 6,2 tr) và áp dụng thuế suất phẳng 20% trên thu nhập chịu thuế = 25.000.000 x 20% = 5.000.000 đồng (Bài ôn tập trang 177)."
+    "explain": "Cá nhân không cư trú KHÔNG được giảm trừ gia cảnh (không trừ 15,5 tr hay 6,2 tr) và áp dụng thuế suất phẳng 20% trên thu nhập chịu thuế = 25.000.000 x 20% = 5.000.000 đồng."
   },
   {
     "id": "C6_27",
@@ -405,7 +405,7 @@
       "20.000.000 đồng"
     ],
     "answer": 2,
-    "explain": "Trang 150 Chương 6: Với BĐS đồng sở hữu không xác định được tỷ lệ sở hữu thì chia theo tỷ lệ bình quân từng người (mỗi người 50% = 2 tỷ). Thuế TNCN của ông A = 2 tỷ x 2% = 40.000.000 đồng."
+    "explain": "Với BĐS đồng sở hữu không xác định được tỷ lệ sở hữu thì chia theo tỷ lệ bình quân từng người (mỗi người 50% = 2 tỷ). Thuế TNCN của ông A = 2 tỷ x 2% = 40.000.000 đồng."
   },
   {
     "id": "C6_28",
@@ -420,7 +420,7 @@
       "5.000.000 đồng (1% hàng hóa + 2% dịch vụ)"
     ],
     "answer": 0,
-    "explain": "Mục 7.1 (trang 171): Thuế suất TNCN kinh doanh của cá nhân không cư trú là 1% đối với hàng hóa, 5% đối với dịch vụ, 2% đối với SX/XD/vận tải/khác. Thuế = 300 tr x 1% + 100 tr x 5% = 3 tr + 5 tr = 8.000.000 đồng."
+    "explain": "Thuế suất TNCN kinh doanh của cá nhân không cư trú là 1% đối với hàng hóa, 5% đối với dịch vụ, 2% đối với SX/XD/vận tải/khác. Thuế = 300 tr x 1% + 100 tr x 5% = 3 tr + 5 tr = 8.000.000 đồng."
   },
   {
     "id": "C6_29",
@@ -435,7 +435,7 @@
       "Phải nộp thêm 4.950.000 đồng (tổng thuế phải nộp cả năm là 52.950.000 đồng)"
     ],
     "answer": 1,
-    "explain": "Tổng thu nhập chịu thuế = 350 + 30 = 380 tr. Các khoản giảm trừ năm 2026: BH 20,6 tr + bản thân (15,5 x 12 = 186 tr) + 1 NPT (6,2 x 12 = 74,4 tr) = 281 tr. Thu nhập tính thuế năm = 380 - 281 = 99 tr. Theo biểu 5 bậc mới, bậc 1 năm là <= 120 tr thuế suất 5% → Thuế phải nộp cả năm = 99 tr x 5% = 4.950.000đ. Đã khấu trừ 48 tr → Được hoàn = 48.000.000 - 4.950.000 = 43.050.000 đồng (BT2 trang 127)."
+    "explain": "Tổng thu nhập chịu thuế = 350 + 30 = 380 tr. Các khoản giảm trừ năm 2026: BH 20,6 tr + bản thân (15,5 x 12 = 186 tr) + 1 NPT (6,2 x 12 = 74,4 tr) = 281 tr. Thu nhập tính thuế năm = 380 - 281 = 99 tr. Theo biểu 5 bậc mới, bậc 1 năm là <= 120 tr thuế suất 5% → Thuế phải nộp cả năm = 99 tr x 5% = 4.950.000đ. Đã khấu trừ 48 tr → Được hoàn = 48.000.000 - 4.950.000 = 43.050.000 đồng."
   },
   {
     "id": "C6_30",
@@ -480,7 +480,7 @@
       "1.450.000 đồng"
     ],
     "answer": 2,
-    "explain": "Trang 137 Chương 6: Thu nhập tính thuế chuyển nhượng phần vốn góp = Giá chuyển nhượng - Giá mua - Chi phí liên quan = 1.450 - 1.000 - 50 = 400 triệu đồng. Thuế suất 20% → Thuế TNCN = 400 tr x 20% = 80.000.000 đồng."
+    "explain": "Thu nhập tính thuế chuyển nhượng phần vốn góp = Giá chuyển nhượng - Giá mua - Chi phí liên quan = 1.450 - 1.000 - 50 = 400 triệu đồng. Thuế suất 20% → Thuế TNCN = 400 tr x 20% = 80.000.000 đồng."
   },
   {
     "id": "C6_33",
@@ -495,7 +495,7 @@
       "50.000.000 đồng (chỉ đánh thuế 10% phần vượt 20 triệu của chiếc ô tô)"
     ],
     "answer": 3,
-    "explain": "Trang 43 & 163 Chương 6: Thu nhập chịu thuế từ quà tặng chỉ áp dụng với chứng khoán, phần vốn, BĐS và TÀI SẢN KHÁC PHẢI ĐĂNG KÝ SỞ HỮU HOẶC SỬ DỤNG (như ô tô, xe máy...). Túi xách không phải đăng ký sở hữu nên không chịu thuế. Thuế cho ô tô = (520 tr - 20 tr) x 10% = 50.000.000 đồng."
+    "explain": "Thu nhập chịu thuế từ quà tặng chỉ áp dụng với chứng khoán, phần vốn, BĐS và TÀI SẢN KHÁC PHẢI ĐĂNG KÝ SỞ HỮU HOẶC SỬ DỤNG (như ô tô, xe máy...). Túi xách không phải đăng ký sở hữu nên không chịu thuế. Thuế cho ô tô = (520 tr - 20 tr) x 10% = 50.000.000 đồng."
   },
   {
     "id": "C6_34",
@@ -525,7 +525,7 @@
       "Tiền thưởng bằng cổ phiếu (ESOP) cho nhân viên xuất sắc, quyền chọn mua cổ phiếu ưu đãi, tiền thưởng gắn với thâm niên công tác và các khoản cổ tức chia thêm từ lợi nhuận giữ lại của công ty cổ phần"
     ],
     "answer": 0,
-    "explain": "Trang 24–25 Chương 6: 4 nhóm tiền thưởng không tính vào TNCT gồm: (1) danh hiệu NN phong tặng; (2) giải thưởng quốc gia/quốc tế được NN thừa nhận; (3) cải tiến kỹ thuật/sáng chế/phát minh được công nhận; (4) phát hiện, khai báo vi phạm PL."
+    "explain": "4 nhóm tiền thưởng không tính vào TNCT gồm: (1) danh hiệu NN phong tặng; (2) giải thưởng quốc gia/quốc tế được NN thừa nhận; (3) cải tiến kỹ thuật/sáng chế/phát minh được công nhận; (4) phát hiện, khai báo vi phạm PL."
   },
   {
     "id": "C6_36",
@@ -540,7 +540,7 @@
       "Lợi nhuận từ việc chuyển nhượng mảnh đất, nhà ở gắn liền với đất, chuyển nhượng quyền thuê mặt bằng hoặc tài sản bất động sản thuộc quyền sử dụng hợp pháp của cá nhân"
     ],
     "answer": 2,
-    "explain": "Trang 9–13 Chương 6: Thu nhập từ tiền lương, tiền công bao gồm tiền lương, thưởng, hoa hồng đại lý/môi giới, nhuận bút, giảng dạy, tham gia đề tài/dự án, thù lao HĐQT/BKS, và các lợi ích bằng tiền/không bằng tiền như nhà ở, điện nước, phí hội viên đích danh."
+    "explain": "Thu nhập từ tiền lương, tiền công bao gồm tiền lương, thưởng, hoa hồng đại lý/môi giới, nhuận bút, giảng dạy, tham gia đề tài/dự án, thù lao HĐQT/BKS, và các lợi ích bằng tiền/không bằng tiền như nhà ở, điện nước, phí hội viên đích danh."
   },
   {
     "id": "C6_37",
@@ -555,7 +555,7 @@
       "Tiền hoa hồng môi giới bất động sản, tiền thù lao giảng dạy hợp đồng vãng lai, tiền nhuận bút sáng tác và thu nhập từ hoạt động cung cấp dịch vụ tư vấn chuyên môn cho các tổ chức trong nước"
     ],
     "answer": 1,
-    "explain": "Trang 30–35 Chương 6 liệt kê các khoản miễn thuế TNCN: nhà ở/đất ở duy nhất tại VN; lương hưu BHXH/hưu trí bổ sung; học bổng; bồi thường bảo hiểm/TNLĐ; tiền lương làm đêm, làm thêm giờ, những ngày không nghỉ phép."
+    "explain": "Các khoản miễn thuế TNCN: nhà ở/đất ở duy nhất tại VN; lương hưu BHXH/hưu trí bổ sung; học bổng; bồi thường bảo hiểm/TNLĐ; tiền lương làm đêm, làm thêm giờ, những ngày không nghỉ phép."
   },
   {
     "id": "C6_38",
@@ -570,7 +570,7 @@
       "Tương ứng với mức độ thiệt hại (căn cứ số thuế phải nộp và tỷ lệ giữa mức thiệt hại trên tổng thu nhập trong năm), nhưng không vượt quá số thuế phải nộp"
     ],
     "answer": 3,
-    "explain": "Trang 37 Chương 6: Mức giảm tương ứng mức độ thiệt hại trên tổng thu nhập năm, tối đa không vượt quá số thuế phải nộp (thực hiện sau khi kết thúc năm quyết toán thuế)."
+    "explain": "Mức giảm tương ứng mức độ thiệt hại trên tổng thu nhập năm, tối đa không vượt quá số thuế phải nộp (thực hiện sau khi kết thúc năm quyết toán thuế)."
   },
   {
     "id": "C6_39",
@@ -585,7 +585,7 @@
       "Người quen sống cùng khu dân cư, không có quan hệ huyết thống, hôn nhân hay nghĩa vụ nuôi dưỡng theo pháp luật"
     ],
     "answer": 0,
-    "explain": "Trang 45 Chương 6 quy định nhóm cá nhân khác không nơi nương tựa mà NNT trực tiếp nuôi dưỡng gồm: anh chị em ruột; ông bà nội/ngoại; cô dì cậu chú bác ruột; cháu ruột (con của anh chị em ruột) và người nuôi dưỡng khác theo PL."
+    "explain": "Nhóm cá nhân khác không nơi nương tựa mà NNT trực tiếp nuôi dưỡng gồm: anh chị em ruột; ông bà nội/ngoại; cô dì cậu chú bác ruột; cháu ruột (con của anh chị em ruột) và người nuôi dưỡng khác theo PL."
   },
   {
     "id": "C6_40",
@@ -600,7 +600,7 @@
       "Trúng thưởng: sau 01 năm kể từ khi công bố giải; Thừa kế/quà tặng: thời điểm người để lại di sản lập di chúc"
     ],
     "answer": 2,
-    "explain": "Trang 65 & 68 Chương 6: Trúng thưởng tính tại thời điểm trả thưởng; bản quyền tính khi trả tiền bản quyền; nhượng quyền tính khi thanh toán; thừa kế/quà tặng tính tại thời điểm đăng ký quyền sở hữu/quyền sử dụng tài sản."
+    "explain": "Trúng thưởng tính tại thời điểm trả thưởng; bản quyền tính khi trả tiền bản quyền; nhượng quyền tính khi thanh toán; thừa kế/quà tặng tính tại thời điểm đăng ký quyền sở hữu/quyền sử dụng tài sản."
   }
 ]);
 })(window);

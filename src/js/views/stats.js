@@ -2,10 +2,18 @@
   "use strict";
 
   const TAX_APP = global.TAX_APP;
-  const { STATE, getRecord, resetProgress } = TAX_APP.Storage;
-  const { escapeHtml, syncThemeUI } = TAX_APP.Utils;
+  const { STATE, getRecord, resetProgress, saveState } = TAX_APP.Storage;
+  const { escapeHtml, syncThemeUI, getChapterById, formatRelativeDay, haptic } = TAX_APP.Utils;
   const { SESSION } = TAX_APP.Router;
   const Engine = TAX_APP.Engine;
+
+  function syncPrefsUI() {
+    const prefs = STATE.prefs || { autoExplainWrong: false, sound: true };
+    const swExplain = document.getElementById("toggleAutoExplainWrong");
+    if (swExplain) swExplain.setAttribute("aria-checked", String(Boolean(prefs.autoExplainWrong)));
+    const swSound = document.getElementById("toggleSound");
+    if (swSound) swSound.setAttribute("aria-checked", String(prefs.sound !== false));
+  }
 
   function renderStatsScreen() {
     const body = document.getElementById("statsBody");
@@ -69,7 +77,32 @@
         <div class="stats-level-tile"><span>Mức 4 · Khó</span><b>${lm[4]}%</b></div>
       </div>`;
 
-    body.innerHTML = `${summaryHtml}<div class="card stats-card">${rows}</div>${weakHtml}`;
+    const history = Array.isArray(STATE.examHistory) ? STATE.examHistory : [];
+    const historyHtml = history.length
+      ? `<div class="card stats-backup-card">
+           <div class="sec-label card-sec-label">Lịch sử thi thử gần đây</div>
+           <div class="exam-history-list">
+             ${history
+               .map(h => {
+                 const num = Number(h.score10) || 0;
+                 const cls = num >= 8 ? "is-good" : num >= 5 ? "is-mid" : "is-low";
+                 const chName = h.chapter === 0 ? "Tất cả 6 chương" : getChapterById(h.chapter).code;
+                 return `
+                   <div class="exam-hist-row">
+                     <div class="exam-hist-main">
+                       <div class="exam-hist-title">${escapeHtml(chName)}</div>
+                       <div class="exam-hist-sub">${h.right}/${h.total} câu đúng • ${escapeHtml(formatRelativeDay(h.at))}</div>
+                     </div>
+                     <span class="exam-hist-score ${cls}">${escapeHtml(h.score10)}/10</span>
+                   </div>`;
+               })
+               .join("")}
+           </div>
+         </div>`
+      : "";
+
+    body.innerHTML = `${summaryHtml}${historyHtml}<div class="card stats-card">${rows}</div>${weakHtml}`;
+    syncPrefsUI();
     renderDiagBanner();
   }
 
@@ -84,6 +117,29 @@
   }
 
   function bindStatsActions() {
+    const swExplain = document.getElementById("toggleAutoExplainWrong");
+    if (swExplain) {
+      swExplain.addEventListener("click", () => {
+        STATE.prefs = STATE.prefs || { autoExplainWrong: false, sound: true };
+        STATE.prefs.autoExplainWrong = !STATE.prefs.autoExplainWrong;
+        saveState();
+        syncPrefsUI();
+        haptic(6);
+      });
+    }
+
+    const swSound = document.getElementById("toggleSound");
+    if (swSound) {
+      swSound.addEventListener("click", () => {
+        STATE.prefs = STATE.prefs || { autoExplainWrong: false, sound: true };
+        STATE.prefs.sound = !STATE.prefs.sound;
+        saveState();
+        syncPrefsUI();
+        haptic(6);
+        if (STATE.prefs.sound) TAX_APP.Utils.playFeedbackSound("right");
+      });
+    }
+
     const btnExport = document.getElementById("btnExportProgress");
     if (btnExport) {
       btnExport.addEventListener("click", () => {

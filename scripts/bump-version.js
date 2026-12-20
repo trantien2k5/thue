@@ -33,9 +33,9 @@ if (!version) {
 const html = fs.readFileSync(INDEX_PATH, "utf8");
 let count = 0;
 
-// Only touch local asset paths under assets/ and data/ (never external URLs or data: URIs)
+// Only touch local asset paths under src/ (never external URLs or data: URIs)
 const updated = html.replace(
-  /\b(href|src)="((?:assets|data)\/[^"?#]+)(?:\?[^"#]*)?"/g,
+  /\b(href|src)="(src\/[^"?#]+)(?:\?[^"#]*)?"/g,
   (_, attr, assetPath) => {
     count += 1;
     return `${attr}="${assetPath}?v=${version}"`;

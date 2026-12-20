@@ -149,6 +149,26 @@
           }
         }
       }
+      if (!st.bookmarks || typeof st.bookmarks !== "object") {
+        st.bookmarks = {};
+        dirty = true;
+      }
+      if (!st.streak || typeof st.streak !== "object") {
+        st.streak = { count: 0, lastDate: "" };
+        dirty = true;
+      }
+      if (!st.daily || typeof st.daily !== "object") {
+        st.daily = { date: "", count: 0, goal: 20 };
+        dirty = true;
+      }
+      if (!Array.isArray(st.examHistory)) {
+        st.examHistory = [];
+        dirty = true;
+      }
+      if (!st.prefs || typeof st.prefs !== "object") {
+        st.prefs = { autoExplainWrong: false, sound: true };
+        dirty = true;
+      }
       if (dirty) Storage.saveState();
     }
 

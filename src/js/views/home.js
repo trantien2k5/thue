@@ -66,6 +66,54 @@
       badgeWeak.hidden = weak === 0;
       badgeWeak.textContent = `${weak}`;
     }
+
+    // Daily goal & streak strip
+    const todayKey = TAX_APP.Utils.getTodayKey();
+    const yesterdayKey = TAX_APP.Utils.getYesterdayKey();
+    const daily = STATE.daily && STATE.daily.date === todayKey ? STATE.daily : { count: 0, goal: (STATE.daily && STATE.daily.goal) || 20 };
+    const goal = Math.max(5, Number(daily.goal) || 20);
+    const doneCount = Math.max(0, Number(daily.count) || 0);
+    const dailyPct = Math.min(100, Math.round((doneCount / goal) * 100));
+    const stObj = STATE.streak || { count: 0, lastDate: "" };
+    const activeStreak = stObj.lastDate === todayKey || stObj.lastDate === yesterdayKey ? Number(stObj.count) || 0 : 0;
+
+    const streakEl = document.getElementById("stStreak");
+    if (streakEl) streakEl.textContent = `🔥 ${activeStreak} ngày`;
+    const dailyFill = document.getElementById("stDailyFill");
+    if (dailyFill && dailyFill.style) dailyFill.style.width = `${dailyPct}%`;
+    const dailyEl = document.getElementById("stDaily");
+    if (dailyEl) {
+      dailyEl.textContent = doneCount >= goal ? `✓ ${doneCount}/${goal} hôm nay` : `${doneCount}/${goal} hôm nay`;
+      dailyEl.classList.toggle("is-done", doneCount >= goal);
+    }
+
+    // Weakest-chapter smart suggestion
+    const chapters = TAX_APP.CHAPTERS;
+    let weakest = null;
+    chapters.forEach(c => {
+      const sub = questions.filter(q => q.chapter === c.id);
+      const chAvg = sub.length ? Math.round(sub.reduce((s, q) => s + getRecord(q.id).mastery, 0) / sub.length) : 0;
+      if (!weakest || chAvg < weakest.avg) weakest = { c, avg: chAvg };
+    });
+    const sugBtn = document.getElementById("btnSmartSuggest");
+    const sugTitle = document.getElementById("suggestTitle");
+    const sugSub = document.getElementById("suggestSub");
+    if (sugBtn && weakest) {
+      sugBtn.dataset.ch = String(weakest.c.id);
+      if (sugTitle) {
+        sugTitle.textContent =
+          STATE.totalAnswered === 0
+            ? `Bắt đầu từ ${weakest.c.code}: ${weakest.c.title}`
+            : `Ưu tiên ${weakest.c.code}: ${weakest.c.title}`;
+      }
+      if (sugSub) {
+        sugSub.textContent =
+          STATE.totalAnswered === 0
+            ? "Gợi ý lộ trình nền tảng · Chạm để học ngay"
+            : `Đang thấp nhất (${weakest.avg}%) · Vào ôn ngay`;
+      }
+    }
+
     renderHomeScopeLabel();
   }
 

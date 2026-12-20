@@ -2,10 +2,13 @@
   "use strict";
 
   const TAX_APP = global.TAX_APP;
+  const { STATE, saveExamDraft, clearExamDraft, addExamHistory } = TAX_APP.Storage;
   const { escapeHtml, getChapterById, fmtTime, haptic } = TAX_APP.Utils;
   const { SESSION } = TAX_APP.Router;
   const Engine = TAX_APP.Engine;
   const LEVEL_META = Engine.LEVEL_META;
+
+  let _tickSaveCounter = 0;
 
   function flushExamItemTime() {
     const ex = SESSION.exam;
@@ -17,25 +20,32 @@
     ex.itemEnteredAt = now;
   }
 
-  function startExam() {
-    const items = Engine.buildExamItems(SESSION.chapter, 20).map(it => ({
-      ...it,
-      elapsedMs: 0
-    }));
-    if (SESSION.exam && SESSION.exam.timerId) clearInterval(SESSION.exam.timerId);
+  function persistDraft() {
+    const ex = SESSION.exam;
+    if (!ex || ex.submitted) return;
+    saveExamDraft({
+      chapter: ex.chapter || 0,
+      secondsLeft: Math.max(0, ex.secondsLeft),
+      idx: ex.idx,
+      savedAt: Date.now(),
+      items: ex.items.map(it => ({
+        id: it.q.id,
+        shuffledOpts: it.shuffledOpts,
+        correctIdx: it.correctIdx,
+        chosenIdx: it.chosenIdx,
+        elapsedMs: it.elapsedMs || 0
+      }))
+    });
+  }
 
-    SESSION.exam = {
-      items,
-      idx: 0,
-      submitted: false,
-      secondsLeft: items.length * 60,
-      itemEnteredAt: Date.now(),
-      timerId: null
-    };
-
+  function startTimer() {
+    if (!SESSION.exam) return;
+    if (SESSION.exam.timerId) clearInterval(SESSION.exam.timerId);
+    _tickSaveCounter = 0;
     SESSION.exam.timerId = setInterval(() => {
       if (!SESSION.exam || SESSION.exam.submitted) return;
       SESSION.exam.secondsLeft -= 1;
+      _tickSaveCounter += 1;
       const el = document.getElementById("examTimer");
       if (el) {
         el.textContent = fmtTime(SESSION.exam.secondsLeft);
@@ -44,9 +54,94 @@
       if (SESSION.exam.secondsLeft <= 0) {
         submitExam();
         TAX_APP.UI.toast("Hết giờ — hệ thống đã tự nộp bài.");
+      } else if (_tickSaveCounter % 5 === 0) {
+        persistDraft();
       }
     }, 1000);
+  }
 
+  function restoreFromDraft(draft) {
+    const qMap = new Map(TAX_APP.QUESTIONS.map(q => [q.id, q]));
+    const items = [];
+    for (const d of draft.items) {
+      const q = qMap.get(d.id);
+      if (!q || !Array.isArray(d.shuffledOpts) || d.shuffledOpts.length !== 4) return false;
+      items.push({
+        q,
+        shuffledOpts: d.shuffledOpts,
+        correctIdx: Number(d.correctIdx) || 0,
+        chosenIdx: typeof d.chosenIdx === "number" ? d.chosenIdx : -1,
+        elapsedMs: Math.max(0, Number(d.elapsedMs) || 0)
+      });
+    }
+    if (!items.length) return false;
+    SESSION.chapter = Number(draft.chapter) || 0;
+    SESSION.examReviewFilter = "all";
+    SESSION.exam = {
+      chapter: SESSION.chapter,
+      items,
+      idx: Math.max(0, Math.min(items.length - 1, Number(draft.idx) || 0)),
+      submitted: false,
+      secondsLeft: Math.max(15, Number(draft.secondsLeft) || items.length * 60),
+      itemEnteredAt: Date.now(),
+      timerId: null
+    };
+    startTimer();
+    TAX_APP.PracticeView.renderPracticeStatus();
+    renderExamView("enter");
+    return true;
+  }
+
+  async function openExamWithDraftCheck() {
+    const draft = STATE.examDraft;
+    const isFresh =
+      draft &&
+      Array.isArray(draft.items) &&
+      draft.items.length > 0 &&
+      Date.now() - (Number(draft.savedAt) || 0) < 24 * 3600000 &&
+      Number(draft.secondsLeft) > 0;
+
+    if (!isFresh) {
+      startExam();
+      return;
+    }
+
+    const answered = draft.items.filter(x => typeof x.chosenIdx === "number" && x.chosenIdx !== -1).length;
+    const ok = await TAX_APP.UI.confirm({
+      title: "Tiếp tục bài thi dở?",
+      message: `Bạn có bài thi ${draft.items.length} câu đang làm (${answered} câu đã chọn, còn ${fmtTime(draft.secondsLeft)}).`,
+      confirmText: "Làm tiếp",
+      cancelText: "Đề mới"
+    });
+
+    if (ok && restoreFromDraft(draft)) {
+      TAX_APP.UI.toast("Đã khôi phục bài thi đang làm.");
+    } else {
+      clearExamDraft();
+      startExam();
+    }
+  }
+
+  function startExam() {
+    const items = Engine.buildExamItems(SESSION.chapter, 20).map(it => ({
+      ...it,
+      elapsedMs: 0
+    }));
+    if (SESSION.exam && SESSION.exam.timerId) clearInterval(SESSION.exam.timerId);
+
+    SESSION.examReviewFilter = "all";
+    SESSION.exam = {
+      chapter: SESSION.chapter,
+      items,
+      idx: 0,
+      submitted: false,
+      secondsLeft: items.length * 60,
+      itemEnteredAt: Date.now(),
+      timerId: null
+    };
+
+    persistDraft();
+    startTimer();
     renderExamView("enter");
   }
 
@@ -57,6 +152,7 @@
     if (!item) return;
     item.chosenIdx = idx;
     haptic(6);
+    persistDraft();
 
     const ws = document.getElementById("workspace");
     const optBtns = ws && typeof ws.querySelectorAll === "function" ? ws.querySelectorAll(".opt-btn") : [];
@@ -83,14 +179,28 @@
     flushExamItemTime();
     SESSION.exam.submitted = true;
     if (SESSION.exam.timerId) clearInterval(SESSION.exam.timerId);
+    clearExamDraft();
 
+    let rightCount = 0;
     SESSION.exam.items.forEach(item => {
+      const ok = item.chosenIdx === item.correctIdx;
+      if (ok) rightCount++;
       if (item.chosenIdx !== -1) {
         const ms = item.elapsedMs > 0 ? item.elapsedMs : Engine.EXPECTED_MS[item.q.level] || 25000;
-        Engine.recordAnswer(item.q, item.chosenIdx === item.correctIdx, ms, null, null);
+        Engine.recordAnswer(item.q, ok, ms, null, null);
       }
     });
 
+    const total = SESSION.exam.items.length;
+    addExamHistory({
+      at: Date.now(),
+      chapter: SESSION.exam.chapter || 0,
+      right: rightCount,
+      total,
+      score10: ((rightCount / total) * 10).toFixed(2)
+    });
+
+    SESSION.examReviewFilter = "all";
     TAX_APP.HomeView.renderHomeStats();
     TAX_APP.PracticeView.renderPracticeStatus();
     renderExamView("enter");
@@ -105,13 +215,28 @@
       return;
     }
 
+    TAX_APP.PracticeView.syncBookmarkNavBtn();
+
     const keys = ["A", "B", "C", "D"];
     if (ex.submitted) {
       const total = ex.items.length;
       const rightCount = ex.items.filter(it => it.chosenIdx === it.correctIdx).length;
+      const wrongItems = ex.items.filter(it => it.chosenIdx !== -1 && it.chosenIdx !== it.correctIdx);
+      const blankItems = ex.items.filter(it => it.chosenIdx === -1);
+      const missedIds = ex.items.filter(it => it.chosenIdx !== it.correctIdx).map(it => it.q.id);
       const score10 = ((rightCount / total) * 10).toFixed(2);
-      const reviewHtml = ex.items
-        .map((it, i) => {
+
+      const filter = SESSION.examReviewFilter || "all";
+      const indexed = ex.items.map((it, i) => ({ it, i }));
+      const visible =
+        filter === "wrong"
+          ? indexed.filter(x => x.it.chosenIdx !== -1 && x.it.chosenIdx !== x.it.correctIdx)
+          : filter === "blank"
+            ? indexed.filter(x => x.it.chosenIdx === -1)
+            : indexed;
+
+      const reviewHtml = visible
+        .map(({ it, i }) => {
           const ok = it.chosenIdx === it.correctIdx;
           const lm = LEVEL_META[it.q.level];
           const userAns = it.chosenIdx === -1 ? "Chưa chọn" : `${keys[it.chosenIdx]}. ${it.shuffledOpts[it.chosenIdx]}`;
@@ -120,7 +245,7 @@
             <div class="study-item ${ok ? "review-ok" : "review-bad"}">
               <div class="review-head">
                 <b>Câu ${i + 1} (${escapeHtml(getChapterById(it.q.chapter).code)} • ${lm.name})</b>
-                <span class="review-status">${ok ? "Đúng" : "Sai"}</span>
+                <span class="review-status">${ok ? "Đúng" : it.chosenIdx === -1 ? "Chưa làm" : "Sai"}</span>
               </div>
               <div class="review-q">${escapeHtml(it.q.q)}</div>
               <div class="review-choice">Bạn chọn: <b>${escapeHtml(userAns)}</b></div>
@@ -130,19 +255,54 @@
         })
         .join("");
 
+      const emptyFilterHtml = visible.length
+        ? reviewHtml
+        : `<div class="card empty-state-card"><p class="empty-state-msg">Không có câu nào trong bộ lọc này!</p></div>`;
+
+      const retryBtnHtml = missedIds.length
+        ? `<button type="button" class="btn-primary" id="btnRetryMissed">Ôn ${missedIds.length} câu chưa đúng</button>`
+        : "";
+
       ws.innerHTML = `
         <div class="card exam-summary-card">
           <div class="exam-header">
             <h2 class="exam-summary-title">Kết quả bài thi thử</h2>
-            <button type="button" class="btn-primary" id="btnRetake">Làm đề mới</button>
+            <button type="button" class="btn-secondary" id="btnRetake">Làm đề mới</button>
           </div>
           <div class="summary-grid">
             <div class="stat-box stat-box-score"><div class="val">${score10}/10</div><div class="lbl">Điểm quy đổi</div></div>
             <div class="stat-box stat-box-right"><div class="val">${rightCount}/${total}</div><div class="lbl">Số câu đúng</div></div>
             <div class="stat-box stat-box-acc"><div class="val">${Math.round((rightCount / total) * 100)}%</div><div class="lbl">Tỷ lệ chính xác</div></div>
           </div>
+          ${retryBtnHtml ? `<div class="review-actions">${retryBtnHtml}</div>` : ""}
         </div>
-        <div class="review-list">${reviewHtml}</div>`;
+        <div class="review-filter-bar" role="group" aria-label="Lọc câu xem lại">
+          <button type="button" class="ch-pill ${filter === "all" ? "active" : ""}" data-rf="all">Tất cả (${total})</button>
+          <button type="button" class="ch-pill ${filter === "wrong" ? "active" : ""}" data-rf="wrong">Câu sai (${wrongItems.length})</button>
+          <button type="button" class="ch-pill ${filter === "blank" ? "active" : ""}" data-rf="blank">Chưa làm (${blankItems.length})</button>
+        </div>
+        <div class="review-list">${emptyFilterHtml}</div>`;
+
+      ws.querySelectorAll("[data-rf]").forEach(btn => {
+        btn.onclick = () => {
+          SESSION.examReviewFilter = btn.dataset.rf;
+          haptic(5);
+          renderExamView("");
+        };
+      });
+
+      const retryBtn = document.getElementById("btnRetryMissed");
+      if (retryBtn) {
+        retryBtn.onclick = () => {
+          SESSION.retryIds = missedIds.slice();
+          SESSION.mode = "smart";
+          SESSION.exam = null;
+          haptic(8);
+          TAX_APP.PracticeView.renderPracticeStatus();
+          TAX_APP.PracticeView.loadNextCard();
+        };
+      }
+
       const retakeBtn = document.getElementById("btnRetake");
       if (retakeBtn) {
         retakeBtn.onclick = async () => {
@@ -226,6 +386,7 @@
         const dir = target > ex.idx ? "next" : "prev";
         flushExamItemTime();
         ex.idx = target;
+        persistDraft();
         renderExamView(dir);
       };
     });
@@ -238,6 +399,7 @@
         if (ex.idx > 0) {
           flushExamItemTime();
           ex.idx--;
+          persistDraft();
           renderExamView("prev");
         }
       };
@@ -248,6 +410,7 @@
         if (ex.idx < ex.items.length - 1) {
           flushExamItemTime();
           ex.idx++;
+          persistDraft();
           renderExamView("next");
         }
       };
@@ -279,17 +442,20 @@
           if (dx < 0 && ex.idx < ex.items.length - 1) {
             flushExamItemTime();
             ex.idx++;
+            persistDraft();
             haptic(5);
             renderExamView("next");
           } else if (dx > 0 && ex.idx > 0) {
             flushExamItemTime();
             ex.idx--;
+            persistDraft();
             haptic(5);
             renderExamView("prev");
           }
         }
       }, { passive: true });
     }
+
     const submitBtn = document.getElementById("btnSubmitExam");
     if (submitBtn) {
       submitBtn.onclick = async () => {
@@ -311,6 +477,7 @@
 
   TAX_APP.ExamView = {
     flushExamItemTime,
+    openExamWithDraftCheck,
     startExam,
     submitExam,
     selectExamOption,

@@ -30,7 +30,7 @@
       "Xóa bỏ hoàn toàn hàng hóa sản xuất trong nước nhằm hạ thấp mặt bằng giá tiêu dùng"
     ],
     "answer": 0,
-    "explain": "Theo mục 1.2 Chương 2, trong trung và dài hạn, thuế NK bảo hộ sản xuất trong nước và tạo nguồn thu NSNN; còn trong ngắn hạn là công cụ điều hành XNK, can thiệp thị trường vĩ mô."
+    "explain": "Trong trung và dài hạn, thuế NK bảo hộ sản xuất trong nước và tạo nguồn thu NSNN; còn trong ngắn hạn là công cụ điều hành XNK, can thiệp thị trường vĩ mô."
   },
   {
     "id": "C2_03",
@@ -45,7 +45,7 @@
       "Luật số 90/2025/QH15"
     ],
     "answer": 3,
-    "explain": "Slide trang 2 Chương 2 ghi rõ cơ sở pháp lý mới nhất là Luật Thuế XK, NK 107/2016/QH13 và Luật số 90/2025/QH15 (hiệu lực 01/07/2025)."
+    "explain": "Cơ sở pháp lý mới nhất là Luật Thuế XK, NK 107/2016/QH13 và Luật số 90/2025/QH15 (hiệu lực 01/07/2025)."
   },
   {
     "id": "C2_04",
@@ -90,7 +90,7 @@
       "Thuế suất tỷ lệ phần trăm, thuế tuyệt đối và thuế hỗn hợp"
     ],
     "answer": 3,
-    "explain": "Mục 2 Chương 2 chia phương pháp tính thuế XK, NK thành 3 trường hợp: (1) thuế suất tỷ lệ %, (2) thuế tuyệt đối, (3) thuế hỗn hợp."
+    "explain": "Chia phương pháp tính thuế XK, NK thành 3 trường hợp: (1) thuế suất tỷ lệ %, (2) thuế tuyệt đối, (3) thuế hỗn hợp."
   },
   {
     "id": "C2_07",
@@ -105,7 +105,7 @@
       "Bằng 100% thuế suất ưu đãi"
     ],
     "answer": 0,
-    "explain": "Theo mục 4 Chương 2, thuế suất nhập khẩu gồm: thuế suất ưu đãi, thuế suất ưu đãi đặc biệt (FTA) và thuế suất thông thường (= 150% thuế suất ưu đãi)."
+    "explain": "Thuế suất nhập khẩu gồm: thuế suất ưu đãi, thuế suất ưu đãi đặc biệt (FTA) và thuế suất thông thường (= 150% thuế suất ưu đãi)."
   },
   {
     "id": "C2_08",
@@ -120,7 +120,7 @@
       "Xăng dầu thành phẩm và khí hóa lỏng nhập khẩu phục vụ tiêu dùng nội địa"
     ],
     "answer": 1,
-    "explain": "Mục 2.3 Chương 2 nêu rõ: Việt Nam áp dụng thuế hỗn hợp đối với ô tô chở người từ 15 chỗ trở xuống (kể cả lái xe) đã qua sử dụng."
+    "explain": "Việt Nam áp dụng thuế hỗn hợp đối với ô tô chở người từ 15 chỗ trở xuống (kể cả lái xe) đã qua sử dụng."
   },
   {
     "id": "C2_09",
@@ -165,7 +165,7 @@
       "Cư dân biên giới đã trực tiếp đứng tên bán hàng trong định mức được miễn thuế"
     ],
     "answer": 1,
-    "explain": "Mục 1.4 Chương 2 quy định rõ người thu mua, vận chuyển hàng hóa trong định mức miễn thuế của cư dân biên giới đem bán tại thị trường trong nước là người nộp thuế."
+    "explain": "Rõ người thu mua, vận chuyển hàng hóa trong định mức miễn thuế của cư dân biên giới đem bán tại thị trường trong nước là người nộp thuế."
   },
   {
     "id": "C2_12",
@@ -195,7 +195,7 @@
       "Vật tư xây dựng thông thường và nguyên liệu phổ thông mà trong nước đã sản xuất thừa công suất"
     ],
     "answer": 2,
-    "explain": "Mục 5.1 (trang 29) & Luật 90/2025/QH15 nhấn mạnh miễn thuế đối với hàng hóa nhập khẩu để phát triển khoa học, công nghệ, đổi mới sáng tạo, công nghiệp công nghệ số."
+    "explain": "& Luật 90/2025/QH15 nhấn mạnh miễn thuế đối với hàng hóa nhập khẩu để phát triển khoa học, công nghệ, đổi mới sáng tạo, công nghiệp công nghệ số."
   },
   {
     "id": "C2_14",
@@ -210,7 +210,7 @@
       "05 năm kể từ khi bắt đầu sản xuất"
     ],
     "answer": 3,
-    "explain": "Mục 5.1 (trang 28): Nguyên liệu, vật tư, linh kiện trong nước chưa sản xuất được phục vụ dự án đặc biệt ưu đãi đầu tư được miễn thuế 05 năm kể từ khi sản xuất."
+    "explain": "Nguyên liệu, vật tư, linh kiện trong nước chưa sản xuất được phục vụ dự án đặc biệt ưu đãi đầu tư được miễn thuế 05 năm kể từ khi sản xuất."
   },
   {
     "id": "C2_15",
@@ -225,7 +225,7 @@
       "Vẫn phải nộp 50% số thuế theo tờ khai ban đầu"
     ],
     "answer": 1,
-    "explain": "Mục 5.2: Mức giảm thuế tương ứng tỷ lệ tổn thất thực tế; nếu hư hỏng, mất mát toàn bộ trong quá trình giám sát hải quan có giám định thì không phải nộp thuế."
+    "explain": "Mức giảm thuế tương ứng tỷ lệ tổn thất thực tế; nếu hư hỏng, mất mát toàn bộ trong quá trình giám sát hải quan có giám định thì không phải nộp thuế."
   },
   {
     "id": "C2_16",
@@ -240,7 +240,7 @@
       "Chậm nhất vào ngày 20 của tháng kế tiếp tháng phát sinh"
     ],
     "answer": 0,
-    "explain": "Mục 5.3 (trang 32): Được thông quan trước nếu có TCTD bảo lãnh tối đa 30 ngày kể từ ngày đăng ký tờ khai; hết hạn bảo lãnh chưa nộp thì tổ chức bảo lãnh phải nộp thay."
+    "explain": "Được thông quan trước nếu có TCTD bảo lãnh tối đa 30 ngày kể từ ngày đăng ký tờ khai; hết hạn bảo lãnh chưa nộp thì tổ chức bảo lãnh phải nộp thay."
   },
   {
     "id": "C2_17",
@@ -285,7 +285,7 @@
       "2.450.000 đồng"
     ],
     "answer": 0,
-    "explain": "Đề bài đã cho sẵn giá FOB = 10 USD/sp nên KHÔNG trừ lại I+F nữa! Thuế XK = 5.000 x 10 x 24.500 x 2% = 24.500.000 đồng (đây là bẫy kinh điển của Bài tập 1 Chương 2)."
+    "explain": "Đề bài đã cho sẵn giá FOB = 10 USD/sp nên KHÔNG trừ lại I+F nữa! Thuế XK = 5.000 x 10 x 24.500 x 2% = 24.500.000 đồng."
   },
   {
     "id": "C2_20",
@@ -315,7 +315,7 @@
       "Trường hợp máy móc, thiết bị, phương tiện đó được doanh nghiệp đi thuê của nước ngoài"
     ],
     "answer": 3,
-    "explain": "Mục 5.3 (trang 31) quy định rõ: Hoàn thuế đã nộp đối với máy móc, thiết bị, phương tiện tạm nhập – tái xuất, TRỪ trường hợp đi thuê."
+    "explain": "Rõ: Hoàn thuế đã nộp đối với máy móc, thiết bị, phương tiện tạm nhập – tái xuất, TRỪ trường hợp đi thuê."
   },
   {
     "id": "C2_22",
@@ -330,7 +330,7 @@
       "Được miễn thuế nhập khẩu khi tái nhập nhưng mất toàn bộ số thuế xuất khẩu đã nộp"
     ],
     "answer": 2,
-    "explain": "Theo mục 5.3: Đã nộp thuế XK nhưng hàng phải tái nhập → được hoàn thuế XK và không phải nộp thuế NK (tương tự ngược lại: đã nộp thuế NK nhưng phải tái xuất → hoàn thuế NK, không nộp thuế XK)."
+    "explain": "Đã nộp thuế XK nhưng hàng phải tái nhập → được hoàn thuế XK và không phải nộp thuế NK (tương tự ngược lại: đã nộp thuế NK nhưng phải tái xuất → hoàn thuế NK, không nộp thuế XK)."
   },
   {
     "id": "C2_23",
@@ -360,7 +360,7 @@
       "Cơ quan thuế cơ sở hoặc kho bạc nhà nước nơi cá nhân đăng ký địa chỉ thường trú và mã số thuế cá nhân"
     ],
     "answer": 1,
-    "explain": "Mục 1.4 nêu rõ người được ủy quyền, bảo lãnh và nộp thuế thay bao gồm đại lý làm thủ tục hải quan, doanh nghiệp cung cấp dịch vụ bưu chính, dịch vụ chuyển phát."
+    "explain": "Người được ủy quyền, bảo lãnh và nộp thuế thay bao gồm đại lý làm thủ tục hải quan, doanh nghiệp cung cấp dịch vụ bưu chính, dịch vụ chuyển phát."
   },
   {
     "id": "C2_25",
@@ -375,7 +375,7 @@
       "Cả hai trường hợp đều phải nộp đủ thuế nhập khẩu khi làm thủ tục và chỉ được xem xét hoàn thuế sau thời hạn 05 năm kể từ ngày xuất khẩu"
     ],
     "answer": 2,
-    "explain": "Mục 5.1 quy định miễn thuế đối với nguyên liệu, vật tư NK để gia công, sản xuất hàng XK; còn mục 5.3 quy định hoàn thuế nếu đã nộp thuế NK cho hàng hóa dùng vào SXKD nhưng thực tế đã đưa vào SX hàng XK và đã xuất khẩu sản phẩm."
+    "explain": "Miễn thuế đối với nguyên liệu, vật tư NK để gia công, sản xuất hàng XK; nhưng được hoàn thuế nếu đã nộp thuế NK cho hàng hóa dùng vào SXKD nhưng thực tế đã đưa vào SX hàng XK và đã xuất khẩu sản phẩm."
   },
   {
     "id": "C2_26",
@@ -420,7 +420,7 @@
       "Công ty A chỉ cần nộp 50% số thuế NK ban đầu do linh kiện được bán lại cho doanh nghiệp sản xuất hàng trong nội địa"
     ],
     "answer": 0,
-    "explain": "Theo mục 1.4: Người có hàng hóa XK, NK thuộc đối tượng không chịu thuế, miễn thuế nhưng sau đó có sự thay đổi mục đích và chuyển sang đối tượng chịu thuế phải kê khai, nộp thuế NK theo quy định."
+    "explain": "Người có hàng hóa XK, NK thuộc đối tượng không chịu thuế, miễn thuế nhưng sau đó có sự thay đổi mục đích và chuyển sang đối tượng chịu thuế phải kê khai, nộp thuế NK theo quy định."
   },
   {
     "id": "C2_29",
@@ -465,7 +465,7 @@
       "Là công cụ nhằm cố định mức thuế suất bằng 0% cho tất cả mặt hàng tiêu dùng nhập khẩu nhằm hạ thấp chỉ số lạm phát trong nước"
     ],
     "answer": 0,
-    "explain": "Trang 4 Chương 2: Ngoài chức năng trung/dài hạn (bảo hộ sản xuất trong nước & tạo thu NSNN), trong ngắn hạn thuế XNK điều chỉnh cung cầu, điều tiết NK và can thiệp thị trường vĩ mô."
+    "explain": "Ngoài chức năng trung/dài hạn (bảo hộ sản xuất trong nước & tạo thu NSNN), trong ngắn hạn thuế XNK điều chỉnh cung cầu, điều tiết NK và can thiệp thị trường vĩ mô."
   },
   {
     "id": "C2_32",
@@ -480,7 +480,7 @@
       "Là bất kỳ cửa hàng hoặc siêu thị bán lẻ nào đặt trong trung tâm thương mại nội địa có đăng ký bán hàng hóa xuất nhập khẩu với cơ quan quản lý thuế"
     ],
     "answer": 1,
-    "explain": "Trang 7 Chương 2: Khu phi thuế quan là khu vực kinh tế nằm trong lãnh thổ VN, có ranh giới địa lý xác định, ngăn cách với bên ngoài bằng hàng rào cứng để cơ quan hải quan kiểm tra, giám sát."
+    "explain": "Khu phi thuế quan là khu vực kinh tế nằm trong lãnh thổ VN, có ranh giới địa lý xác định, ngăn cách với bên ngoài bằng hàng rào cứng để cơ quan hải quan kiểm tra, giám sát."
   },
   {
     "id": "C2_33",
@@ -495,7 +495,7 @@
       "Số lượng đơn vị từng mặt hàng thực tế XK, NK ghi trên Tờ khai hải quan × Trị giá tính thuế trên một đơn vị × Thuế suất từng mặt hàng"
     ],
     "answer": 3,
-    "explain": "Trang 12 Chương 2: Thuế XNK (tỷ lệ %) = Số lượng thực tế XK/NK ghi trong Tờ khai hải quan × Trị giá tính thuế/đơn vị × Thuế suất (%)."
+    "explain": "Thuế XNK (tỷ lệ %) = Số lượng thực tế XK/NK ghi trong Tờ khai hải quan × Trị giá tính thuế/đơn vị × Thuế suất (%)."
   },
   {
     "id": "C2_34",
@@ -510,7 +510,7 @@
       "Phương pháp trị giá giao dịch và trị giá giao dịch của hàng hóa giống hệt, tương tự"
     ],
     "answer": 2,
-    "explain": "Trang 19 Chương 2 nêu đủ 6 phương pháp tuần tự: (1) Trị giá giao dịch; (2) Hàng giống hệt; (3) Hàng tương tự; (4) Trị giá khấu trừ; (5) Trị giá tính toán; (6) Suy luận."
+    "explain": "Đủ 6 phương pháp tuần tự: (1) Trị giá giao dịch; (2) Hàng giống hệt; (3) Hàng tương tự; (4) Trị giá khấu trừ; (5) Trị giá tính toán; (6) Suy luận."
   },
   {
     "id": "C2_35",
@@ -525,7 +525,7 @@
       "CIF = FOB + I - F (tức là FOB = CIF - I + F)"
     ],
     "answer": 0,
-    "explain": "Trang 15 & 21 Chương 2: Giá CIF đã bao gồm bảo hiểm (I) và vận tải (F), nên CIF = FOB + I + F và FOB = CIF - I - F."
+    "explain": "Giá CIF đã bao gồm bảo hiểm (I) và vận tải (F), nên CIF = FOB + I + F và FOB = CIF - I - F."
   },
   {
     "id": "C2_36",
@@ -540,7 +540,7 @@
       "Khi hàng hóa nhập khẩu từ quốc gia hoặc vùng lãnh thổ chưa có bất kỳ thỏa thuận thương mại hay cam kết đối xử tối huệ quốc nào với Việt Nam"
     ],
     "answer": 1,
-    "explain": "Mục 4 Chương 2 phân biệt 3 loại thuế suất NK: Ưu đãi (MFN), Ưu đãi đặc biệt (theo các hiệp định FTA/thỏa thuận đặc biệt), và Thông thường (= 150% ưu đãi)."
+    "explain": "Phân biệt 3 loại thuế suất NK: Ưu đãi (MFN), Ưu đãi đặc biệt (theo các hiệp định FTA/thỏa thuận đặc biệt), và Thông thường (= 150% ưu đãi)."
   },
   {
     "id": "C2_37",
@@ -555,7 +555,7 @@
       "Xe ô tô du lịch dưới 9 chỗ ngồi nhập khẩu nguyên chiếc để kinh doanh thương mại và bán lại cho người tiêu dùng cá nhân tại thị trường Việt Nam"
     ],
     "answer": 2,
-    "explain": "Trang 26 Chương 2: Miễn thuế cho nguyên liệu gia công/SXXK, hàng kinh doanh TNTX có bảo lãnh/đặt cọc, hàng tạm nhập/xuất hội chợ-triển lãm-bảo hành-thử nghiệm, và hàng không nhằm mục đích thương mại (hàng mẫu, ấn phẩm quảng cáo số lượng nhỏ)."
+    "explain": "Miễn thuế cho nguyên liệu gia công/SXXK, hàng kinh doanh TNTX có bảo lãnh/đặt cọc, hàng tạm nhập/xuất hội chợ-triển lãm-bảo hành-thử nghiệm, và hàng không nhằm mục đích thương mại (hàng mẫu, ấn phẩm quảng cáo số lượng nhỏ)."
   },
   {
     "id": "C2_38",
@@ -570,7 +570,7 @@
       "Hàng của tổ chức/cá nhân nước ngoài hưởng miễn trừ ngoại giao; hành lý miễn thuế của người XNC; tài sản di chuyển, quà biếu, quà tặng trong định mức"
     ],
     "answer": 3,
-    "explain": "Trang 27 Chương 2 liệt kê nhóm miễn thuế ngoại giao, phi mậu dịch, nhân đạo: hàng ưu đãi miễn trừ ngoại giao, hành lý miễn thuế, hàng bán tại cửa hàng miễn thuế, tài sản di chuyển, quà biếu tặng và mua bán cư dân biên giới trong định mức."
+    "explain": "Nhóm miễn thuế ngoại giao, phi mậu dịch, nhân đạo: hàng ưu đãi miễn trừ ngoại giao, hành lý miễn thuế, hàng bán tại cửa hàng miễn thuế, tài sản di chuyển, quà biếu tặng và mua bán cư dân biên giới trong định mức."
   },
   {
     "id": "C2_39",
@@ -585,7 +585,7 @@
       "Phải do doanh nghiệp nhà nước trực tiếp nhập khẩu"
     ],
     "answer": 1,
-    "explain": "Trang 28 Chương 2: Hàng tạo TSCĐ của dự án đầu tư ưu đãi (máy móc, thiết bị, phương tiện chuyên dùng, vật tư XD) và giống cây trồng/vật nuôi/phân bón/thuốc BVTV được miễn thuế khi thuộc loại trong nước chưa sản xuất được."
+    "explain": "Hàng tạo TSCĐ của dự án đầu tư ưu đãi (máy móc, thiết bị, phương tiện chuyên dùng, vật tư XD) và giống cây trồng/vật nuôi/phân bón/thuốc BVTV được miễn thuế khi thuộc loại trong nước chưa sản xuất được."
   },
   {
     "id": "C2_40",
@@ -600,7 +600,7 @@
       "Chậm nhất vào ngày 30 tháng 12 cuối năm dương lịch phát sinh tờ khai hải quan đó"
     ],
     "answer": 0,
-    "explain": "Trang 32 Chương 2: Hàng hóa XK, NK thuộc đối tượng chịu thuế phải nộp thuế trước khi thông quan hoặc giải phóng hàng hóa (trừ trường hợp có TCTD bảo lãnh tối đa 30 ngày hoặc DN ưu tiên nộp ngày 10 tháng sau)."
+    "explain": "Hàng hóa XK, NK thuộc đối tượng chịu thuế phải nộp thuế trước khi thông quan hoặc giải phóng hàng hóa (trừ trường hợp có TCTD bảo lãnh tối đa 30 ngày hoặc DN ưu tiên nộp ngày 10 tháng sau)."
   }
 ]);
 })(window);

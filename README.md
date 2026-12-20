@@ -9,21 +9,22 @@
 
 ## Tính năng chính
 
-- **Giao diện mobile-first kiểu iOS/Android:**
-  - **Stack Navigation** có thanh App Bar phẳng tràn ngang, nút `‹ Quay lại` chìm trong thanh nav và hiệu ứng trượt Push/Pop.
-  - Hỗ trợ nút/cử chỉ **Back của điện thoại/trình duyệt** (History API) và phím `Escape` trên desktop.
-  - Chế độ **Sáng / Tối** (không chớp sáng khi tải lại), **hộp thoại xác nhận in-app**, **toast thông báo**, và phản hồi rung nhẹ (haptics) trên thiết bị hỗ trợ.
-- **Vào làm bài 1 chạm (5 chế độ):**
-  - **Ôn thông minh:** Tự chọn câu tối ưu theo năng lực và độ quên.
-  - **Dễ → Khó:** Lộ trình tăng dần từ Mức 1 đến Mức 4.
-  - **Câu hay sai:** Tập trung củng cố câu dưới 70%, xoay vòng hợp lý.
-  - **Thi thử 20 câu:** Cân bằng đủ **6 chương (3–4 câu/chương)**, bấm giờ, cảnh báo `< 2 phút`, chấm điểm & xem lại chi tiết.
-  - **Sổ tay tra cứu:** Tìm kiếm nhanh **có hoặc không dấu** tiếng Việt (an toàn với bộ gõ Telex/VNI), lọc nhanh theo chương.
-- **Trải nghiệm làm bài gọn gàng:**
-  - Mặc định ẩn giải thích & ẩn dòng chủ đề gây lộ đáp án; có icon **bóng đèn** ngay trên thanh nav để bật/tắt giải thích sau khi trả lời.
-  - Nút `Câu tiếp theo →` nằm ngay dưới 4 đáp án (không che màn hình).
-  - Phím tắt desktop: `1–4` chọn đáp án, `Enter`/`Space` sang câu tiếp, `E` bật/tắt giải thích, `←`/`→` chuyển câu khi thi thử.
-- **Lưu trữ & sao lưu cục bộ:** Tiến độ lưu trên `localStorage`, hỗ trợ **Xuất / Nhập tệp sao lưu JSON** ngay trong màn **Thống kê & Sao lưu**.
+- **Giao diện mobile-first kiểu iOS / Android Material You (PWA):**
+  - **Bottom Tab Bar 3 tab** (`Học`, `Tra cứu`, `Thống kê`) tự ẩn khi vào làm bài / thi thử / chọn phạm vi.
+  - **Stack Navigation** với thanh App Bar kính mờ theo cuộn, hiệu ứng trượt push/pop spring, **vuốt mép trái để quay lại**, và nút Back trình duyệt / phím `Escape`.
+  - **Thẻ đáp án nổi độc lập** (không card lồng card), **chống bôi đen văn bản** (giữ nguyên bôi đen cho ô nhập liệu), **Dark Mode OLED**, rung nhẹ (haptics) và **âm thanh phản hồi Web Audio** (hữu ích trên iPhone).
+  - Sẵn sàng cài lên màn hình chính với `manifest.json` và bộ icon PNG (`180`, `192`, `512`).
+- **Học dễ nhớ & giữ nhịp mỗi ngày:**
+  - **Mục tiêu ngày & Chuỗi ngày học (Streak)** kèm thẻ **gợi ý chương yếu nhất** ngay trên Trang chủ.
+  - **4 chế độ học trực tiếp:** **Ôn thông minh** (3PL IRT + FSRS-lite), **Dễ → Khó**, **Câu hay sai**, **Thi thử 20 câu**.
+  - **Phản hồi thông minh sau mỗi câu** (báo độ chắc, phát hiện bấm vội, số lượt gặp lại) và công tắc **tự mở giải thích khi trả lời sai**.
+  - **Gắn sao câu khó (Bookmark)** trên thanh nav (phím `B`) lẫn trong **Sổ tay tra cứu**.
+  - **Thi thử nâng cấp:** tự lưu nháp bài thi đang làm dở, vuốt trái/phải chuyển câu, lọc kết quả (`Tất cả / Câu sai / Chưa làm`), nút **Ôn câu chưa đúng**, và lưu **lịch sử 5 lần thi gần nhất**.
+  - **Sổ tay tra cứu:** thanh tìm kiếm dính có nút `×`, tìm có/không dấu tiếng Việt kèm **tô sáng từ khóa**, lọc theo chương / `★ Đã lưu` / `Hay sai` / `Mức 1–4`.
+- **Trải nghiệm gọn gàng & phím tắt desktop:**
+  - Nút `Câu tiếp theo →` cố định kính mờ ở đáy ngay tầm ngón cái sau khi trả lời.
+  - Phím tắt desktop: `1–4` chọn đáp án, `Enter`/`Space` sang câu tiếp, `E` bật/tắt giải thích, `B` gắn sao, `←`/`→` chuyển câu khi thi thử.
+- **Lưu trữ & sao lưu cục bộ:** Tiến độ, bookmark, streak, lịch sử thi thử và cài đặt lưu trên `localStorage`, hỗ trợ **Xuất / Nhập tệp sao lưu JSON** ngay trong màn **Thống kê**.
 
 ---
 
@@ -56,15 +57,17 @@
 ## Cấu trúc thư mục
 
 ```text
-├── index.html                  # Khung ứng dụng 4 màn hình (home, scope, stats, practice)
-├── data/                       # Dữ liệu câu hỏi tách theo chương (chapters.js, ch1–ch6.js)
-├── assets/
+├── index.html                  # Khung ứng dụng 4 màn hình (home, scope, stats, practice) + Bottom Tab Bar
+├── manifest.json               # Cấu hình PWA (cài lên màn hình chính iOS/Android)
+├── src/
 │   ├── css/                    # tokens.css, base.css, components.css, layout.css, print.css
-│   └── js/
-│       ├── core/               # storage.js, utils.js, ui.js, diagnostics.js, router.js
-│       ├── engine/             # concepts.js, irt.js, scheduler.js
-│       ├── views/              # home.js, practice.js, exam.js, browse.js, stats.js
-│       └── app.js              # Entry point & keyboard shortcuts
+│   ├── js/
+│   │   ├── core/               # storage.js, utils.js, ui.js, diagnostics.js, router.js
+│   │   ├── engine/             # concepts.js, irt.js, scheduler.js
+│   │   ├── views/              # home.js, practice.js, exam.js, browse.js, stats.js
+│   │   └── app.js              # Entry point & keyboard shortcuts
+│   ├── data/                   # Dữ liệu câu hỏi tách theo chương (chapters.js, ch1–ch6.js)
+│   └── icons/                  # icon-180.png, icon-192.png, icon-512.png
 ├── scripts/bump-version.js     # Tự động cập nhật ?v=<timestamp> trong index.html
 └── tests/verify.js             # Bộ kiểm tra khép kín (9 nhóm check)
 ```

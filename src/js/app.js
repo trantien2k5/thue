@@ -9,10 +9,11 @@
 
   function openMode(mode) {
     SESSION.mode = mode;
+    if (mode !== "smart") SESSION.retryIds = [];
     haptic(6);
     pushScreen("practice");
     Diagnostics.safeRun(`openMode:${mode}`, () => {
-      if (mode === "exam") TAX_APP.ExamView.startExam();
+      if (mode === "exam") TAX_APP.ExamView.openExamWithDraftCheck();
       else if (mode === "browse") TAX_APP.BrowseView.renderBrowseView();
       else TAX_APP.PracticeView.loadNextCard();
     });
@@ -58,6 +59,8 @@
         TAX_APP.PracticeView.loadNextCard();
       } else if (card.answered && (e.key === "e" || e.key === "E")) {
         TAX_APP.PracticeView.toggleExplain();
+      } else if (e.key === "b" || e.key === "B") {
+        TAX_APP.PracticeView.toggleCurrentBookmark();
       }
     });
   }
@@ -81,6 +84,20 @@
 
     const btnToggleExplain = document.getElementById("btnToggleExplain");
     if (btnToggleExplain) btnToggleExplain.addEventListener("click", () => TAX_APP.PracticeView.toggleExplain());
+
+    const btnToggleBookmark = document.getElementById("btnToggleBookmark");
+    if (btnToggleBookmark) btnToggleBookmark.addEventListener("click", () => TAX_APP.PracticeView.toggleCurrentBookmark());
+
+    const btnSmartSuggest = document.getElementById("btnSmartSuggest");
+    if (btnSmartSuggest) {
+      btnSmartSuggest.addEventListener("click", () => {
+        const chId = Number(btnSmartSuggest.dataset.ch || 0);
+        if (chId > 0) SESSION.chapter = chId;
+        SESSION.retryIds = [];
+        SESSION.levelFilter = "auto";
+        openMode("smart");
+      });
+    }
 
     document.querySelectorAll("[data-nav-back]").forEach(btn => {
       btn.addEventListener("click", () => popScreen(false, false));

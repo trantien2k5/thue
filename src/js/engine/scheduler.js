@@ -43,6 +43,7 @@
   function recordAnswer(q, isCorrect, elapsedMs, requeueQueue, sessionState) {
     const { STATE, getRecord, saveState } = TAX_APP.Storage;
     const r = getRecord(q.id);
+    const prevMastery = r.mastery;
     const now = Date.now();
     const prevTurn = STATE.turnCount || 0;
     const prevRetrievability = r.attempts > 0 ? IRT.getRetrievability(r, prevTurn, now) : 0;
@@ -130,8 +131,23 @@
     r.lastAnsweredAt = now;
     r.lastAnsweredTurn = turn;
     STATE.records[q.id] = r;
+    const dailyInfo =
+      typeof TAX_APP.Storage.recordDailyActivity === "function"
+        ? TAX_APP.Storage.recordDailyActivity(TAX_APP.Utils.getTodayKey(), TAX_APP.Utils.getYesterdayKey())
+        : { dailyCount: 0, goal: 20, streakCount: 0, reachedGoalNow: false };
     saveState();
-    return { isSlip, effectiveBeta, stabilityHours: r.stabilityHours };
+    return {
+      isSlip,
+      isGuess,
+      isSlow,
+      gapTurns: r.gapTurns,
+      lapses: r.lapses || 0,
+      mastery: r.mastery,
+      masteryDelta: r.mastery - prevMastery,
+      effectiveBeta,
+      stabilityHours: r.stabilityHours,
+      dailyInfo
+    };
   }
 
   function pickNextSmartQuestion(session) {

@@ -15,7 +15,7 @@
       "Thuế gián thu tính trên doanh thu gộp phát sinh trong kỳ bất kể doanh nghiệp có lãi hay bị lỗ"
     ],
     "answer": 1,
-    "explain": "Mục 1.1–1.2 Chương 5: Thuế TNDN là thuế trực thu đánh vào thu nhập chịu thuế (doanh thu trừ chi phí hợp lý cộng thu nhập khác) và phụ thuộc vào kết quả kinh doanh của người nộp thuế."
+    "explain": "–1.2 Chương 5: Thuế TNDN là thuế trực thu đánh vào thu nhập chịu thuế (doanh thu trừ chi phí hợp lý cộng thu nhập khác) và phụ thuộc vào kết quả kinh doanh của người nộp thuế."
   },
   {
     "id": "C5_02",
@@ -30,7 +30,7 @@
       "Ngày 01/01/2027 (áp dụng cho kỳ tính thuế từ năm 2027)"
     ],
     "answer": 2,
-    "explain": "Trang 2 và 48 Chương 5: Luật Thuế TNDN số 67/2025/QH15 (hướng dẫn bởi Nghị định 320/2025/NĐ-CP) có hiệu lực từ ngày 01/10/2025 và áp dụng cho kỳ tính thuế 2025."
+    "explain": "Luật Thuế TNDN số 67/2025/QH15 (hướng dẫn bởi Nghị định 320/2025/NĐ-CP) có hiệu lực từ ngày 01/10/2025 và áp dụng cho kỳ tính thuế 2025."
   },
   {
     "id": "C5_03",
@@ -45,7 +45,7 @@
       "TNCT = Doanh thu chưa GTGT - Giá vốn hàng bán; sau đó TNTT = TNCT - Thu nhập được miễn thuế + Các khoản lỗ của năm trước chuyển sang"
     ],
     "answer": 0,
-    "explain": "Mục 4 (trang 21): Bước 1 tính TNCT = Doanh thu - Chi phí được trừ + Thu nhập khác; Bước 2 tính TNTT = TNCT - Thu nhập miễn thuế - Lỗ kết chuyển theo quy định."
+    "explain": "Bước 1 tính TNCT = Doanh thu - Chi phí được trừ + Thu nhập khác; Bước 2 tính TNTT = TNCT - Thu nhập miễn thuế - Lỗ kết chuyển theo quy định."
   },
   {
     "id": "C5_04",
@@ -60,7 +60,7 @@
       "12% (doanh thu không quá 3 tỷ), 17% (trên 3 tỷ đến không quá 100 tỷ) và 20% (phổ thông / trên 100 tỷ)"
     ],
     "answer": 1,
-    "explain": "Trang 48-49 Chương 5: Luật 67/2025/QH15 quy định 15% cho DN siêu nhỏ DT <= 3 tỷ; 17% cho DN có DT năm trước liền kề > 3 tỷ đến <= 50 tỷ; 20% phổ thông / DT > 50 tỷ."
+    "explain": "Luật 67/2025/QH15 quy định 15% cho DN siêu nhỏ DT <= 3 tỷ; 17% cho DN có DT năm trước liền kề > 3 tỷ đến <= 50 tỷ; 20% phổ thông / DT > 50 tỷ."
   },
   {
     "id": "C5_05",
@@ -75,7 +75,7 @@
       "Không quá 10 năm, không bắt buộc liên tục giữa các năm"
     ],
     "answer": 1,
-    "explain": "Trang 45 Chương 5: Thời gian chuyển lỗ tính liên tục không quá 05 năm, kể từ năm tiếp theo năm phát sinh lỗ."
+    "explain": "Thời gian chuyển lỗ tính liên tục không quá 05 năm, kể từ năm tiếp theo năm phát sinh lỗ."
   },
   {
     "id": "C5_06",
@@ -90,7 +90,7 @@
       "Không phân biệt đã thu được tiền hay chưa thu được tiền"
     ],
     "answer": 3,
-    "explain": "Trang 22 Chương 5: Doanh thu tính TNCT là toàn bộ tiền bán hàng, gia công, cung ứng dịch vụ (kể cả trợ giá, phụ thu, phụ trội) không phân biệt đã thu tiền hay chưa."
+    "explain": "Doanh thu tính TNCT là toàn bộ tiền bán hàng, gia công, cung ứng dịch vụ (kể cả trợ giá, phụ thu, phụ trội) không phân biệt đã thu tiền hay chưa."
   },
   {
     "id": "C5_07",
@@ -105,7 +105,7 @@
       "Tối đa 5% thu nhập tính thuế hàng năm"
     ],
     "answer": 1,
-    "explain": "Trang 47 Chương 5: Doanh nghiệp được trích tối đa 20% thu nhập tính thuế hàng năm để lập Quỹ phát triển KH&CN."
+    "explain": "Doanh nghiệp được trích tối đa 20% thu nhập tính thuế hàng năm để lập Quỹ phát triển KH&CN."
   },
   {
     "id": "C5_08",
@@ -120,7 +120,7 @@
       "Chỉ được miễn 50% số thu nhập được chia, phần còn lại phải kê khai nộp thuế"
     ],
     "answer": 0,
-    "explain": "Khoản 7 mục 3 (trang 14): Thu nhập được chia từ góp vốn, mua cổ phần, liên doanh, liên kết với DN trong nước sau khi đã nộp thuế TNDN được miễn thuế TNDN."
+    "explain": "Khoản 7: Thu nhập được chia từ góp vốn, mua cổ phần, liên doanh, liên kết với DN trong nước sau khi đã nộp thuế TNDN được miễn thuế TNDN."
   },
   {
     "id": "C5_09",
@@ -135,7 +135,7 @@
       "Cả DN Việt Nam và DN nước ngoài không có CSTT đều chỉ nộp thuế TNDN đối với phần thu nhập phát sinh trong phạm vi lãnh thổ Việt Nam"
     ],
     "answer": 2,
-    "explain": "Mục 2 (trang 7-8): DN thành lập tại VN nộp thuế đối với TNCT phát sinh tại VN và ngoài VN; DN nước ngoài không có CSTT (gồm cả TMĐT, nền tảng số) nộp đối với TNCT phát sinh tại VN."
+    "explain": "DN thành lập tại VN nộp thuế đối với TNCT phát sinh tại VN và ngoài VN; DN nước ngoài không có CSTT (gồm cả TMĐT, nền tảng số) nộp đối với TNCT phát sinh tại VN."
   },
   {
     "id": "C5_10",
@@ -150,7 +150,7 @@
       "A: 550.000 đồng; B: 500.000 đồng"
     ],
     "answer": 0,
-    "explain": "Trang 23-24 Chương 5: DN nộp GTGT khấu trừ ghi nhận doanh thu tính TNDN chưa gồm thuế GTGT (500.000đ); DN nộp GTGT trực tiếp ghi nhận doanh thu bao gồm cả thuế GTGT (550.000đ)."
+    "explain": "DN nộp GTGT khấu trừ ghi nhận doanh thu tính TNDN chưa gồm thuế GTGT (500.000đ); DN nộp GTGT trực tiếp ghi nhận doanh thu bao gồm cả thuế GTGT (550.000đ)."
   },
   {
     "id": "C5_11",
@@ -165,7 +165,7 @@
       "Từ 50 triệu đồng trở lên"
     ],
     "answer": 0,
-    "explain": "Mục 4c (trang 32 Chương 5): Các khoản chi có đủ hóa đơn, chứng từ thanh toán không dùng tiền mặt cho hóa đơn từ 5 triệu đồng trở lên mới được tính vào chi phí được trừ."
+    "explain": "Các khoản chi có đủ hóa đơn, chứng từ thanh toán không dùng tiền mặt cho hóa đơn từ 5 triệu đồng trở lên mới được tính vào chi phí được trừ."
   },
   {
     "id": "C5_12",
@@ -180,7 +180,7 @@
       "Lãi tiền gửi ngân hàng thương mại thông thường; thu nhập từ bán ngoại tệ; khoản thu thanh lý tài sản cố định đã hết khấu hao và bán phế liệu"
     ],
     "answer": 2,
-    "explain": "Khoản 4 và khoản 10 mục 3 (trang 12, 16): Luật 67/2025 miễn thuế tối đa 03 năm cho hợp đồng R&D/công nghệ mới/SX thử nghiệm, và miễn thuế cho chuyển nhượng tín chỉ các-bon/chứng chỉ giảm phát thải lần đầu, lãi và chuyển nhượng lần đầu trái phiếu xanh."
+    "explain": "Khoản 4 và khoản 10: Luật 67/2025 miễn thuế tối đa 03 năm cho hợp đồng R&D/công nghệ mới/SX thử nghiệm, và miễn thuế cho chuyển nhượng tín chỉ các-bon/chứng chỉ giảm phát thải lần đầu, lãi và chuyển nhượng lần đầu trái phiếu xanh."
   },
   {
     "id": "C5_13",
@@ -195,7 +195,7 @@
       "Chiếm từ 10% tổng số lao động bình quân trong năm trở lên và doanh nghiệp có từ 05 lao động ký hợp đồng trở lên trong năm"
     ],
     "answer": 0,
-    "explain": "Khoản 5 mục 3 (trang 13): Từ 30% số lao động bình quân năm trở lên và tổng số lao động bình quân trong năm từ 20 người trở lên (không áp dụng cho tài chính, kinh doanh bất động sản)."
+    "explain": "Khoản 5: Từ 30% số lao động bình quân năm trở lên và tổng số lao động bình quân trong năm từ 20 người trở lên (không áp dụng cho tài chính, kinh doanh bất động sản)."
   },
   {
     "id": "C5_14",
@@ -210,7 +210,7 @@
       "Tiền thưởng năng suất, thưởng sáng kiến cho công nhân trực tiếp sản xuất được quy định cụ thể điều kiện hưởng và mức hưởng trong hợp đồng lao động"
     ],
     "answer": 0,
-    "explain": "Khoản h mục 4 (trang 37): Không được trừ tiền lương của chủ DNTN, chủ TNHH MTV do cá nhân làm chủ; thù lao sáng lập viên không trực tiếp tham gia điều hành; hoặc khoản lương hạch toán nhưng thực tế không chi trả."
+    "explain": "Khoản h mục 4: Không được trừ tiền lương của chủ DNTN, chủ TNHH MTV do cá nhân làm chủ; thù lao sáng lập viên không trực tiếp tham gia điều hành; hoặc khoản lương hạch toán nhưng thực tế không chi trả."
   },
   {
     "id": "C5_15",
@@ -225,7 +225,7 @@
       "Khoản tài trợ trực tiếp cho giải bóng đá phong trào và sự kiện giao lưu nội bộ của công ty đối tác không thuộc các đối tượng được pháp luật quy định"
     ],
     "answer": 1,
-    "explain": "Điểm b5 (trang 28) cho phép trừ các khoản tài trợ cho giáo dục, y tế, văn hóa, khắc phục thiên tai/dịch bệnh, làm nhà đại đoàn kết/chính sách, địa bàn ĐBKK và tài trợ R&D/đổi mới sáng tạo/chuyển đổi số; các khoản tài trợ ngoài quy định (điểm n) không được trừ."
+    "explain": "Điểm b5 cho phép trừ các khoản tài trợ cho giáo dục, y tế, văn hóa, khắc phục thiên tai/dịch bệnh, làm nhà đại đoàn kết/chính sách, địa bàn ĐBKK và tài trợ R&D/đổi mới sáng tạo/chuyển đổi số; các khoản tài trợ ngoài quy định (điểm n) không được trừ."
   },
   {
     "id": "C5_16",
@@ -240,7 +240,7 @@
       "Nợ khó đòi đã xóa nay đòi được; khoản nợ phải trả không xác định được chủ nợ; tiền phạt bồi thường do đối tác vi phạm hợp đồng; bán phế liệu"
     ],
     "answer": 3,
-    "explain": "Trang 42-44 Chương 5 liệt kê thu nhập khác gồm: chuyển nhượng vốn/BĐS/TS, cho thuê TS, lãi tiền gửi/cho vay, bán ngoại tệ, nợ khó đòi đã xóa nay đòi được, nợ không rõ chủ nợ, tiền phạt hợp đồng thu được, quà biếu tặng, phế liệu phế phẩm."
+    "explain": "Thu nhập khác gồm: chuyển nhượng vốn/BĐS/TS, cho thuê TS, lãi tiền gửi/cho vay, bán ngoại tệ, nợ khó đòi đã xóa nay đòi được, nợ không rõ chủ nợ, tiền phạt hợp đồng thu được, quà biếu tặng, phế liệu phế phẩm."
   },
   {
     "id": "C5_17",
@@ -255,7 +255,7 @@
       "50% (hoặc 40% nếu mỏ có từ 70% diện tích được giao trở lên ở địa bàn kinh tế - xã hội đặc biệt khó khăn)"
     ],
     "answer": 3,
-    "explain": "Trang 48 Chương 5: Khai thác tài nguyên quý hiếm chịu 50% (40% nếu >=70% diện tích tại địa bàn ĐBKK). Còn tìm kiếm, thăm dò, khai thác dầu khí chịu từ 25% đến 50% do Thủ tướng quyết định."
+    "explain": "Khai thác tài nguyên quý hiếm chịu 50% (40% nếu >=70% diện tích tại địa bàn ĐBKK). Còn tìm kiếm, thăm dò, khai thác dầu khí chịu từ 25% đến 50% do Thủ tướng quyết định."
   },
   {
     "id": "C5_18",
@@ -270,7 +270,7 @@
       "Sử dụng không hết 30% (hoặc chưa giải ngân hết trước cuối năm đầu tiên)"
     ],
     "answer": 2,
-    "explain": "Trang 47 Chương 5: Trong thời hạn 05 năm kể từ khi trích lập, nếu không sử dụng, sử dụng không hết 70% hoặc sử dụng không đúng mục đích thì phải nộp NSNN phần thuế TNDN tính trên khoản chưa dùng/sai mục đích và phần lãi phát sinh."
+    "explain": "Trong thời hạn 05 năm kể từ khi trích lập, nếu không sử dụng, sử dụng không hết 70% hoặc sử dụng không đúng mục đích thì phải nộp NSNN phần thuế TNDN tính trên khoản chưa dùng/sai mục đích và phần lãi phát sinh."
   },
   {
     "id": "C5_19",
@@ -285,7 +285,7 @@
       "7,0 tỷ đồng"
     ],
     "answer": 0,
-    "explain": "Chi phí được trừ gồm: NVL (3) + Lương (1) + Khấu hao (1) + QLDN (1) = 6 tỷ. Khoản 0,5 tỷ nghiên cứu bằng nguồn kinh phí cấp trên cấp (bù đắp bằng nguồn kinh phí khác - điểm c) và 0,5 tỷ phạt vi phạm hành chính (điểm b) KHÔNG được trừ (BT trang 50)."
+    "explain": "Chi phí được trừ gồm: NVL (3) + Lương (1) + Khấu hao (1) + QLDN (1) = 6 tỷ. Khoản 0,5 tỷ nghiên cứu bằng nguồn kinh phí cấp trên cấp (bù đắp bằng nguồn kinh phí khác - điểm c) và 0,5 tỷ phạt vi phạm hành chính (điểm b) KHÔNG được trừ."
   },
   {
     "id": "C5_20",
@@ -300,7 +300,7 @@
       "0 đồng"
     ],
     "answer": 1,
-    "explain": "Theo điểm i (trang 38): Phần chi trả lãi tiền vay tương ứng với phần vốn điều lệ còn thiếu không được tính vào chi phí được trừ = 2 tỷ x 10% = 200 triệu đồng (chi phí lãi vay được trừ chỉ còn 300 triệu)."
+    "explain": "Theo điểm i: Phần chi trả lãi tiền vay tương ứng với phần vốn điều lệ còn thiếu không được tính vào chi phí được trừ = 2 tỷ x 10% = 200 triệu đồng (chi phí lãi vay được trừ chỉ còn 300 triệu)."
   },
   {
     "id": "C5_21",
@@ -315,7 +315,7 @@
       "Mức trích đúng 1.000 triệu đồng (100%); không phát sinh phần chi phí bị loại"
     ],
     "answer": 2,
-    "explain": "Bảng trích lập dự phòng nợ phải thu khó đòi (trang 35): Quá hạn 6 tháng–1 năm: 30%; từ 1 đến dưới 2 năm: 50%; từ 2 đến dưới 3 năm: 70%; từ 3 năm trở lên: 100%. Nợ quá hạn 15 tháng (1–2 năm) chỉ được trích tối đa 50% = 500 triệu đồng; phần trích dư 200 triệu đồng không được trừ."
+    "explain": "Bảng trích lập dự phòng nợ phải thu khó đòi: Quá hạn 6 tháng–1 năm: 30%; từ 1 đến dưới 2 năm: 50%; từ 2 đến dưới 3 năm: 70%; từ 3 năm trở lên: 100%. Nợ quá hạn 15 tháng (1–2 năm) chỉ được trích tối đa 50% = 500 triệu đồng; phần trích dư 200 triệu đồng không được trừ."
   },
   {
     "id": "C5_22",
@@ -330,7 +330,7 @@
       "15 triệu đồng/năm (45 triệu đồng trích vượt mỗi năm không được trừ)"
     ],
     "answer": 2,
-    "explain": "Trang 36 Chương 5: Khung thời gian khấu hao của thiết bị điện tử, máy vi tính là 3–8 năm. Thời gian tối thiểu được phép là 3 năm → mức khấu hao tối đa được trừ = 120 / 3 = 40 triệu/năm; phần vượt 20 triệu/năm bị loại khỏi chi phí được trừ."
+    "explain": "Khung thời gian khấu hao của thiết bị điện tử, máy vi tính là 3–8 năm. Thời gian tối thiểu được phép là 3 năm → mức khấu hao tối đa được trừ = 120 / 3 = 40 triệu/năm; phần vượt 20 triệu/năm bị loại khỏi chi phí được trừ."
   },
   {
     "id": "C5_23",
@@ -360,7 +360,7 @@
       "Không giới hạn tỷ lệ phần trăm trích lập miễn là doanh nghiệp có hợp đồng bảo hành với khách hàng"
     ],
     "answer": 2,
-    "explain": "Bảng trang 35 Chương 5: Dự phòng bảo hành sản phẩm, hàng hóa, dịch vụ tối đa 5% doanh thu tiêu thụ trong năm; Dự phòng bảo hành công trình xây dựng tối đa 5% giá trị hợp đồng."
+    "explain": "Dự phòng bảo hành sản phẩm, hàng hóa, dịch vụ tối đa 5% doanh thu tiêu thụ trong năm; Dự phòng bảo hành công trình xây dựng tối đa 5% giá trị hợp đồng."
   },
   {
     "id": "C5_25",
@@ -375,7 +375,7 @@
       "Khoản chi bổ sung được trừ theo tỷ lệ % tính trên chi phí R&D thực tế phát sinh và chi phí giảm phát thải khí nhà kính nhằm trung hòa các-bon/net zero gắn với SXKD"
     ],
     "answer": 3,
-    "explain": "Trang 25 & 31 Chương 5: Luật 67/2025 bổ sung chi phí được trừ theo tỷ lệ % bổ sung đối với chi phí R&D thực tế và chi phí liên quan giảm phát thải khí nhà kính nhằm trung hòa các-bon, net zero gắn với SXKD."
+    "explain": "Luật 67/2025 bổ sung chi phí được trừ theo tỷ lệ % bổ sung đối với chi phí R&D thực tế và chi phí liên quan giảm phát thải khí nhà kính nhằm trung hòa các-bon, net zero gắn với SXKD."
   },
   {
     "id": "C5_26",
@@ -405,7 +405,7 @@
       "578.000.000 đồng"
     ],
     "answer": 3,
-    "explain": "Các khoản chi KHÔNG được trừ gồm: phạt chậm nộp thuế (150 tr) + tiếp khách không hóa đơn (50 tr) + hóa đơn mua NVL 400 tr (>= 5 tr) thanh toán bằng tiền mặt (400 tr) = 600 tr. Chi phí được trừ = 9.200 - 600 = 8.600 tr. TNTT = 12.000 - 8.600 = 3.400 tr. Thuế TNDN = 3.400 tr x 17% = 578.000.000 đồng (BT trang 51 Chương 5)."
+    "explain": "Các khoản chi KHÔNG được trừ gồm: phạt chậm nộp thuế (150 tr) + tiếp khách không hóa đơn (50 tr) + hóa đơn mua NVL 400 tr (>= 5 tr) thanh toán bằng tiền mặt (400 tr) = 600 tr. Chi phí được trừ = 9.200 - 600 = 8.600 tr. TNTT = 12.000 - 8.600 = 3.400 tr. Thuế TNDN = 3.400 tr x 17% = 578.000.000 đồng."
   },
   {
     "id": "C5_28",
@@ -420,7 +420,7 @@
       "107.250.000 đồng"
     ],
     "answer": 2,
-    "explain": "1) Chi phí được trừ = 1.800 + (200 - 5) + 300 + (50 - 10) = 2.335 triệu đồng. 2) Khoản lỗ từ năm 2019 chỉ được chuyển tối đa 5 năm liên tục (2020–2024) nên đến năm 2025 đã hết thời hạn chuyển lỗ, KHÔNG được kết chuyển. 3) TNTT = 3.000 - 2.335 = 665 triệu đồng. 4) Thuế TNDN năm 2025 = 665 x 15% = 99.750.000 đồng (Bài 1 trang 2 Chương 6)."
+    "explain": "1) Chi phí được trừ = 1.800 + (200 - 5) + 300 + (50 - 10) = 2.335 triệu đồng. 2) Khoản lỗ từ năm 2019 chỉ được chuyển tối đa 5 năm liên tục (2020–2024) nên đến năm 2025 đã hết thời hạn chuyển lỗ, KHÔNG được kết chuyển. 3) TNTT = 3.000 - 2.335 = 665 triệu đồng. 4) Thuế TNDN năm 2025 = 665 x 15% = 99.750.000 đồng."
   },
   {
     "id": "C5_29",
@@ -435,7 +435,7 @@
       "Chỉ căn cứ vào vốn điều lệ ghi trên giấy phép đăng ký kinh doanh của năm hiện tại mà không xét đến tổng doanh thu phát sinh của các kỳ tính thuế trước đó"
     ],
     "answer": 1,
-    "explain": "Trang 49 Chương 5 nêu rõ: Thuế suất 17% áp dụng cho doanh nghiệp có tổng doanh thu năm trước liền kề từ trên 3 tỷ đồng đến không quá 50 tỷ đồng; 15% cho DN siêu nhỏ doanh thu năm <= 3 tỷ đồng; 20% cho DN trên 50 tỷ đồng."
+    "explain": "Thuế suất 17% áp dụng cho doanh nghiệp có tổng doanh thu năm trước liền kề từ trên 3 tỷ đồng đến không quá 50 tỷ đồng; 15% cho DN siêu nhỏ doanh thu năm <= 3 tỷ đồng; 20% cho DN trên 50 tỷ đồng."
   },
   {
     "id": "C5_30",
@@ -495,7 +495,7 @@
       "Là loại thuế gián thu người tiêu dùng cuối cùng trực tiếp chịu; Chỉ thu duy nhất một lần ở khâu nhập khẩu hàng hóa; Tuyệt đối không cho phép doanh nghiệp kết chuyển lỗ"
     ],
     "answer": 1,
-    "explain": "Trang 5 Chương 5 nêu 3 đặc điểm của thuế TNDN: (1) Đánh vào thu nhập của tổ chức/pháp nhân; (2) Phụ thuộc kết quả kinh doanh; (3) Gắn với chính sách ưu đãi vì mục tiêu KT-XH."
+    "explain": "3 đặc điểm của thuế TNDN: (1) Đánh vào thu nhập của tổ chức/pháp nhân; (2) Phụ thuộc kết quả kinh doanh; (3) Gắn với chính sách ưu đãi vì mục tiêu KT-XH."
   },
   {
     "id": "C5_34",
@@ -510,7 +510,7 @@
       "Bất kỳ cá nhân hoặc hộ gia đình nào cư trú tại Việt Nam có phát sinh giao dịch mua hàng hóa trực tuyến từ nước ngoài phục vụ cho nhu cầu tiêu dùng riêng"
     ],
     "answer": 2,
-    "explain": "Trang 9 Chương 5: Cơ sở thường trú của DN nước ngoài là cơ sở SXKD mà thông qua đó DN nước ngoài tiến hành một phần hoặc toàn bộ hoạt động SXKD tại Việt Nam."
+    "explain": "Cơ sở thường trú của DN nước ngoài là cơ sở SXKD mà thông qua đó DN nước ngoài tiến hành một phần hoặc toàn bộ hoạt động SXKD tại Việt Nam."
   },
   {
     "id": "C5_35",
@@ -540,7 +540,7 @@
       "Ngân hàng Phát triển VN, Ngân hàng Chính sách xã hội, VAMC (quản lý tài sản TCTD), quỹ tài chính NN không vì lợi nhuận và đơn vị sự nghiệp công lập cung cấp dịch vụ sự nghiệp công cơ bản, thiết yếu"
     ],
     "answer": 3,
-    "explain": "Trang 17–20 Chương 5 quy định miễn thuế TNDN cho NHPT, NHCSXH, VAMC, các quỹ tài chính NN hoạt động không vì lợi nhuận và ĐVSN công lập cung cấp DV sự nghiệp công cơ bản thiết yếu hoặc ở địa bàn ĐBKK."
+    "explain": "Miễn thuế TNDN cho NHPT, NHCSXH, VAMC, các quỹ tài chính NN hoạt động không vì lợi nhuận và ĐVSN công lập cung cấp DV sự nghiệp công cơ bản thiết yếu hoặc ở địa bàn ĐBKK."
   },
   {
     "id": "C5_37",
@@ -555,7 +555,7 @@
       "Chi giáo dục quốc phòng an ninh/dân quân tự vệ; hỗ trợ hoạt động tổ chức Đảng/đoàn thể trong DN; đào tạo nghề cho người lao động; phòng chống HIV/AIDS nơi làm việc"
     ],
     "answer": 3,
-    "explain": "Điểm b1–b4 (trang 26–27 Chương 5): Các khoản chi cho nhiệm vụ QP-AN/dân quân tự vệ, hỗ trợ tổ chức Đảng/chính trị-xã hội trong DN, đào tạo nghề cho NLĐ và phòng chống HIV/AIDS nơi làm việc đều được tính vào chi phí được trừ."
+    "explain": "Điểm b1–b4: Các khoản chi cho nhiệm vụ QP-AN/dân quân tự vệ, hỗ trợ tổ chức Đảng/chính trị-xã hội trong DN, đào tạo nghề cho NLĐ và phòng chống HIV/AIDS nơi làm việc đều được tính vào chi phí được trừ."
   },
   {
     "id": "C5_38",
@@ -570,7 +570,7 @@
       "Bị loại hoàn toàn khỏi chi phí được trừ và phải kê khai nộp phạt thêm"
     ],
     "answer": 1,
-    "explain": "Điểm b7 (trang 29 Chương 5): Phần giá trị tổn thất do thiên tai, dịch bệnh và trường hợp bất khả kháng khác không được bồi thường là khoản chi phí được trừ."
+    "explain": "Điểm b7: Phần giá trị tổn thất do thiên tai, dịch bệnh và trường hợp bất khả kháng khác không được bồi thường là khoản chi phí được trừ."
   },
   {
     "id": "C5_39",
@@ -585,7 +585,7 @@
       "Nhà cửa kiên cố: 25 – 50 năm; Phương tiện vận tải đường bộ: 6 – 10 năm"
     ],
     "answer": 3,
-    "explain": "Bảng trang 36 Chương 5 (Phụ lục 1 TT45/2013/TT-BTC): Nhà cửa kiên cố 25–50 năm; Máy móc động lực 6–15 năm; Máy móc công tác 5–12 năm; Thiết bị điện tử/máy vi tính 3–8 năm; Phương tiện vận tải đường bộ 6–10 năm; Dụng cụ quản lý 3–10 năm."
+    "explain": "Theo Phụ lục 1 TT45/2013/TT-BTC: Nhà cửa kiên cố 25–50 năm; Máy móc động lực 6–15 năm; Máy móc công tác 5–12 năm; Thiết bị điện tử/máy vi tính 3–8 năm; Phương tiện vận tải đường bộ 6–10 năm; Dụng cụ quản lý 3–10 năm."
   },
   {
     "id": "C5_40",
@@ -600,7 +600,7 @@
       "Khoản vốn chủ sở hữu do cổ đông góp thêm trong năm tài chính; khoản tiền vay ngân hàng giải ngân theo hợp đồng tín dụng trung hạn"
     ],
     "answer": 0,
-    "explain": "Trang 42–44 Chương 5: Thu nhập khác bao gồm lãi tiền gửi/cho vay, bán ngoại tệ, cho thuê tài sản, thanh lý/chuyển nhượng tài sản/vốn/BĐS, nợ khó đòi đã xóa nay đòi được, thu nhập năm trước bỏ sót, tiền phạt/bồi thường thu được, phế liệu."
+    "explain": "Thu nhập khác bao gồm lãi tiền gửi/cho vay, bán ngoại tệ, cho thuê tài sản, thanh lý/chuyển nhượng tài sản/vốn/BĐS, nợ khó đòi đã xóa nay đòi được, thu nhập năm trước bỏ sót, tiền phạt/bồi thường thu được, phế liệu."
   }
 ]);
 })(window);

@@ -15,7 +15,7 @@
       "Tính thỏa thuận giữa cơ quan thuế và doanh nghiệp"
     ],
     "answer": 2,
-    "explain": "Theo tài liệu Chương 1 (mục 1.2.1), thuế là khoản nộp ngân sách nhà nước bắt buộc; tính cưỡng chế là đặc tính cơ bản nhất để đảm bảo nguồn thu duy trì bộ máy nhà nước."
+    "explain": "Thuế là khoản nộp ngân sách nhà nước bắt buộc; tính cưỡng chế là đặc tính cơ bản nhất để đảm bảo nguồn thu duy trì bộ máy nhà nước."
   },
   {
     "id": "C1_02",
@@ -45,7 +45,7 @@
       "Giai đoạn thứ hai (từ thế kỷ XVI đến đầu thế kỷ XIX)"
     ],
     "answer": 3,
-    "explain": "Tài liệu mục 1.1.1 nêu rõ: Giai đoạn thứ hai (thế kỷ XVI đến đầu thế kỷ XIX) hình thành hệ thống thuế và tổ chức thu tương đối hoàn chỉnh, trong đó một số nước châu Âu dùng phương pháp đấu giá quyền thu thuế."
+    "explain": "Giai đoạn thứ hai (thế kỷ XVI đến đầu thế kỷ XIX) hình thành hệ thống thuế và tổ chức thu tương đối hoàn chỉnh, trong đó một số nước châu Âu dùng phương pháp đấu giá quyền thu thuế."
   },
   {
     "id": "C1_04",
@@ -60,7 +60,7 @@
       "Đời vua Gia Long (triều Nguyễn, đầu thế kỷ XIX)"
     ],
     "answer": 1,
-    "explain": "Theo mục 1.1.2, đến đời vua Trần Thái Tông (1225–1237), việc đánh thuế mới hình thành có tổ chức quy củ với 2 sắc thuế chính là thuế thân (tính theo mẫu ruộng bằng quan tiền) và thuế điền (đóng bằng thóc)."
+    "explain": "Đến đời vua Trần Thái Tông (1225–1237), việc đánh thuế mới hình thành có tổ chức quy củ với 2 sắc thuế chính là thuế thân (tính theo mẫu ruộng bằng quan tiền) và thuế điền (đóng bằng thóc)."
   },
   {
     "id": "C1_05",
@@ -90,7 +90,7 @@
       "Mức thuế (thuế suất)"
     ],
     "answer": 3,
-    "explain": "Theo mục 1.6g, mức thuế (thuế suất) là yếu tố quan trọng nhất của một sắc thuế, thể hiện mức độ điều tiết trên một đơn vị cơ sở thuế."
+    "explain": "Mức thuế (thuế suất) là yếu tố quan trọng nhất của một sắc thuế, thể hiện mức độ điều tiết trên một đơn vị cơ sở thuế."
   },
   {
     "id": "C1_07",
@@ -195,7 +195,7 @@
       "Tự động chuyển đổi toàn bộ sắc thuế gián thu thành thuế trực thu trên toàn nền kinh tế"
     ],
     "answer": 2,
-    "explain": "Theo mục 1.5, thuế cao làm nhỏ đi thu nhập có thể chi tiêu của hộ gia đình, hạn chế mua sắm hàng hóa dịch vụ và làm giảm tổng cầu."
+    "explain": "Thuế cao làm nhỏ đi thu nhập có thể chi tiêu của hộ gia đình, hạn chế mua sắm hàng hóa dịch vụ và làm giảm tổng cầu."
   },
   {
     "id": "C1_14",
@@ -315,7 +315,7 @@
       "Hai khái niệm này hoàn toàn đồng nhất về bản chất pháp lý, căn cứ áp dụng và thủ tục kê khai; chỉ khác nhau ở tên gọi dùng trong văn bản hướng dẫn của từng sắc thuế"
     ],
     "answer": 2,
-    "explain": "Theo mục 1.6c, trường hợp không thuộc diện chịu thuế là hàng hóa/dịch vụ/thu nhập không phải mục tiêu tác động của sắc thuế đó; khác với miễn thuế (vốn thuộc diện chịu thuế nhưng được ưu đãi không phải nộp)."
+    "explain": "Trường hợp không thuộc diện chịu thuế là hàng hóa/dịch vụ/thu nhập không phải mục tiêu tác động của sắc thuế đó; khác với miễn thuế (vốn thuộc diện chịu thuế nhưng được ưu đãi không phải nộp)."
   },
   {
     "id": "C1_22",
@@ -330,7 +330,7 @@
       "20% số tiền thuế khai thiếu"
     ],
     "answer": 3,
-    "explain": "Theo mục Xử lý vi phạm hành chính (Điều 44-50 Luật 108/2025/QH15): khai thiếu tự giác khai bổ sung trước thanh kiểm tra phạt 10%; khai thiếu bị cơ quan thuế phát hiện phạt 20%; hành vi trốn thuế phạt từ 1 đến 3 lần số thuế trốn."
+    "explain": "Ử lý vi phạm hành chính (Điều 44-50 Luật 108/2025/QH15): khai thiếu tự giác khai bổ sung trước thanh kiểm tra phạt 10%; khai thiếu bị cơ quan thuế phát hiện phạt 20%; hành vi trốn thuế phạt từ 1 đến 3 lần số thuế trốn."
   },
   {
     "id": "C1_23",
@@ -360,7 +360,7 @@
       "Tăng gấp đôi mức thu thuế thân và mở rộng thu quốc doanh tại các tỉnh miền Bắc"
     ],
     "answer": 0,
-    "explain": "Mục 1.1.2 nêu rõ: giai đoạn sau CM tháng 8 đến 1954, Chính phủ bãi bỏ thuế thân, thuế thổ trạch thôn quê, các tạp thuế vô lý; miễn thuế điền thổ vùng bị lụt và giảm 20% thuế điền toàn quốc."
+    "explain": "Giai đoạn sau CM tháng 8 đến 1954, Chính phủ bãi bỏ thuế thân, thuế thổ trạch thôn quê, các tạp thuế vô lý; miễn thuế điền thổ vùng bị lụt và giảm 20% thuế điền toàn quốc."
   },
   {
     "id": "C1_25",
@@ -405,7 +405,7 @@
       "1.925.000 đồng"
     ],
     "answer": 0,
-    "explain": "BH bắt buộc = 10,5% x 50.000.000 = 5.250.000đ. Thu nhập tính thuế = 50.000.000 - 15.500.000 - 5.250.000 = 29.250.000đ. Bậc 1: 10.000.000 x 5% = 500.000đ; Bậc 2: 19.250.000 x 10% = 1.925.000đ. Tổng = 2.425.000đ (trùng ví dụ trang 19 Chương 1)."
+    "explain": "BH bắt buộc = 10,5% x 50.000.000 = 5.250.000đ. Thu nhập tính thuế = 50.000.000 - 15.500.000 - 5.250.000 = 29.250.000đ. Bậc 1: 10.000.000 x 5% = 500.000đ; Bậc 2: 19.250.000 x 10% = 1.925.000đ. Tổng = 2.425.000đ."
   },
   {
     "id": "C1_28",
@@ -465,7 +465,7 @@
       "Một khoản vay bắt buộc của Nhà nước đối với tổ chức, cá nhân và sẽ được ngân sách hoàn trả toàn bộ kèm lãi suất sau thời hạn 5 năm"
     ],
     "answer": 0,
-    "explain": "Trang 8 Chương 1 định nghĩa nguyên văn: Thuế là một khoản nộp ngân sách nhà nước bắt buộc của tổ chức, hộ gia đình, hộ kinh doanh, cá nhân theo quy định của các luật thuế."
+    "explain": "Thuế là một khoản nộp ngân sách nhà nước bắt buộc của tổ chức, hộ gia đình, hộ kinh doanh, cá nhân theo quy định của các luật thuế."
   },
   {
     "id": "C1_32",
@@ -480,7 +480,7 @@
       "Nguồn thu quan trọng của ngân sách nhà nước và chi cho hoạt động quản lý nhà nước, phục vụ cộng đồng"
     ],
     "answer": 2,
-    "explain": "Mục 1.2.3 (trang 13) liệt kê 5 vai trò của thuế: nguồn thu quan trọng NSNN; chi cho quản lý NN & cộng đồng; điều tiết vĩ mô; phân phối lại thu nhập; định hướng tiêu dùng."
+    "explain": "5 vai trò của thuế: nguồn thu quan trọng NSNN; chi cho quản lý NN & cộng đồng; điều tiết vĩ mô; phân phối lại thu nhập; định hướng tiêu dùng."
   },
   {
     "id": "C1_33",
@@ -495,7 +495,7 @@
       "Thuế thân tính theo diện tích ruộng bằng quan tiền (ai không có ruộng không phải đóng); thuế điền đóng bằng thóc (100 thăng thóc/mẫu ruộng tư)"
     ],
     "answer": 3,
-    "explain": "Trang 4 Chương 1: Thời nhà Trần, thuế thân phụ thuộc diện tích ruộng (1–2 mẫu đóng 1 quan, 4 mẫu 2 quan, >=5 mẫu 3 quan, không có ruộng không đóng); thuế điền thu 100 thăng thóc/1 mẫu ruộng tư."
+    "explain": "Thời nhà Trần, thuế thân phụ thuộc diện tích ruộng (1–2 mẫu đóng 1 quan, 4 mẫu 2 quan, >=5 mẫu 3 quan, không có ruộng không đóng); thuế điền thu 100 thăng thóc/1 mẫu ruộng tư."
   },
   {
     "id": "C1_34",
@@ -510,7 +510,7 @@
       "Áp dụng phương pháp đấu giá quyền thu thuế ở hầu hết các nước châu Á"
     ],
     "answer": 1,
-    "explain": "Mục 1.1.1 (trang 3): Giai đoạn 1 (cổ đại – TK XVI) đặc trưng bởi thuế sơ khai, chưa có bộ máy thu hoàn chỉnh; Giai đoạn 2 (TK XVI – đầu TK XIX) đấu giá quyền thu; Giai đoạn 3 (TK XIX – nay) hoàn chỉnh hệ thống luật & bộ máy thu."
+    "explain": "Giai đoạn 1 (cổ đại – TK XVI) đặc trưng bởi thuế sơ khai, chưa có bộ máy thu hoàn chỉnh; Giai đoạn 2 (TK XVI – đầu TK XIX) đấu giá quyền thu; Giai đoạn 3 (TK XIX – nay) hoàn chỉnh hệ thống luật & bộ máy thu."
   },
   {
     "id": "C1_35",
@@ -525,7 +525,7 @@
       "Giai đoạn 1975–1980 (thời kỳ ngay sau thống nhất đất nước, trước thu quốc doanh)"
     ],
     "answer": 2,
-    "explain": "Trang 7 Chương 1: Đến năm 1990, hệ thống thuế mới gồm hệ thống chính sách thuế và hệ thống quản lý thuế hình thành, đặc trưng bởi sự hoàn chỉnh nhất từ trước đến nay."
+    "explain": "Đến năm 1990, hệ thống thuế mới gồm hệ thống chính sách thuế và hệ thống quản lý thuế hình thành, đặc trưng bởi sự hoàn chỉnh nhất từ trước đến nay."
   },
   {
     "id": "C1_36",
@@ -540,7 +540,7 @@
       "Phát hành tiền tệ lưu thông; Kiểm soát lạm phát trực tiếp; Ấn định giá bán lẻ hàng hóa"
     ],
     "answer": 0,
-    "explain": "Trang 21–23 Chương 1 trình bày 3 chức năng của thuế: (1) Đảm bảo nguồn thu cho NSNN, (2) Phân phối và phân phối lại, (3) Điều tiết nền kinh tế (tổng cầu, tiền lương, mua sắm)."
+    "explain": "3 chức năng của thuế: (1) Đảm bảo nguồn thu cho NSNN, (2) Phân phối và phân phối lại, (3) Điều tiết nền kinh tế (tổng cầu, tiền lương, mua sắm)."
   },
   {
     "id": "C1_37",
@@ -555,7 +555,7 @@
       "Mức tiền phạt vi phạm hành chính khi doanh nghiệp nộp chậm tờ khai thuế"
     ],
     "answer": 1,
-    "explain": "Mục 1.6e (trang 26): Cơ sở thuế (tax base) cho biết thuế được tính trên cái gì (VD: cơ sở thuế TNDN là tổng thu nhập chịu thuế trong kỳ)."
+    "explain": "Cơ sở thuế (tax base) cho biết thuế được tính trên cái gì (VD: cơ sở thuế TNDN là tổng thu nhập chịu thuế trong kỳ)."
   },
   {
     "id": "C1_38",
@@ -570,7 +570,7 @@
       "9 chương và 53 điều"
     ],
     "answer": 3,
-    "explain": "Trang 32 Chương 1: Luật Quản lý thuế số 108/2025/QH15 gồm 9 chương, 53 điều, thay thế Luật 38/2019/QH14 và có hiệu lực từ 01/07/2026."
+    "explain": "Luật Quản lý thuế số 108/2025/QH15 gồm 9 chương, 53 điều, thay thế Luật 38/2019/QH14 và có hiệu lực từ 01/07/2026."
   },
   {
     "id": "C1_39",
@@ -585,7 +585,7 @@
       "Hợp đồng mua bán hàng hóa, cung ứng dịch vụ được ký kết điện tử giữa hai doanh nghiệp kèm theo biên bản bàn giao và xác nhận công nợ thương mại"
     ],
     "answer": 2,
-    "explain": "Trang 37 Chương 1: Chứng từ điện tử (Điều 27) là chứng từ khấu trừ thuế, thu thuế, phí, lệ phí ở dạng dữ liệu điện tử do cơ quan quản lý thuế hoặc tổ chức khấu trừ thuế cấp cho NNT."
+    "explain": "Chứng từ điện tử (Điều 27) là chứng từ khấu trừ thuế, thu thuế, phí, lệ phí ở dạng dữ liệu điện tử do cơ quan quản lý thuế hoặc tổ chức khấu trừ thuế cấp cho NNT."
   },
   {
     "id": "C1_40",
@@ -600,7 +600,7 @@
       "Thanh tra lao động; Cấp sổ bảo hiểm xã hội; Giải quyết trợ cấp thất nghiệp; Quản lý tiền lương tối thiểu; Kiểm định an toàn; Cấp phép lao động"
     ],
     "answer": 0,
-    "explain": "Trang 35 Chương 1 liệt kê đủ 8 chức năng quản lý thuế cốt lõi tại Điều 10–25 Luật 108/2025/QH15."
+    "explain": "Đủ 8 chức năng quản lý thuế cốt lõi tại Điều 10–25 Luật 108/2025/QH15."
   }
 ]);
 })(window);

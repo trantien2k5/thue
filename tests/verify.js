@@ -26,7 +26,7 @@ function walkJs(dir) {
 // 1. Parse script order from index.html & syntax-check all JS files
 const html = read("index.html");
 const scriptSrcs = [...html.matchAll(/<script\s+defer\s+src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]);
-const allJsFiles = [...walkJs(path.join(ROOT, "data")), ...walkJs(path.join(ROOT, "assets/js"))];
+const allJsFiles = [...walkJs(path.join(ROOT, "src/data")), ...walkJs(path.join(ROOT, "src/js"))];
 
 for (const f of allJsFiles) {
   execFileSync(process.execPath, ["--check", path.join(ROOT, f)]);
@@ -45,18 +45,17 @@ for (const tag of ["div", "section", "header", "footer", "main", "nav"]) {
 }
 const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
 const dynamicIds = new Set([
-  "examTimer", "btnBackSmart", "btnNext", "btnRetake", "btnPrevEx", "btnNextEx",
+  "examTimer", "btnBackSmart", "btnNext", "btnRetake", "btnRetryMissed", "btnPrevEx", "btnNextEx",
   "btnSubmitExam", "browseSearchInput", "browseCount", "browseList", "btnClearBrowseSearch"
 ]);
-const appSources = scriptSrcs.filter(f => f.startsWith("assets/js/")).map(read).join("\n");
+const appSources = scriptSrcs.filter(f => f.startsWith("src/js/")).map(read).join("\n");
 const usedIds = [...new Set([...appSources.matchAll(/getElementById\("([^"]+)"\)/g)].map(m => m[1]))];
 const missingIds = usedIds.filter(id => !htmlIds.has(id) && !dynamicIds.has(id));
 assert.strictEqual(missingIds.length, 0, "Missing DOM IDs: " + missingIds.join(", "));
 console.log(`[PASS] 2. HTML tag balance & DOM IDs (${usedIds.length} checked, 0 missing)`);
 
 // 3. Zero dead CSS classes & unused CSS tokens
-const cssFiles = walkJs(path.join(ROOT, "assets/css")).filter(() => false);
-const actualCss = fs.readdirSync(path.join(ROOT, "assets/css")).filter(f => f.endsWith(".css")).map(f => "assets/css/" + f);
+const actualCss = fs.readdirSync(path.join(ROOT, "src/css")).filter(f => f.endsWith(".css")).map(f => "src/css/" + f);
 const allCss = actualCss.map(read).join("\n");
 const definedClasses = new Set([...allCss.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)].map(m => m[1]).filter(c => !/^\d/.test(c)));
 const allHtmlJs = html + "\n" + appSources;
@@ -66,7 +65,7 @@ const unusedClasses = [...definedClasses].filter(
 );
 assert.strictEqual(unusedClasses.length, 0, "Unused CSS classes: " + unusedClasses.join(", "));
 
-const tokensCss = read("assets/css/tokens.css");
+const tokensCss = read("src/css/tokens.css");
 const nonTokenCss = actualCss.filter(f => !f.endsWith("tokens.css")).map(read).join("\n");
 const tokenVars = [...new Set([...tokensCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map(m => m[1]))];
 const unusedVars = tokenVars.filter(v => !(nonTokenCss + "\n" + allHtmlJs).includes(v));

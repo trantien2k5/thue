@@ -75,7 +75,7 @@
       "Dịch vụ y tế, thú y, dạy học, dạy nghề, dịch vụ tang lễ, vận chuyển hành khách công cộng bằng xe buýt/tàu điện"
     ],
     "answer": 3,
-    "explain": "Theo Điều 5 Luật 48/2024/QH15 (mục 1.5 Chương 4), dịch vụ y tế, thú y, dạy học/dạy nghề, tang lễ, vận tải công cộng bằng xe buýt/tàu điện/thủy nội địa thuộc diện không chịu thuế GTGT."
+    "explain": "Theo Điều 5 Luật 48/2024/QH15, dịch vụ y tế, thú y, dạy học/dạy nghề, tang lễ, vận tải công cộng bằng xe buýt/tàu điện/thủy nội địa thuộc diện không chịu thuế GTGT."
   },
   {
     "id": "C4_06",
@@ -105,7 +105,7 @@
       "Số thuế GTGT đầu ra trừ (-) Số thuế GTGT đầu vào được khấu trừ"
     ],
     "answer": 3,
-    "explain": "Theo mục 4 Chương 4, theo phương pháp khấu trừ: Thuế GTGT phải nộp = Thuế GTGT đầu ra - Thuế GTGT đầu vào được khấu trừ."
+    "explain": "Theo phương pháp khấu trừ: Thuế GTGT phải nộp = Thuế GTGT đầu ra - Thuế GTGT đầu vào được khấu trừ."
   },
   {
     "id": "C4_08",
@@ -120,7 +120,7 @@
       "Đối tượng không chịu thuế GTGT"
     ],
     "answer": 3,
-    "explain": "Khoản 21 mục 1.5 Chương 4: Chuyển giao công nghệ, chuyển nhượng quyền SHTT, sản phẩm phần mềm và dịch vụ phần mềm theo quy định pháp luật thuộc diện không chịu thuế GTGT (khi xuất khẩu phần mềm áp dụng 0%, trừ chuyển giao CN/SHTT ra nước ngoài không được áp dụng 0%)."
+    "explain": "Khoản 21: Chuyển giao công nghệ, chuyển nhượng quyền SHTT, sản phẩm phần mềm và dịch vụ phần mềm theo quy định pháp luật thuộc diện không chịu thuế GTGT (khi xuất khẩu phần mềm áp dụng 0%, trừ chuyển giao CN/SHTT ra nước ngoài không được áp dụng 0%)."
   },
   {
     "id": "C4_09",
@@ -135,7 +135,7 @@
       "Bằng giá bán hàng cùng loại"
     ],
     "answer": 1,
-    "explain": "Mục 2 (trang 41): Đối với hàng hóa, dịch vụ dùng để khuyến mại theo quy định của pháp luật về thương mại, giá tính thuế GTGT được xác định bằng 0."
+    "explain": "Đối với hàng hóa, dịch vụ dùng để khuyến mại theo quy định của pháp luật về thương mại, giá tính thuế GTGT được xác định bằng 0."
   },
   {
     "id": "C4_10",
@@ -150,7 +150,7 @@
       "Từ 1 tỷ đồng/năm trở xuống"
     ],
     "answer": 3,
-    "explain": "Mục 1.5 khoản 25 (trang 53) cập nhật rõ: Hàng hóa, dịch vụ của hộ, cá nhân sản xuất kinh doanh có doanh thu hằng năm từ 1 tỷ đồng trở xuống không chịu thuế GTGT (trước 2026 là 100 triệu đồng)."
+    "explain": "Khoản 25 cập nhật rõ: Hàng hóa, dịch vụ của hộ, cá nhân sản xuất kinh doanh có doanh thu hằng năm từ 1 tỷ đồng trở xuống không chịu thuế GTGT (trước 2026 là 100 triệu đồng)."
   },
   {
     "id": "C4_11",
@@ -165,7 +165,7 @@
       "Từ 50 triệu đồng trở lên đối với mọi giao dịch mua bán hàng hóa, dịch vụ"
     ],
     "answer": 0,
-    "explain": "Trang 64 Chương 4 & điểm b khoản 2 Điều 14 Luật 48/2024/QH15, khoản 2 Điều 26 NĐ 181/2025/NĐ-CP: Từ 01/07/2025, hóa đơn mua vào từ 5 triệu đồng trở lên bắt buộc thanh toán không dùng tiền mặt mới được khấu trừ GTGT đầu vào."
+    "explain": "& điểm b khoản 2 Điều 14 Luật 48/2024/QH15, khoản 2 Điều 26 NĐ 181/2025/NĐ-CP: Từ 01/07/2025, hóa đơn mua vào từ 5 triệu đồng trở lên bắt buộc thanh toán không dùng tiền mặt mới được khấu trừ GTGT đầu vào."
   },
   {
     "id": "C4_12",
@@ -180,7 +180,7 @@
       "Chịu thuế suất GTGT 5% (chuyển từ diện không chịu thuế)"
     ],
     "answer": 3,
-    "explain": "Điều 9 Luật 48/2024/QH15 (trang 55-57) đưa phân bón, quặng SX phân bón, tàu khai thác thủy sản, máy móc chuyên dùng nông nghiệp vào nhóm chịu thuế suất 5%, giúp DN sản xuất phân bón được khấu trừ thuế đầu vào."
+    "explain": "Điều 9 Luật 48/2024/QH15 đưa phân bón, quặng SX phân bón, tàu khai thác thủy sản, máy móc chuyên dùng nông nghiệp vào nhóm chịu thuế suất 5%, giúp DN sản xuất phân bón được khấu trừ thuế đầu vào."
   },
   {
     "id": "C4_13",
@@ -210,7 +210,7 @@
       "Đơn vị vận chuyển, giao hàng thu hộ (COD) tự xác định doanh thu và nộp thuế thay người bán"
     ],
     "answer": 0,
-    "explain": "Mục 1.4 khoản 5 (trang 11): Tổ chức quản lý sàn TMĐT, nền tảng số có chức năng thanh toán thực hiện khấu trừ, nộp thuế thay, kê khai số thuế đã khấu trừ cho hộ kinh doanh, cá nhân kinh doanh trên sàn."
+    "explain": "Khoản 5: Tổ chức quản lý sàn TMĐT, nền tảng số có chức năng thanh toán thực hiện khấu trừ, nộp thuế thay, kê khai số thuế đã khấu trừ cho hộ kinh doanh, cá nhân kinh doanh trên sàn."
   },
   {
     "id": "C4_15",
@@ -225,7 +225,7 @@
       "Được khấu trừ toàn bộ và hoàn lại 100% số thuế GTGT đầu vào theo từng quý nếu có hóa đơn hợp pháp"
     ],
     "answer": 2,
-    "explain": "Khoản 27 mục 1.5 (trang 26): Cơ sở kinh doanh hàng hóa, dịch vụ không chịu thuế GTGT không được khấu trừ, không được hoàn thuế GTGT đầu vào, trừ trường hợp áp dụng mức 0%."
+    "explain": "Khoản 27: Cơ sở kinh doanh hàng hóa, dịch vụ không chịu thuế GTGT không được khấu trừ, không được hoàn thuế GTGT đầu vào, trừ trường hợp áp dụng mức 0%."
   },
   {
     "id": "C4_16",
@@ -240,7 +240,7 @@
       "Cả trường hợp (1) và (2) đều phải xuất hóa đơn, kê khai và tính nộp thuế GTGT như hoạt động bán hàng hóa thông thường"
     ],
     "answer": 2,
-    "explain": "Trang 38-40: Hàng dùng trao đổi, biếu tặng, cho, trả thay lương tính thuế GTGT theo giá hàng cùng loại/tương đương; còn hàng xuất tiêu dùng nội bộ phục vụ hoạt động SXKD thì không phải tính, nộp thuế GTGT."
+    "explain": "Hàng dùng trao đổi, biếu tặng, cho, trả thay lương tính thuế GTGT theo giá hàng cùng loại/tương đương; còn hàng xuất tiêu dùng nội bộ phục vụ hoạt động SXKD thì không phải tính, nộp thuế GTGT."
   },
   {
     "id": "C4_17",
@@ -255,7 +255,7 @@
       "3% và 5%"
     ],
     "answer": 2,
-    "explain": "Trang 70 Chương 4: Tỷ lệ % GTGT trực tiếp gồm: Phân phối/cung cấp hàng hóa 1%; Dịch vụ, xây dựng không bao thầu NVL 5%; Sản xuất, vận tải, DV gắn hàng hóa, XD có bao thầu NVL 3%; Hoạt động khác 2%."
+    "explain": "Tỷ lệ % GTGT trực tiếp gồm: Phân phối/cung cấp hàng hóa 1%; Dịch vụ, xây dựng không bao thầu NVL 5%; Sản xuất, vận tải, DV gắn hàng hóa, XD có bao thầu NVL 3%; Hoạt động khác 2%."
   },
   {
     "id": "C4_18",
@@ -270,7 +270,7 @@
       "BĐS: chỉ tính trên tiền sử dụng đất nộp ngân sách; Trả góp: chỉ tính trên số tiền khách trả ở kỳ đầu tiên"
     ],
     "answer": 0,
-    "explain": "Trang 43 & 48: Bán trả góp tính theo giá trả 1 lần chưa GTGT (không tính lãi trả góp); kinh doanh BĐS trừ tiền sử dụng đất/tiền thuê đất nộp NSNN (giá đất được trừ)."
+    "explain": "Bán trả góp tính theo giá trả 1 lần chưa GTGT (không tính lãi trả góp); kinh doanh BĐS trừ tiền sử dụng đất/tiền thuê đất nộp NSNN (giá đất được trừ)."
   },
   {
     "id": "C4_19",
@@ -285,7 +285,7 @@
       "Không được hoàn thuế GTGT trong mọi trường hợp mà chỉ được kết chuyển số thuế chưa khấu trừ hết sang các kỳ tiếp theo"
     ],
     "answer": 1,
-    "explain": "Trang 77 Chương 4 (điểm mới Luật 48/2024/QH15): Cơ sở chỉ SX hàng hóa, cung cấp dịch vụ chịu thuế 5% nếu có GTGT đầu vào chưa khấu trừ hết từ 300 triệu đồng trở lên sau 12 tháng liên tục hoặc 04 quý liên tục thì được hoàn thuế."
+    "explain": "(điểm mới Luật 48/2024/QH15): Cơ sở chỉ SX hàng hóa, cung cấp dịch vụ chịu thuế 5% nếu có GTGT đầu vào chưa khấu trừ hết từ 300 triệu đồng trở lên sau 12 tháng liên tục hoặc 04 quý liên tục thì được hoàn thuế."
   },
   {
     "id": "C4_20",
@@ -300,7 +300,7 @@
       "Hàng hóa dệt may, da giày từ nội địa bán cho doanh nghiệp chế xuất để phục vụ sản xuất và có đầy đủ hồ sơ xuất khẩu theo quy định"
     ],
     "answer": 2,
-    "explain": "Mục 3d (trang 54): Không áp dụng 0% đối với chuyển giao CN/SHTT ra nước ngoài; tái bảo hiểm ra nước ngoài; cấp tín dụng; chuyển nhượng vốn; phái sinh; bưu chính viễn thông; rượu bia thuốc lá NK rồi XK; xăng dầu nội địa bán vào khu PTQ; xe ô tô bán vào khu PTQ."
+    "explain": "Không áp dụng 0% đối với chuyển giao CN/SHTT ra nước ngoài; tái bảo hiểm ra nước ngoài; cấp tín dụng; chuyển nhượng vốn; phái sinh; bưu chính viễn thông; rượu bia thuốc lá NK rồi XK; xăng dầu nội địa bán vào khu PTQ; xe ô tô bán vào khu PTQ."
   },
   {
     "id": "C4_21",
@@ -315,7 +315,7 @@
       "1.500.000 đồng"
     ],
     "answer": 3,
-    "explain": "Giá chưa có thuế GTGT = 165.000 / (1 + 10%) = 150.000 đồng/sp. Thuế GTGT = 100 x 150.000 x 10% = 1.500.000 đồng (Bài tập 1 trang 29)."
+    "explain": "Giá chưa có thuế GTGT = 165.000 / (1 + 10%) = 150.000 đồng/sp. Thuế GTGT = 100 x 150.000 x 10% = 1.500.000 đồng."
   },
   {
     "id": "C4_22",
@@ -330,7 +330,7 @@
       "18,3 triệu đồng"
     ],
     "answer": 1,
-    "explain": "Thuế NK = 100 x 20% = 20 tr. Giá tính thuế TTĐB = 100 + 20 = 120 tr → Thuế TTĐB = 120 x 65% = 78 tr. Giá tính thuế GTGT = 100 + 20 + 78 + 5 = 203 tr. Thuế GTGT = 203 x 10% = 20,3 triệu đồng (VD1 trang 31)."
+    "explain": "Thuế NK = 100 x 20% = 20 tr. Giá tính thuế TTĐB = 100 + 20 = 120 tr → Thuế TTĐB = 120 x 65% = 78 tr. Giá tính thuế GTGT = 100 + 20 + 78 + 5 = 203 tr. Thuế GTGT = 203 x 10% = 20,3 triệu đồng."
   },
   {
     "id": "C4_23",
@@ -345,7 +345,7 @@
       "Giá tính thuế = 270 triệu đồng; Thuế GTGT = 27 triệu đồng"
     ],
     "answer": 1,
-    "explain": "Trang 44-45: Giá tính thuế GTGT hàng gia công là giá gia công theo hợp đồng (gồm tiền công 70 tr + chi phí vật liệu phụ, nhiên liệu do bên nhận gia công A mua 20 tr) = 90 tr (không gồm 200 tr vải của B). Thuế GTGT 10% = 9 triệu đồng."
+    "explain": "Giá tính thuế GTGT hàng gia công là giá gia công theo hợp đồng (gồm tiền công 70 tr + chi phí vật liệu phụ, nhiên liệu do bên nhận gia công A mua 20 tr) = 90 tr (không gồm 200 tr vải của B). Thuế GTGT 10% = 9 triệu đồng."
   },
   {
     "id": "C4_24",
@@ -360,7 +360,7 @@
       "13 triệu đồng"
     ],
     "answer": 0,
-    "explain": "Đầu ra: bán nội địa 200 tr x 10% = 20 tr; xuất khẩu 20 tr x 0% = 0; bán cho DNCX 50 tr x 0% = 0 → Tổng đầu ra = 20 tr. Đầu vào được khấu trừ = 120 tr x 10% = 12 tr. Phải nộp = 20 - 12 = 8 triệu đồng (BT2 trang 66)."
+    "explain": "Đầu ra: bán nội địa 200 tr x 10% = 20 tr; xuất khẩu 20 tr x 0% = 0; bán cho DNCX 50 tr x 0% = 0 → Tổng đầu ra = 20 tr. Đầu vào được khấu trừ = 120 tr x 10% = 12 tr. Phải nộp = 20 - 12 = 8 triệu đồng."
   },
   {
     "id": "C4_25",
@@ -375,7 +375,7 @@
       "Thuế TTĐB = 97.500.000 đồng; Thuế GTGT = 24.750.000 đồng"
     ],
     "answer": 3,
-    "explain": "Giá tính thuế TTĐB 1 sp = 247.500 / 1,65 = 150.000đ → Thuế TTĐB = 1.000 x 150.000 x 65% = 97.500.000đ. Giá tính thuế GTGT chính là giá bán đã có TTĐB nhưng chưa có GTGT = 247.500 đ/sp → Thuế GTGT = 1.000 x 247.500 x 10% = 24.750.000đ (BT4 trang 35)."
+    "explain": "Giá tính thuế TTĐB 1 sp = 247.500 / 1,65 = 150.000đ → Thuế TTĐB = 1.000 x 150.000 x 65% = 97.500.000đ. Giá tính thuế GTGT chính là giá bán đã có TTĐB nhưng chưa có GTGT = 247.500 đ/sp → Thuế GTGT = 1.000 x 247.500 x 10% = 24.750.000đ."
   },
   {
     "id": "C4_26",
@@ -390,7 +390,7 @@
       "20,0 triệu đồng"
     ],
     "answer": 2,
-    "explain": "Trang 30: Trường hợp hàng NK được miễn, giảm thuế NK thì giá tính thuế GTGT = giá NK + thuế NK xác định theo mức thuế phải nộp SAU KHI đã miễn, giảm. Thuế NK sau giảm = 200 x 15% x 50% = 15 tr. Giá GTGT = 200 + 15 = 215 tr → Thuế GTGT = 21,5 triệu đồng."
+    "explain": "Trường hợp hàng NK được miễn, giảm thuế NK thì giá tính thuế GTGT = giá NK + thuế NK xác định theo mức thuế phải nộp SAU KHI đã miễn, giảm. Thuế NK sau giảm = 200 x 15% x 50% = 15 tr. Giá GTGT = 200 + 15 = 215 tr → Thuế GTGT = 21,5 triệu đồng."
   },
   {
     "id": "C4_27",
@@ -405,7 +405,7 @@
       "350 triệu đồng"
     ],
     "answer": 2,
-    "explain": "Trang 74 Chương 4: Số thuế GTGT được hoàn của hàng hóa, dịch vụ xuất khẩu phải >= 300 triệu nhưng KHÔNG vượt quá 10% doanh thu xuất khẩu của kỳ hoàn thuế (= 10% x 2 tỷ = 200 triệu). Phần còn lại được kết chuyển sang kỳ sau."
+    "explain": "Số thuế GTGT được hoàn của hàng hóa, dịch vụ xuất khẩu phải >= 300 triệu nhưng KHÔNG vượt quá 10% doanh thu xuất khẩu của kỳ hoàn thuế (= 10% x 2 tỷ = 200 triệu). Phần còn lại được kết chuyển sang kỳ sau."
   },
   {
     "id": "C4_28",
@@ -420,7 +420,7 @@
       "0% (tạm thời chưa thu thuế cho đến khi kế toán tách riêng được doanh thu từng loại)"
     ],
     "answer": 1,
-    "explain": "Trang 59 Chương 4: Nếu cơ sở kinh doanh nhiều loại hàng hóa dịch vụ có mức thuế suất khác nhau (kể cả không chịu thuế) mà không xác định theo từng mức thì phải tính và nộp theo mức thuế suất cao nhất (10%)."
+    "explain": "Nếu cơ sở kinh doanh nhiều loại hàng hóa dịch vụ có mức thuế suất khác nhau (kể cả không chịu thuế) mà không xác định theo từng mức thì phải tính và nộp theo mức thuế suất cao nhất (10%)."
   },
   {
     "id": "C4_29",
@@ -435,7 +435,7 @@
       "15 triệu đồng"
     ],
     "answer": 0,
-    "explain": "Đầu ra: bán cho M = 300 x 10% = 30 tr; XK cho K = 500 x 0% = 0 → Tổng đầu ra = 30 tr. Đầu vào: (1) Mua B 100 tr có HĐ hợp pháp, chưa đến hạn thanh toán → được khấu trừ 10 tr; (2) Mua C không có HĐ GTGT → không được khấu trừ; (3) Mua D 50 tr (>5 tr) trả tiền mặt → không đủ ĐK thanh toán không dùng tiền mặt từ 01/07/2025 → không được khấu trừ! Vậy phải nộp = 30 - 10 = 20 triệu đồng (BT trang 67)."
+    "explain": "Đầu ra: bán cho M = 300 x 10% = 30 tr; XK cho K = 500 x 0% = 0 → Tổng đầu ra = 30 tr. Đầu vào: (1) Mua B 100 tr có HĐ hợp pháp, chưa đến hạn thanh toán → được khấu trừ 10 tr; (2) Mua C không có HĐ GTGT → không được khấu trừ; (3) Mua D 50 tr (>5 tr) trả tiền mặt → không đủ ĐK thanh toán không dùng tiền mặt từ 01/07/2025 → không được khấu trừ! Vậy phải nộp = 30 - 10 = 20 triệu đồng."
   },
   {
     "id": "C4_30",
@@ -450,7 +450,7 @@
       "50,0 triệu đồng"
     ],
     "answer": 0,
-    "explain": "Xe ô tô chở người dưới 24 chỗ không được miễn thuế khi nhập vào DNCX/khu PTQ (BT5 trang 36). Thuế NK = 500 x 30% = 150 tr. Giá TTĐB = 500 + 150 = 650 tr → Thuế TTĐB = 650 x 50% = 325 tr. Giá tính thuế GTGT = 500 + 150 + 325 = 975 tr → Thuế GTGT = 975 x 10% = 97,5 triệu đồng."
+    "explain": "Xe ô tô chở người dưới 24 chỗ không được miễn thuế khi nhập vào DNCX/khu PTQ. Thuế NK = 500 x 30% = 150 tr. Giá TTĐB = 500 + 150 = 650 tr → Thuế TTĐB = 650 x 50% = 325 tr. Giá tính thuế GTGT = 500 + 150 + 325 = 975 tr → Thuế GTGT = 975 x 10% = 97,5 triệu đồng."
   },
   {
     "id": "C4_31",
@@ -510,7 +510,7 @@
       "1.200 triệu đồng"
     ],
     "answer": 2,
-    "explain": "Trang 49 Chương 4: Giá tính thuế GTGT đối với kinh doanh casino, trò chơi điện tử có thưởng, đặt cược = Số tiền thu được - Tiền đã đổi trả cho khách không dùng hết - Tiền trả thưởng cho khách = 1.500 - 200 - 300 = 1.000 triệu đồng."
+    "explain": "Giá tính thuế GTGT đối với kinh doanh casino, trò chơi điện tử có thưởng, đặt cược = Số tiền thu được - Tiền đã đổi trả cho khách không dùng hết - Tiền trả thưởng cho khách = 1.500 - 200 - 300 = 1.000 triệu đồng."
   },
   {
     "id": "C4_35",
@@ -525,7 +525,7 @@
       "Đối tượng chịu thuế là hàng hóa được tiêu dùng, dịch vụ được sử dụng trên lãnh thổ Việt Nam; phạm vi tác động rộng và phát sinh ở mỗi khâu kinh doanh"
     ],
     "answer": 3,
-    "explain": "Trang 5 Chương 4 nêu 4 đặc điểm của thuế GTGT: tiêu dùng trên lãnh thổ VN; căn cứ là giá trị tăng thêm; phạm vi rộng; phát sinh ở mỗi khâu từ SX, lưu thông đến tiêu dùng."
+    "explain": "4 đặc điểm của thuế GTGT: tiêu dùng trên lãnh thổ VN; căn cứ là giá trị tăng thêm; phạm vi rộng; phát sinh ở mỗi khâu từ SX, lưu thông đến tiêu dùng."
   },
   {
     "id": "C4_36",
@@ -540,7 +540,7 @@
       "Quần áo may sẵn, giày dép thời trang và sản phẩm dệt may công nghiệp được sản xuất hoàn chỉnh để tiêu thụ rộng rãi ở thị trường nội địa"
     ],
     "answer": 2,
-    "explain": "Trang 12–13 Chương 4 (khoản 1–6): Nông sản/thủy sản tự SX chưa chế biến hoặc sơ chế thông thường; giống; thức ăn chăn nuôi/thủy sản; muối NaCl; nhà ở công bán cho người đang thuê; tưới tiêu cày bừa thu hoạch thuộc diện KHÔNG chịu thuế GTGT."
+    "explain": "(khoản 1–6): Nông sản/thủy sản tự SX chưa chế biến hoặc sơ chế thông thường; giống; thức ăn chăn nuôi/thủy sản; muối NaCl; nhà ở công bán cho người đang thuê; tưới tiêu cày bừa thu hoạch thuộc diện KHÔNG chịu thuế GTGT."
   },
   {
     "id": "C4_37",
@@ -555,7 +555,7 @@
       "Sách tiểu thuyết giải trí, truyện tranh giải trí, ấn phẩm thương mại và các mặt hàng văn phòng phẩm thông thường bán tại nhà sách"
     ],
     "answer": 1,
-    "explain": "Khoản 14–15 mục 1.5 (trang 17 Chương 4): Phát sóng bằng vốn NSNN; xuất bản/NK/phát hành báo, tạp chí, sách chính trị, SGK, giáo trình, sách văn bản pháp luật, KHKT, thông tin đối ngoại, chữ dân tộc thiểu số; tiền, in tiền đều KHÔNG chịu thuế GTGT."
+    "explain": "Khoản 14–15: Phát sóng bằng vốn NSNN; xuất bản/NK/phát hành báo, tạp chí, sách chính trị, SGK, giáo trình, sách văn bản pháp luật, KHKT, thông tin đối ngoại, chữ dân tộc thiểu số; tiền, in tiền đều KHÔNG chịu thuế GTGT."
   },
   {
     "id": "C4_38",
@@ -570,7 +570,7 @@
       "Dịch vụ chuyển quyền sử dụng đất ở, bảo hiểm nhân thọ, bảo hiểm sức khỏe và dịch vụ vận chuyển hành khách công cộng bằng xe buýt"
     ],
     "answer": 1,
-    "explain": "Trang 55–58 Chương 4 liệt kê nhóm 5%: nước sạch SX/sinh hoạt; phân bón/thuốc BVTV; thiết bị y tế/thuốc; đồ dùng dạy học; đồ chơi trẻ em; sách chịu thuế; KHKT; nghệ thuật dân gian; nhà ở xã hội; tàu cá/máy nông nghiệp."
+    "explain": "Nhóm 5%: nước sạch SX/sinh hoạt; phân bón/thuốc BVTV; thiết bị y tế/thuốc; đồ dùng dạy học; đồ chơi trẻ em; sách chịu thuế; KHKT; nghệ thuật dân gian; nhà ở xã hội; tàu cá/máy nông nghiệp."
   },
   {
     "id": "C4_39",
@@ -585,7 +585,7 @@
       "Doanh nghiệp có doanh thu hằng năm từ 1 tỷ đồng trở lên thực hiện đầy đủ chế độ kế toán, hóa đơn"
     ],
     "answer": 0,
-    "explain": "Trang 60 & 68 Chương 4: Phương pháp khấu trừ áp dụng cho cơ sở KD >= 1 tỷ hoặc tự nguyện (TRỪ hộ, cá nhân sản xuất kinh doanh). Hộ, cá nhân kinh doanh áp dụng phương pháp trực tiếp trên doanh thu (nếu vượt ngưỡng 1 tỷ)."
+    "explain": "Phương pháp khấu trừ áp dụng cho cơ sở KD >= 1 tỷ hoặc tự nguyện (TRỪ hộ, cá nhân sản xuất kinh doanh). Hộ, cá nhân kinh doanh áp dụng phương pháp trực tiếp trên doanh thu (nếu vượt ngưỡng 1 tỷ)."
   },
   {
     "id": "C4_40",
@@ -600,7 +600,7 @@
       "Dự án đầu tư mới còn GTGT đầu vào chưa khấu trừ >= 300 triệu sau bù trừ; người nước ngoài mang hàng hóa mua tại VN khi xuất cảnh; dự án ODA không hoàn lại; đối tượng miễn trừ ngoại giao"
     ],
     "answer": 3,
-    "explain": "Trang 75–80 Chương 4: Các trường hợp hoàn thuế GTGT gồm xuất khẩu (>=300 tr), dự án đầu tư (>=300 tr), cơ sở chỉ KD hàng 5% (>=300 tr sau 12 tháng/4 quý), người nước ngoài xuất cảnh, ODA không hoàn lại/viện trợ nhân đạo, miễn trừ ngoại giao và quyết định cơ quan thẩm quyền."
+    "explain": "Các trường hợp hoàn thuế GTGT gồm xuất khẩu (>=300 tr), dự án đầu tư (>=300 tr), cơ sở chỉ KD hàng 5% (>=300 tr sau 12 tháng/4 quý), người nước ngoài xuất cảnh, ODA không hoàn lại/viện trợ nhân đạo, miễn trừ ngoại giao và quyết định cơ quan thẩm quyền."
   }
 ]);
 })(window);

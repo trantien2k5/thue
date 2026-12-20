@@ -23,7 +23,10 @@
     currentCard: null,
     ladderIndex: 0,
     exam: null,
+    examReviewFilter: "all",
+    retryIds: [],
     browseSearch: "",
+    browseFilter: "all",
     scopeDraft: null
   };
 
