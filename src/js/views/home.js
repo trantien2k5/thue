@@ -103,14 +103,11 @@
       if (sugTitle) {
         sugTitle.textContent =
           STATE.totalAnswered === 0
-            ? `Bắt đầu từ ${weakest.c.code}: ${weakest.c.title}`
-            : `Ưu tiên ${weakest.c.code}: ${weakest.c.title}`;
+            ? `Bắt đầu: ${weakest.c.code}`
+            : `Ưu tiên: ${weakest.c.code} (${weakest.avg}%)`;
       }
       if (sugSub) {
-        sugSub.textContent =
-          STATE.totalAnswered === 0
-            ? "Gợi ý lộ trình nền tảng · Chạm để học ngay"
-            : `Đang thấp nhất (${weakest.avg}%) · Vào ôn ngay`;
+        sugSub.textContent = weakest.c.title;
       }
     }
 

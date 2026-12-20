@@ -6,7 +6,6 @@
   const { MODE_LABELS, escapeHtml, getChapterById, playFeedbackSound, haptic } = TAX_APP.Utils;
   const { SESSION } = TAX_APP.Router;
   const Engine = TAX_APP.Engine;
-  const LEVEL_META = Engine.LEVEL_META;
 
   function renderPracticeStatus() {
     const box = document.getElementById("practiceStatus");
@@ -57,14 +56,20 @@
 
   function syncExplainNavBtn() {
     const btn = document.getElementById("btnToggleExplain");
+    const btnNext = document.getElementById("btnNext");
+    const btnScope = document.getElementById("btnPracticeScope");
     const footer = document.getElementById("practiceFooter");
     const card = SESSION.currentCard;
+    const isExamSubmitted = SESSION.mode === "exam" && SESSION.exam && SESSION.exam.submitted;
+    const showFooter = SESSION.view === "practice" && SESSION.mode !== "browse" && !isExamSubmitted;
     const canShow =
       SESSION.view === "practice" &&
       SESSION.mode !== "exam" &&
       SESSION.mode !== "browse" &&
       Boolean(card && card.answered);
-    if (footer) footer.hidden = !canShow;
+    if (footer) footer.hidden = !showFooter;
+    if (btnNext) btnNext.hidden = !canShow;
+    if (btnScope) btnScope.hidden = isExamSubmitted || SESSION.mode === "browse";
     syncBookmarkNavBtn();
     if (!btn) return;
     btn.hidden = !canShow;
@@ -236,8 +241,6 @@
     }
 
     const { q, shuffledOpts, correctIdx, answered, chosenIdx } = card;
-    const ch = getChapterById(q.chapter);
-    const lm = LEVEL_META[q.level];
     const keys = ["A", "B", "C", "D"];
 
     const optsHtml = shuffledOpts
@@ -259,12 +262,6 @@
 
     ws.innerHTML = `
       <div class="quiz-main-card${isNew ? " is-entering" : ""}">
-        <div class="q-meta">
-          <div class="badges">
-            <span class="badge b-ch">${escapeHtml(ch.code)}</span>
-            <span class="badge ${lm.cls}">${lm.name}</span>
-          </div>
-        </div>
         <p class="q-text">${escapeHtml(q.q)}</p>
         <div class="options">${optsHtml}</div>
       </div>

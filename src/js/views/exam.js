@@ -217,7 +217,7 @@
       return;
     }
 
-    TAX_APP.PracticeView.syncBookmarkNavBtn();
+    TAX_APP.PracticeView.syncExplainNavBtn();
 
     const keys = ["A", "B", "C", "D"];
     if (ex.submitted) {
@@ -321,7 +321,6 @@
     }
 
     const item = ex.items[ex.idx];
-    const lm = LEVEL_META[item.q.level];
     const answeredCount = ex.items.filter(x => x.chosenIdx !== -1).length;
     const progressPct = Math.round((answeredCount / ex.items.length) * 100);
     const dotsHtml = ex.items
@@ -366,12 +365,6 @@
         <div class="q-dots">${dotsHtml}</div>
       </div>
       <div class="quiz-main-card${animCls}">
-        <div class="q-meta">
-          <div class="badges">
-            <span class="badge b-ch">${escapeHtml(getChapterById(item.q.chapter).code)}</span>
-            <span class="badge ${lm.cls}">${lm.name}</span>
-          </div>
-        </div>
         <p class="q-text">${escapeHtml(item.q.q)}</p>
         <div class="options">${optsHtml}</div>
         <div class="card-footer">

@@ -55,6 +55,34 @@
     requeueQueue.push({ id, dueTurn });
   }
 
+  const HISTORY_TRIVIA_RE = /lịch sử|phong kiến|triều đại|nhà trần|nhà lý|đấu giá quyền thu|cm tháng 8|tháng 8\/1945|1945[-–]1990|1975[-–]1980|giai đoạn thứ nhất|giai đoạn 1980|từ năm 1990/i;
+  const HIGH_YIELD_RE = /thuế suất|không chịu thuế|miễn thuế|khấu trừ|giảm trừ|chi phí được trừ|chi phí không được trừ|giá tính thuế|hoàn thuế|lũy tiến|khu phi thuế quan|cá nhân cư trú|không cư trú|5 triệu|1 tỷ|15,5|6,2|108\/2025|48\/2024|67\/2025|109\/2025|66\/2025|90\/2025/i;
+  const CH_YIELD_SCORE = {
+    1: 7,
+    2: 12,
+    3: 13,
+    4: 18, // GTGT
+    5: 17, // TNDN
+    6: 18  // TNCN
+  };
+  const LV_YIELD_SCORE = {
+    1: 14, // Cơ bản — dễ lấy điểm nhất
+    2: 12, // Trung bình — hay ra nhất
+    3: 4,
+    4: 0
+  };
+
+  function getExamYieldScore(q) {
+    const chScore = CH_YIELD_SCORE[q.chapter] || 8;
+    const lvScore = LV_YIELD_SCORE[q.level] || 0;
+    const hay = `${q.topic || ""} ${q.q || ""}`;
+    if (q.chapter === 1 && HISTORY_TRIVIA_RE.test(hay)) {
+      return -22; // Push feudal/history trivia to the very end (still available, never deleted)
+    }
+    const topicBoost = HIGH_YIELD_RE.test(hay) ? 8 : 0;
+    return chScore + lvScore + topicBoost;
+  }
+
   function recordAnswer(q, isCorrect, elapsedMs, requeueQueue, sessionState) {
     const { STATE, getRecord, saveState } = TAX_APP.Storage;
     const r = getRecord(q.id);
@@ -238,12 +266,13 @@
 
       // Cross-chapter Concept Transfer boost for weak shared tax rules
       const conceptBoost = Concepts.getTransferBonus(q, lastQ);
-      const coverageBonus = session.chapter === 0 ? (1 - (chSeenRatio[q.chapter] || 0)) * 10 : 0;
+      const coverageBonus = session.chapter === 0 ? (1 - (chSeenRatio[q.chapter] || 0)) * 3 : 0;
+      const yieldScore = getExamYieldScore(q);
       const leechBoost = Math.min(18, (r.lapses || 0) * 6);
 
       let diversityPenalty = 0;
-      if (session.chapter === 0 && lastQ && q.chapter === lastQ.chapter) diversityPenalty += 14;
-      if (lastQ && prevQ && q.level === lastQ.level && q.level === prevQ.level) diversityPenalty += 8;
+      if (session.chapter === 0 && lastQ && q.chapter === lastQ.chapter) diversityPenalty += 10;
+      if (lastQ && prevQ && q.level === lastQ.level && q.level === prevQ.level) diversityPenalty += 6;
       // Only cool down same-chapter concept repetition so cross-chapter transfer still fires!
       if (lastQ && q.chapter === lastQ.chapter && lastConcepts && Concepts.getQuestionConcepts(q).some(t => lastConcepts.has(t))) {
         diversityPenalty += 8;
@@ -256,11 +285,12 @@
 
       let score = 0;
       if (r.attempts === 0) {
-        // Fast-sweep priority: cover unseen questions ahead of routine reviews of already-correct items
-        score = 115 + (session.levelFilter === "auto" ? infoScore * 0.85 : 16) + conceptBoost + coverageBonus + pacingBonus;
+        // High-yield first: GTGT/TNDN/TNCN/TTĐB/XNK + Mức 1–2 easy-to-score core rules sweep first;
+        // Ch1 history trivia (negative yieldScore) drops cleanly to the very end
+        score = 115 + yieldScore + (session.levelFilter === "auto" ? infoScore * 0.3 : 8) + conceptBoost * 0.6 + coverageBonus + pacingBonus;
       } else if (r.lastResult === false && turn >= r.dueTurn) {
         const turnsSince = Math.max(1, turn - (r.lastAnsweredTurn || 0));
-        score = 132 + (55 - r.mastery) + Math.min(22, turnsSince * 1.2) + leechBoost + conceptBoost * 0.4 + pacingBonus * 0.5;
+        score = 148 + (55 - r.mastery) + Math.min(22, turnsSince * 1.2) + leechBoost + conceptBoost * 0.4 + pacingBonus * 0.5;
       } else if ((r.dueTurn > 0 && turn >= r.dueTurn) || retrievability < 0.45) {
         const overdueTurns = Math.min(45, Math.max(0, turn - r.dueTurn));
         if (r.mastery >= 85 && retrievability >= 0.45) {
@@ -343,12 +373,13 @@
 
   function scoreExamCandidate(q, turn, nowMs) {
     const r = TAX_APP.Storage.getRecord(q.id);
-    if (r.attempts === 0) return 32 + Math.random() * 14; // unseen syllabus priority
+    const yieldTie = getExamYieldScore(q) * 0.2;
+    if (r.attempts === 0) return 32 + yieldTie + Math.random() * 14; // unseen high-yield priority
     const retrievability = IRT.getRetrievability(r, turn, nowMs);
     const staleBonus = (1 - retrievability) * 28;
     const lapseBonus = Math.min(20, (r.lapses || 0) * 7);
     const weakBonus = r.lastResult === false ? 18 : Math.max(0, (70 - r.mastery) * 0.25);
-    return staleBonus + lapseBonus + weakBonus + Math.random() * 12;
+    return staleBonus + lapseBonus + weakBonus + yieldTie + Math.random() * 12;
   }
 
   function buildExamItems(chapterId, totalCount) {
@@ -443,6 +474,7 @@
     getScopedQuestions,
     getLevelMastery,
     getExamReadiness,
+    getExamYieldScore,
     getAdaptiveTargetLevel: IRT.getAdaptiveTargetLevel,
     shuffleOptions,
     recordAnswer,
