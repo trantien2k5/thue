@@ -46,11 +46,11 @@
 ## Thuật toán học thích ứng
 
 - **3PL IRT + Fisher Information (CAT):** Ước lượng năng lực `θ` (có sàn đoán mò `c = 0.25`), sai số chuẩn hậu nghiệm **`SE(θ)`**, hệ số học `K` thích ứng, cá nhân hóa riêng theo **từng chương** và độ khó từng câu (**`diffBias`**).
-- **FSRS-lite (`stabilityHours`) & Ebbinghaus:** Lưu độ bền trí nhớ theo giờ thực kết hợp giãn cách theo lượt cày; trả lời đúng lúc gần quên tăng độ bền mạnh nhất (*desirable difficulty*).
+- **Giãn cách theo lượt cày (pure turn-based):** Không bị trừ điểm khi nghỉ theo ngày/giờ thực; ưu tiên quét hết câu chưa học, câu đúng nhanh được giãn xa ngay (`64 → 110 → 280` lượt), câu sai lặp lại sau `3–5` lượt.
 - **Phát hiện lỡ tay (*Slip Detection*) & Leech (`lapses`):** Giảm phạt khi vô tình bấm vội `< 2s` câu đã thuộc; tự rút ngắn khoảng lặp với câu hay quên lại.
 - **Đồ thị đồng xuất hiện khái niệm (*Concept Co-Occurrence Graph*):** Tự dựng mạng **19 cụm khái niệm thuế** từ 240 câu, lan truyền nhẹ điểm yếu sang khái niệm liên quan và ưu tiên kéo câu cùng bẫy ở **chương khác**.
 - **Tốc độ đọc cá nhân (`rtRatioEma`) & Pacing Wave:** Tự học tốc độ làm bài của người dùng; **Flow Shield** chống nản sau 2 câu sai liên tiếp và xen câu ôn nhanh sau 3 câu nặng.
-- **Độ sẵn sàng thi:** Tính theo trí nhớ thực còn lại (`mastery × retrievability`), tự giảm nếu lâu không ôn.
+- **Độ sẵn sàng thi:** Tính theo độ thuộc và khoảng lặp theo lượt cày (không tự tụt theo ngày nghỉ).
 
 ---
 

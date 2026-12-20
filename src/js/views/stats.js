@@ -80,7 +80,7 @@
       <div class="stats-readiness">
         <div>
           <div class="stats-readiness-title">Độ sẵn sàng thi</div>
-          <div class="stats-readiness-sub">Tính theo trí nhớ thực còn lại</div>
+          <div class="stats-readiness-sub">Tính theo độ thuộc &amp; độ vững</div>
         </div>
         <div class="stats-readiness-right">
           <div class="stats-readiness-val">${readiness.readiness}%</div>

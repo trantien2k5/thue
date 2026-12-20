@@ -123,33 +123,25 @@
     });
   }
 
-  // Ebbinghaus / FSRS-lite retrievability blending turn-based spacing & persisted stabilityHours
-  function getRetrievability(r, turn, nowMs) {
+  // Pure turn-based retrievability (no wall-clock time decay)
+  function getRetrievability(r, turn) {
     if (!r.attempts) return 0;
     const gap = Math.max(3, r.gapTurns || 12);
-    const turnsSince = Math.max(0, turn - (r.lastAnsweredTurn || 0));
-    const turnDecay = Math.exp(-turnsSince / (gap * 1.15));
-
-    const hoursSince = r.lastAnsweredAt > 0 ? Math.max(0, (nowMs - r.lastAnsweredAt) / 3600000) : 0;
-    const stabilityHours =
-      r.stabilityHours > 0
-        ? r.stabilityHours
-        : Math.max(4, (6 + gap * 1.1) * (0.65 + r.mastery / 140) / (1 + (r.lapses || 0) * 0.25));
-    const timeDecay = Math.exp(-hoursSince / Math.max(1, stabilityHours));
-    return Math.min(turnDecay, timeDecay);
+    const turnsSince = Math.max(0, (turn || 0) - (r.lastAnsweredTurn || 0));
+    return Math.exp(-turnsSince / (gap * 1.15));
   }
 
   // FSRS-lite desirable-difficulty stability update (hours)
-  function updateStability(r, isCorrect, retrievability, isGuess, isSlow, isSlip) {
+  function updateStability(r, isCorrect, retrievability, isGuess, isSlow, isSlip, isFluent) {
     const prev = r.stabilityHours > 0 ? r.stabilityHours : 0;
     if (isCorrect) {
       if (prev === 0) {
-        return isGuess ? 4 : isSlow ? 8 : 16;
+        return isGuess ? 4 : isSlow ? 8 : isFluent ? 30 : 18;
       }
       // Desirable difficulty: recall when R is ~0.40..0.85 boosts stability most; R near 1.0 barely moves it
       const rClamped = Math.max(0.05, Math.min(0.99, retrievability || 0.85));
       const difficultyMult = 1 + 1.45 * (1 - rClamped);
-      const fluencyMult = isGuess ? 0.65 : isSlow ? 0.85 : 1.12;
+      const fluencyMult = isGuess ? 0.65 : isSlow ? 0.85 : isFluent ? 1.32 : 1.12;
       const leechDamp = 1 / (1 + Math.min(4, r.lapses || 0) * 0.14);
       const growth = Math.max(1.06, difficultyMult * fluencyMult * leechDamp);
       return Math.min(MAX_STABILITY_HOURS, +(prev * growth).toFixed(2));

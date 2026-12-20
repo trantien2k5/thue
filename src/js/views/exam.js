@@ -106,6 +106,8 @@
       return;
     }
 
+    const ws = document.getElementById("workspace");
+    if (ws) ws.innerHTML = "";
     const answered = draft.items.filter(x => typeof x.chosenIdx === "number" && x.chosenIdx !== -1).length;
     const ok = await TAX_APP.UI.confirm({
       title: "Tiếp tục bài thi dở?",

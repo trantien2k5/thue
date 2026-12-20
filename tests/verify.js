@@ -301,27 +301,34 @@ console.log("[PASS] 4. Data integrity (240 questions, 0 issues, 0 textbook citat
   const slowRatio = S.STATE.rtRatioEma;
   assert(slowRatio > 1.35, "Careful reader EMA should rise above 1.35, got " + slowRatio);
 
-  // 8m. Real-time Exam Readiness reflects forgetting decay over 30 days
+  // 8m. Exam Readiness is invariant to wall-clock time & sweep turns, drops honestly on misses
   S.resetProgress();
   const nowR = Date.now();
+  S.STATE.turnCount = 10;
   qs.forEach(q => {
     S.STATE.records[q.id] = {
       attempts: 3, correct: 3, streak: 3, lapses: 0,
       stabilityHours: 48, diffBias: 0, gapTurns: 80, dueTurn: 500, mastery: 90,
-      lastResult: true, lastAnsweredAt: nowR, lastAnsweredTurn: 1
+      lastResult: true, lastAnsweredAt: nowR, lastAnsweredTurn: 10
     };
   });
   const readyFresh = E.getExamReadiness(0).readiness;
   qs.forEach(q => { S.STATE.records[q.id].lastAnsweredAt = nowR - 14 * 24 * 3600000; });
-  const readyDecayed = E.getExamReadiness(0).readiness;
-  assert(readyFresh > 80 && readyDecayed < readyFresh * 0.4, `Readiness should decay realistically: fresh=${readyFresh}, 14d=${readyDecayed}`);
+  const readyAfter14Days = E.getExamReadiness(0).readiness;
+  assert.strictEqual(readyAfter14Days, readyFresh, `Readiness must NOT decay by wall-clock time: fresh=${readyFresh}, 14d=${readyAfter14Days}`);
+  S.STATE.turnCount = 180;
+  const readyAfterTurns = E.getExamReadiness(0).readiness;
+  assert.strictEqual(readyAfterTurns, readyFresh, `Readiness must NOT crash as learner sweeps bank: fresh=${readyFresh}, t180=${readyAfterTurns}`);
+  qs.forEach(q => { S.STATE.records[q.id].lastResult = false; });
+  const readyAfterMiss = E.getExamReadiness(0).readiness;
+  assert(readyAfterMiss < readyFresh * 0.65, `Readiness should drop honestly on recent misses: fresh=${readyFresh}, miss=${readyAfterMiss}`);
 
   // 8n. Diagnostics heals invalid rtRatioEma
   S.STATE.rtRatioEma = 99;
   D.runIntegrityCheck();
   assert.strictEqual(S.STATE.rtRatioEma, 1.0);
   D.clearLogs();
-  console.log(`[PASS] 8. Next-gen intelligence (SE=${seStart}->${seAfter}, graphNodes=${edgeKeys.length}, RT=${fastRatio}/${slowRatio}, readiness=${readyFresh}%->${readyDecayed}%)`);
+  console.log(`[PASS] 8. Next-gen intelligence (SE=${seStart}->${seAfter}, graphNodes=${edgeKeys.length}, RT=${fastRatio}/${slowRatio}, readiness=${readyFresh}% (14d=${readyAfter14Days}%, miss=${readyAfterMiss}%))`);
 
   // 9. Router & Views smoke test
   S.resetProgress();

@@ -128,11 +128,10 @@
   async function canLeaveCurrentScreen() {
     if (SESSION.view === "practice" && SESSION.mode === "exam" && SESSION.exam && !SESSION.exam.submitted) {
       const ok = await TAX_APP.UI.confirm({
-        title: "Thoát bài thi thử?",
-        message: "Bài thi thử đang chạy và chưa được nộp. Nếu thoát, tiến độ bài thi hiện tại sẽ bị hủy.",
-        confirmText: "Thoát bài thi",
-        cancelText: "Làm tiếp",
-        danger: true
+        title: "Tạm rời bài thi thử?",
+        message: "Bài thi đang làm sẽ được lưu nháp để bạn tiếp tục sau.",
+        confirmText: "Lưu & thoát",
+        cancelText: "Làm tiếp"
       });
       if (!ok) return false;
       if (SESSION.exam.timerId) clearInterval(SESSION.exam.timerId);
@@ -224,6 +223,11 @@
     global.addEventListener("popstate", () => {
       if (_ignoreNextPop) {
         _ignoreNextPop = false;
+        return;
+      }
+      if (TAX_APP.UI.isConfirmOpen()) {
+        TAX_APP.UI.closeConfirm(false);
+        safePushHistory(SESSION.view);
         return;
       }
       if (SESSION.stack.length > 1) {

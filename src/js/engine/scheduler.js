@@ -40,6 +40,21 @@
     };
   }
 
+  const MAX_REQUEUE = 12;
+
+  function enqueueRetry(requeueQueue, id, dueTurn) {
+    if (!Array.isArray(requeueQueue)) return;
+    const exists = requeueQueue.find(x => x.id === id);
+    if (exists) {
+      exists.dueTurn = dueTurn;
+      return;
+    }
+    if (requeueQueue.length >= MAX_REQUEUE) {
+      requeueQueue.shift();
+    }
+    requeueQueue.push({ id, dueTurn });
+  }
+
   function recordAnswer(q, isCorrect, elapsedMs, requeueQueue, sessionState) {
     const { STATE, getRecord, saveState } = TAX_APP.Storage;
     const r = getRecord(q.id);
@@ -54,6 +69,8 @@
     const expMs = IRT.getPersonalExpectedMs(q.level);
     const isGuess = elapsedMs > 0 && elapsedMs < 2000;
     const isSlow = elapsedMs > expMs * 1.8;
+    // Fast confident mastery signal: quick, non-guess response with no prior lapse
+    const isFluent = isCorrect && !isGuess && elapsedMs <= expMs * 0.85 && (r.lapses || 0) === 0;
     // Slip detection: accidental hasty tap on a previously mastered question
     const isSlip = !isCorrect && isGuess && (r.mastery >= 70 || r.streak >= 2);
     const effectiveBeta = IRT.getEffectiveBeta(q.level, r);
@@ -66,25 +83,25 @@
       r.streak += 1;
       STATE.totalCorrect += 1;
 
-      const fluencyBonus = isGuess ? 0 : elapsedMs <= expMs ? 8 : isSlow ? 2 : 5;
+      const fluencyBonus = isGuess ? 0 : isFluent ? 11 : elapsedMs <= expMs ? 8 : isSlow ? 2 : 5;
       const gain = (isGuess ? 14 : 26) + fluencyBonus + (r.streak > 1 ? 10 : 0);
-      r.mastery = Math.min(100, Math.max(r.mastery + gain, isGuess ? 35 : 56));
+      r.mastery = Math.min(100, Math.max(r.mastery + gain, isGuess ? 35 : isFluent ? 64 : 56));
 
-      r.stabilityHours = IRT.updateStability(r, true, prevRetrievability, isGuess, isSlow, false);
+      r.stabilityHours = IRT.updateStability(r, true, prevRetrievability, isGuess, isSlow, false, isFluent);
       // Desirable-difficulty boost on turn spacing when answered right near forgetting threshold
       const rBoost = prevRetrievability > 0 && prevRetrievability < 0.85 ? 1.15 : 1.0;
       const leechFactor = 1 / (1 + Math.min(3, r.lapses || 0) * 0.22);
       const prevGap = r.gapTurns || 0;
       let nextGap = 36;
-      if (prevGap === 0) nextGap = isGuess ? 10 : isSlow ? 18 : 36;
-      else if (prevGap < 40) nextGap = isSlow ? 45 : 72;
-      else if (prevGap < 80) nextGap = Math.round(prevGap * (isSlow ? 1.7 : 2.0));
-      else nextGap = Math.min(220, Math.round(prevGap * 1.8));
+      if (prevGap === 0) nextGap = isGuess ? 10 : isSlow ? 18 : isFluent ? 64 : 36;
+      else if (prevGap < 40) nextGap = isSlow ? 45 : isFluent ? 110 : 72;
+      else if (prevGap < 80) nextGap = Math.round(prevGap * (isSlow ? 1.7 : isFluent ? 2.25 : 2.0));
+      else nextGap = Math.min(280, Math.round(prevGap * (isFluent ? 2.0 : 1.8)));
 
-      nextGap = Math.max(8, Math.min(220, Math.round(nextGap * rBoost * leechFactor)));
+      nextGap = Math.max(8, Math.min(280, Math.round(nextGap * rBoost * leechFactor)));
       r.gapTurns = nextGap;
       r.dueTurn = turn + nextGap;
-      r.diffBias = Math.max(-0.8, +(r.diffBias - (isGuess ? 0.02 : 0.08)).toFixed(3));
+      r.diffBias = Math.max(-0.8, +(r.diffBias - (isGuess ? 0.02 : isFluent ? 0.14 : 0.08)).toFixed(3));
       r.lastResult = true;
       if (sessionState) sessionState.wrongStreak = 0;
     } else if (isSlip) {
@@ -95,12 +112,7 @@
       r.gapTurns = 2;
       r.dueTurn = turn + 2;
       r.lastResult = false;
-      if (Array.isArray(requeueQueue)) {
-        const exists = requeueQueue.find(x => x.id === q.id);
-        const dueTurn = turn + 2;
-        if (!exists) requeueQueue.push({ id: q.id, dueTurn });
-        else exists.dueTurn = dueTurn;
-      }
+      enqueueRetry(requeueQueue, q.id, turn + 2);
     } else {
       const wasKnown = r.mastery >= 55 || r.streak >= 1;
       if (wasKnown) r.lapses = (r.lapses || 0) + 1;
@@ -116,12 +128,7 @@
       r.lastResult = false;
       if (sessionState) sessionState.wrongStreak = (sessionState.wrongStreak || 0) + 1;
 
-      if (Array.isArray(requeueQueue)) {
-        const exists = requeueQueue.find(x => x.id === q.id);
-        const dueTurn = turn + retryGap;
-        if (!exists) requeueQueue.push({ id: q.id, dueTurn });
-        else exists.dueTurn = dueTurn;
-      }
+      enqueueRetry(requeueQueue, q.id, turn + retryGap);
     }
 
     IRT.updateElo(q.chapter, effectiveBeta, isCorrect, isGuess, isSlow, isSlip);
@@ -249,21 +256,25 @@
 
       let score = 0;
       if (r.attempts === 0) {
-        score = 96 + (session.levelFilter === "auto" ? infoScore * 0.85 : 16) + conceptBoost + coverageBonus + pacingBonus;
+        // Fast-sweep priority: cover unseen questions ahead of routine reviews of already-correct items
+        score = 115 + (session.levelFilter === "auto" ? infoScore * 0.85 : 16) + conceptBoost + coverageBonus + pacingBonus;
       } else if (r.lastResult === false && turn >= r.dueTurn) {
         const turnsSince = Math.max(1, turn - (r.lastAnsweredTurn || 0));
-        score = 120 + (55 - r.mastery) + Math.min(22, turnsSince * 1.2) + leechBoost + conceptBoost * 0.4 + pacingBonus * 0.5;
+        score = 132 + (55 - r.mastery) + Math.min(22, turnsSince * 1.2) + leechBoost + conceptBoost * 0.4 + pacingBonus * 0.5;
       } else if ((r.dueTurn > 0 && turn >= r.dueTurn) || retrievability < 0.45) {
         const overdueTurns = Math.min(45, Math.max(0, turn - r.dueTurn));
         if (r.mastery >= 85 && retrievability >= 0.45) {
-          score = 54 + overdueTurns * 0.45 + forgettingUrgency * 0.35 + conceptBoost * 0.25 + pacingBonus;
+          score = 44 + overdueTurns * 0.4 + forgettingUrgency * 0.35 + conceptBoost * 0.25 + pacingBonus;
         } else {
-          score = 72 + Math.min(22, overdueTurns * 0.45) + (85 - r.mastery) * 0.22 + forgettingUrgency * 0.65 + leechBoost + conceptBoost * 0.25 + pacingBonus;
+          // Pure turn-based review of previously-correct items stays below unseen sweep
+          score = 58 + Math.min(18, overdueTurns * 0.35) + (85 - r.mastery) * 0.18 + forgettingUrgency * 0.45 + leechBoost + conceptBoost * 0.25 + pacingBonus;
         }
       } else if (r.lastResult === false) {
         score = 26 + leechBoost * 0.5 + conceptBoost * 0.2;
       } else {
-        score = Math.max(4, 34 - r.mastery * 0.3) + infoScore * 0.28 + forgettingUrgency * 0.4 + conceptBoost * 0.35 + pacingBonus;
+        // Heavily suppress already-mastered fresh items so learner speeds through weaker/unseen ones
+        const masteredSuppress = r.streak >= 2 && r.mastery >= 85 && retrievability >= 0.55 ? 24 : 0;
+        score = Math.max(2, 30 - r.mastery * 0.32) + infoScore * 0.22 + forgettingUrgency * 0.35 + conceptBoost * 0.3 + pacingBonus - masteredSuppress;
       }
 
       score = score - diversityPenalty + Math.random() * 6;
@@ -397,13 +408,11 @@
     });
   }
 
-  // Projected real-time Exam Readiness % weighted by FSRS retrievability across all 240 items
+  // Realistic Exam Readiness % weighted by item difficulty & answer stability (no artificial sweep/time crash)
   function getExamReadiness(chapterId) {
     const qs = chapterId === 0 ? TAX_APP.QUESTIONS : TAX_APP.QUESTIONS.filter(q => q.chapter === chapterId);
     if (!qs.length) return { readiness: 0, thetaSE: 1.0, speedFactor: 1.0 };
     const { STATE, getRecord } = TAX_APP.Storage;
-    const turn = STATE.turnCount || 0;
-    const nowMs = Date.now();
     let weightedSum = 0;
     let totalWeight = 0;
 
@@ -411,8 +420,13 @@
       const q = qs[i];
       const r = getRecord(q.id);
       const lvWeight = q.level === 2 ? 1.15 : q.level === 3 ? 1.1 : 1.0;
-      const retrievability = r.attempts > 0 ? IRT.getRetrievability(r, turn, nowMs) : 0;
-      weightedSum += lvWeight * r.mastery * retrievability;
+      let effectiveMastery = 0;
+      if (r.attempts > 0) {
+        if (r.lastResult === false) effectiveMastery = r.mastery * 0.55;
+        else if (r.streak >= 2) effectiveMastery = r.mastery;
+        else effectiveMastery = r.mastery * 0.90;
+      }
+      weightedSum += lvWeight * effectiveMastery;
       totalWeight += lvWeight;
     }
 

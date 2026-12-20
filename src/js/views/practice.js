@@ -11,8 +11,12 @@
   function renderPracticeStatus() {
     const box = document.getElementById("practiceStatus");
     if (!box) return;
-    if (SESSION.mode === "smart" && Array.isArray(SESSION.retryIds) && SESSION.retryIds.length > 0) {
-      box.innerHTML = `<strong>Ôn câu sai thi thử</strong> · còn ${SESSION.retryIds.length}`;
+    if (SESSION.mode === "smart" && SESSION.currentCard && SESSION.currentCard.isRetry) {
+      const left = Array.isArray(SESSION.retryIds) ? SESSION.retryIds.length : 0;
+      box.innerHTML =
+        left > 0
+          ? `<strong>Ôn câu sai thi thử</strong> · còn ${left + 1}`
+          : `<strong>Ôn câu sai thi thử</strong> · câu cuối`;
       return;
     }
     const modeName = MODE_LABELS[SESSION.mode] || "";
@@ -116,10 +120,14 @@
 
   function loadNextCard() {
     let picked = null;
+    let isRetry = false;
     if (SESSION.mode === "smart" && Array.isArray(SESSION.retryIds) && SESSION.retryIds.length > 0) {
       const nextId = SESSION.retryIds.shift();
       const q = TAX_APP.QUESTIONS.find(x => x.id === nextId);
-      if (q) picked = { q };
+      if (q) {
+        picked = { q };
+        isRetry = true;
+      }
       if (!SESSION.retryIds.length && q) {
         TAX_APP.UI.toast("Đây là câu cuối trong nhóm ôn sai thi thử.");
       }
@@ -150,6 +158,7 @@
       showExplain: false,
       chosenIdx: -1,
       feedback: null,
+      isRetry,
       startTime: Date.now()
     };
     renderPracticeStatus();
