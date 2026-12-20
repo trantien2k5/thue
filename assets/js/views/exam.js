@@ -47,7 +47,35 @@
       }
     }, 1000);
 
-    renderExamView();
+    renderExamView("enter");
+  }
+
+  function selectExamOption(idx) {
+    const ex = SESSION.exam;
+    if (!ex || ex.submitted) return;
+    const item = ex.items[ex.idx];
+    if (!item) return;
+    item.chosenIdx = idx;
+    haptic(6);
+
+    const ws = document.getElementById("workspace");
+    const optBtns = ws && typeof ws.querySelectorAll === "function" ? ws.querySelectorAll(".opt-btn") : [];
+    if (optBtns && optBtns.length === item.shuffledOpts.length) {
+      optBtns.forEach((btn, i) => btn.classList.toggle("selected", i === idx));
+      const answeredCount = ex.items.filter(x => x.chosenIdx !== -1).length;
+      const progressPct = Math.round((answeredCount / ex.items.length) * 100);
+      const dots = ws.querySelectorAll(".q-dot");
+      if (dots && dots[ex.idx]) dots[ex.idx].classList.add("answered");
+      const metaLine = ws.querySelector(".exam-meta-line");
+      if (metaLine) {
+        metaLine.innerHTML = `<strong>Câu ${ex.idx + 1}/${ex.items.length}</strong> • Đã làm ${answeredCount}/${ex.items.length}`;
+      }
+      const barFill = ws.querySelector(".bar-fill");
+      if (barFill && barFill.style) barFill.style.width = `${progressPct}%`;
+      return;
+    }
+
+    renderExamView("");
   }
 
   function submitExam() {
@@ -65,10 +93,10 @@
 
     TAX_APP.HomeView.renderHomeStats();
     TAX_APP.PracticeView.renderPracticeStatus();
-    renderExamView();
+    renderExamView("enter");
   }
 
-  function renderExamView() {
+  function renderExamView(animDir) {
     const ws = document.getElementById("workspace");
     if (!ws) return;
     const ex = SESSION.exam;
@@ -89,32 +117,32 @@
           const userAns = it.chosenIdx === -1 ? "Chưa chọn" : `${keys[it.chosenIdx]}. ${it.shuffledOpts[it.chosenIdx]}`;
           const rightAns = `${keys[it.correctIdx]}. ${it.shuffledOpts[it.correctIdx]}`;
           return `
-            <div class="study-item" style="border-color:${ok ? "var(--success-border)" : "var(--danger-border)"}">
-              <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <div class="study-item ${ok ? "review-ok" : "review-bad"}">
+              <div class="review-head">
                 <b>Câu ${i + 1} (${escapeHtml(getChapterById(it.q.chapter).code)} • ${lm.name})</b>
-                <span style="font-weight:700;color:${ok ? "var(--success)" : "var(--danger)"}">${ok ? "Đúng" : "Sai"}</span>
+                <span class="review-status">${ok ? "Đúng" : "Sai"}</span>
               </div>
-              <div style="margin-bottom:8px;font-weight:600;">${escapeHtml(it.q.q)}</div>
-              <div style="font-size:0.86rem;color:var(--muted);">Bạn chọn: <b>${escapeHtml(userAns)}</b></div>
-              ${!ok ? `<div style="font-size:0.86rem;color:var(--success);margin-top:2px;">Đáp án đúng: <b>${escapeHtml(rightAns)}</b></div>` : ""}
-              <div style="font-size:0.85rem;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${escapeHtml(it.q.explain)}</div>
+              <div class="review-q">${escapeHtml(it.q.q)}</div>
+              <div class="review-choice">Bạn chọn: <b>${escapeHtml(userAns)}</b></div>
+              ${!ok ? `<div class="review-right">Đáp án đúng: <b>${escapeHtml(rightAns)}</b></div>` : ""}
+              <div class="review-explain">${escapeHtml(it.q.explain)}</div>
             </div>`;
         })
         .join("");
 
       ws.innerHTML = `
-        <div class="card">
+        <div class="card exam-summary-card">
           <div class="exam-header">
-            <h2 style="margin:0;font-size:1.1rem;">Kết quả bài thi thử</h2>
+            <h2 class="exam-summary-title">Kết quả bài thi thử</h2>
             <button type="button" class="btn-primary" id="btnRetake">Làm đề mới</button>
           </div>
           <div class="summary-grid">
-            <div class="stat-box"><div class="val" style="color:var(--primary)">${score10}/10</div><div class="lbl">Điểm quy đổi</div></div>
-            <div class="stat-box"><div class="val" style="color:var(--success)">${rightCount}/${total}</div><div class="lbl">Số câu đúng</div></div>
-            <div class="stat-box"><div class="val">${Math.round((rightCount / total) * 100)}%</div><div class="lbl">Tỷ lệ chính xác</div></div>
+            <div class="stat-box stat-box-score"><div class="val">${score10}/10</div><div class="lbl">Điểm quy đổi</div></div>
+            <div class="stat-box stat-box-right"><div class="val">${rightCount}/${total}</div><div class="lbl">Số câu đúng</div></div>
+            <div class="stat-box stat-box-acc"><div class="val">${Math.round((rightCount / total) * 100)}%</div><div class="lbl">Tỷ lệ chính xác</div></div>
           </div>
-          <div>${reviewHtml}</div>
-        </div>`;
+        </div>
+        <div class="review-list">${reviewHtml}</div>`;
       const retakeBtn = document.getElementById("btnRetake");
       if (retakeBtn) {
         retakeBtn.onclick = async () => {
@@ -154,17 +182,28 @@
       })
       .join("");
 
+    const animCls =
+      animDir === "next"
+        ? " swipe-next"
+        : animDir === "prev"
+          ? " swipe-prev"
+          : animDir === "enter"
+            ? " is-entering"
+            : "";
+
     ws.innerHTML = `
-      <div class="card">
+      <div class="card exam-top-card">
         <div class="exam-header">
-          <div><strong>Câu ${ex.idx + 1}/${ex.items.length}</strong> • Đã làm ${answeredCount}/${ex.items.length}</div>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div class="exam-meta-line"><strong>Câu ${ex.idx + 1}/${ex.items.length}</strong> • Đã làm ${answeredCount}/${ex.items.length}</div>
+          <div class="exam-header-actions">
             <span class="timer ${ex.secondsLeft <= 120 ? "is-low" : ""}" id="examTimer">${fmtTime(ex.secondsLeft)}</span>
             <button type="button" class="btn-primary" id="btnSubmitExam">Nộp bài</button>
           </div>
         </div>
-        <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" style="width:${progressPct}%"></div></div>
+        <div class="bar-track exam-progress-bar"><div class="bar-fill" style="width:${progressPct}%"></div></div>
         <div class="q-dots">${dotsHtml}</div>
+      </div>
+      <div class="quiz-main-card${animCls}">
         <div class="q-meta">
           <div class="badges">
             <span class="badge b-ch">${escapeHtml(getChapterById(item.q.chapter).code)}</span>
@@ -174,7 +213,7 @@
         <p class="q-text">${escapeHtml(item.q.q)}</p>
         <div class="options">${optsHtml}</div>
         <div class="card-footer">
-          <span class="hint-keys" style="margin-right:auto;">1–4: chọn • ← / →: chuyển câu</span>
+          <span class="hint-keys exam-hint-keys">1–4: chọn • ← / → hoặc vuốt: chuyển câu</span>
           <button type="button" class="btn-secondary" id="btnPrevEx" ${ex.idx === 0 ? "disabled" : ""}>← Câu trước</button>
           <button type="button" class="btn-secondary" id="btnNextEx" ${ex.idx === ex.items.length - 1 ? "disabled" : ""}>Câu sau →</button>
         </div>
@@ -182,17 +221,16 @@
 
     ws.querySelectorAll(".q-dot").forEach(d => {
       d.onclick = () => {
+        const target = Number(d.dataset.i);
+        if (target === ex.idx) return;
+        const dir = target > ex.idx ? "next" : "prev";
         flushExamItemTime();
-        ex.idx = Number(d.dataset.i);
-        renderExamView();
+        ex.idx = target;
+        renderExamView(dir);
       };
     });
     ws.querySelectorAll(".opt-btn").forEach(btn => {
-      btn.onclick = () => {
-        item.chosenIdx = Number(btn.dataset.idx);
-        haptic(6);
-        renderExamView();
-      };
+      btn.onclick = () => selectExamOption(Number(btn.dataset.idx));
     });
     const prevBtn = document.getElementById("btnPrevEx");
     if (prevBtn) {
@@ -200,7 +238,7 @@
         if (ex.idx > 0) {
           flushExamItemTime();
           ex.idx--;
-          renderExamView();
+          renderExamView("prev");
         }
       };
     }
@@ -210,9 +248,47 @@
         if (ex.idx < ex.items.length - 1) {
           flushExamItemTime();
           ex.idx++;
-          renderExamView();
+          renderExamView("next");
         }
       };
+    }
+
+    const qCard = typeof ws.querySelector === "function" ? ws.querySelector(".quiz-main-card") : null;
+    if (qCard && typeof qCard.addEventListener === "function") {
+      let sx = 0;
+      let sy = 0;
+      let active = false;
+      qCard.addEventListener("touchstart", e => {
+        const t = e.touches && e.touches[0];
+        if (!t || t.clientX <= 28) {
+          active = false;
+          return;
+        }
+        sx = t.clientX;
+        sy = t.clientY;
+        active = true;
+      }, { passive: true });
+      qCard.addEventListener("touchend", e => {
+        if (!active) return;
+        active = false;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - sx;
+        const dy = Math.abs(t.clientY - sy);
+        if (Math.abs(dx) >= 64 && dy < 42) {
+          if (dx < 0 && ex.idx < ex.items.length - 1) {
+            flushExamItemTime();
+            ex.idx++;
+            haptic(5);
+            renderExamView("next");
+          } else if (dx > 0 && ex.idx > 0) {
+            flushExamItemTime();
+            ex.idx--;
+            haptic(5);
+            renderExamView("prev");
+          }
+        }
+      }, { passive: true });
     }
     const submitBtn = document.getElementById("btnSubmitExam");
     if (submitBtn) {
@@ -237,6 +313,7 @@
     flushExamItemTime,
     startExam,
     submitExam,
+    selectExamOption,
     renderExamView
   };
 })(window);

@@ -7,7 +7,13 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="description" content="Ứng dụng ôn luyện trắc nghiệm Thuế Việt Nam 2025–2026 theo thuật toán thích ứng Elo và lặp lại ngắt quãng.">
-  <meta name="theme-color" content="#ffffff" id="metaThemeColor">
+  <meta name="theme-color" content="#f2f2f7" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ôn Thuế">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBarStyle">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=20261220110317">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>Ôn Luyện Thuế Việt Nam 2025–2026</title>
   <script>
@@ -19,28 +25,31 @@
           if (theme === "dark" || theme === "light") {
             document.documentElement.setAttribute("data-theme", theme);
             var meta = document.getElementById("metaThemeColor");
-            if (meta) meta.setAttribute("content", theme === "dark" ? "#11182c" : "#ffffff");
+            if (meta) meta.setAttribute("content", theme === "dark" ? "#070a12" : "#f2f2f7");
+            var sb = document.getElementById("metaStatusBarStyle");
+            if (sb) sb.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
           }
         }
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=20261219161959">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261219161959">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261219161959">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261219161959">
-  <link rel="stylesheet" href="assets/css/print.css?v=20261219161959" media="print">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261220110317">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261220110317">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261220110317">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261220110317">
+  <link rel="stylesheet" href="assets/css/print.css?v=20261220110317" media="print">
 </head>
 <body>
   <div class="app">
     <div id="screenStack" class="screen-stack">
 
-      <!-- MÀN HÌNH CHÍNH (gọn 1 trang kiểu iOS/Android) -->
+      <!-- MÀN HÌNH CHÍNH (kiểu iOS / Material You) -->
       <section id="homeView" class="screen home-view" aria-label="Trang chủ">
         <header class="app-bar topbar">
           <div class="brand">
-            <h1>Ôn Luyện Thuế 2025–2026</h1>
-            <small id="subtitleTotal">240 câu • 6 chương • Chuẩn luật mới nhất</small>
+            <span class="brand-eyebrow"><span class="brand-dot" aria-hidden="true"></span>Chuẩn luật 2025–2026</span>
+            <h1>Ôn Luyện Thuế</h1>
+            <small id="subtitleTotal">240 câu • 6 chương</small>
           </div>
           <div class="top-actions">
             <button type="button" class="nav-icon-btn js-theme-toggle" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
@@ -48,104 +57,110 @@
         </header>
 
         <div class="screen-body">
-          <!-- Thẻ tóm tắt tiến độ (ấn vào mở màn hình con Thống kê) -->
+          <!-- Thẻ Dashboard tiến độ có vòng tròn gauge (ấn vào mở Thống kê) -->
           <button type="button" class="card hero-stats-card" id="btnOpenStats" aria-label="Xem thống kê chi tiết và sao lưu">
-          <div class="hero-stats-head">
-            <div class="hero-stats-title">
-              <span class="hst-main">Tiến độ toàn bộ</span>
-              <span class="hst-sub" id="progAdaptive">Tầng thích ứng: Nền tảng</span>
+            <div class="hero-top-row">
+              <div class="progress-ring" aria-hidden="true">
+                <svg viewBox="0 0 68 68">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4f46e5"/>
+                      <stop offset="55%" stop-color="#0ea5e9"/>
+                      <stop offset="100%" stop-color="#10b981"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="34" cy="34" r="28"/>
+                  <circle class="ring-fill" id="progRingFill" cx="34" cy="34" r="28"/>
+                </svg>
+                <span class="ring-center">
+                  <span class="ring-pct" id="stMasteryPct">0%</span>
+                  <span class="ring-lbl">Xong</span>
+                </span>
+              </div>
+
+              <div class="hero-stats-head">
+                <div class="hero-stats-title">
+                  <span class="hst-main">Tiến độ toàn bộ</span>
+                  <span class="hst-sub" id="progAdaptive">Tầng thích ứng: Nền tảng</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
             </div>
-            <span class="row-link">Chi tiết <span class="chevron" aria-hidden="true">›</span></span>
+
+            <div class="home-stats">
+              <div class="home-stat home-stat-mastered">
+                <span class="hs-val" id="stMasteredWrap"><b id="stMastered">0</b>/<span id="stTotal">240</span></span>
+                <span class="hs-lbl">Đã thuộc</span>
+              </div>
+              <div class="home-stat home-stat-acc">
+                <span class="hs-val" id="stAcc">0%</span>
+                <span class="hs-lbl">Chính xác</span>
+              </div>
+              <div class="home-stat home-stat-due">
+                <span class="hs-val" id="stDue">0</span>
+                <span class="hs-lbl">Cần ôn</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Danh sách menu nhóm kiểu iOS Settings (squircle icons + inset dividers) -->
+          <div class="home-menu-group">
+            <div class="sec-head-row">
+              <span class="sec-label">Chế độ học</span>
+              <button type="button" class="scope-trigger-pill" id="btnOpenScope" aria-label="Đổi phạm vi chương và độ khó">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+                <span id="homeScopeLabel">Tất cả · Tự động</span>
+                <svg class="chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="card menu-card" role="navigation" aria-label="Chọn chế độ học">
+              <button type="button" class="menu-row" data-open-mode="smart">
+                <span class="menu-icon ic-smart" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <span class="menu-text">
+                  <span class="menu-title">Ôn thông minh</span>
+                  <span class="menu-sub">Thích ứng Elo θ &amp; kéo câu cùng bẫy luật</span>
+                </span>
+                <span class="menu-badge" id="badgeSmartDue" hidden>0</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+
+              <button type="button" class="menu-row" data-open-mode="ladder">
+                <span class="menu-icon ic-ladder" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+                </span>
+                <span class="menu-text">
+                  <span class="menu-title">Dễ → Khó</span>
+                  <span class="menu-sub">Lộ trình tăng dần từ Mức 1 đến Mức 4</span>
+                </span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+
+              <button type="button" class="menu-row" data-open-mode="weak">
+                <span class="menu-icon ic-weak" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                </span>
+                <span class="menu-text">
+                  <span class="menu-title">Câu hay sai</span>
+                  <span class="menu-sub">Tập trung củng cố câu dưới 70%</span>
+                </span>
+                <span class="menu-badge badge-danger" id="badgeWeakCount" hidden>0</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+
+              <button type="button" class="menu-row" data-open-mode="exam">
+                <span class="menu-icon ic-exam" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+                </span>
+                <span class="menu-text">
+                  <span class="menu-title">Thi thử 20 câu</span>
+                  <span class="menu-sub">Trộn đều 4 mức, bấm giờ &amp; chấm điểm</span>
+                </span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%"></div></div>
-          <div class="home-stats">
-            <div class="home-stat">
-              <span class="hs-val" id="stMasteryPct">0%</span>
-              <span class="hs-lbl">Thành thạo</span>
-            </div>
-            <div class="home-stat">
-              <span class="hs-val" id="stMasteredWrap"><b id="stMastered">0</b>/<span id="stTotal">240</span></span>
-              <span class="hs-lbl">Đã thuộc</span>
-            </div>
-            <div class="home-stat">
-              <span class="hs-val" id="stAcc">0%</span>
-              <span class="hs-lbl">Chính xác</span>
-            </div>
-            <div class="home-stat">
-              <span class="hs-val" id="stDue">0</span>
-              <span class="hs-lbl">Cần ôn</span>
-            </div>
-          </div>
-        </button>
-
-        <!-- Danh sách menu gọn (ấn chế độ nào vào làm luôn!) -->
-        <div class="home-menu-group">
-          <div class="sec-head-row">
-            <span class="sec-label">Chế độ học</span>
-            <button type="button" class="scope-trigger-pill" id="btnOpenScope" aria-label="Đổi phạm vi chương và độ khó">
-              <span id="homeScopeLabel">Tất cả · Tự động</span>
-              <span class="chevron-sm" aria-hidden="true">›</span>
-            </button>
-          </div>
-          <div class="card menu-card" role="navigation" aria-label="Chọn chế độ học">
-            <button type="button" class="menu-row" data-open-mode="smart">
-              <span class="menu-icon ic-smart" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              </span>
-              <span class="menu-text">
-                <span class="menu-title">Ôn thông minh</span>
-                <span class="menu-sub">Thích ứng Elo θ &amp; kéo câu cùng bẫy luật</span>
-              </span>
-              <span class="menu-badge" id="badgeSmartDue" hidden>0</span>
-              <span class="chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="menu-row" data-open-mode="ladder">
-              <span class="menu-icon ic-ladder" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-              </span>
-              <span class="menu-text">
-                <span class="menu-title">Dễ → Khó</span>
-                <span class="menu-sub">Lộ trình tăng dần từ Mức 1 đến Mức 4</span>
-              </span>
-              <span class="chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="menu-row" data-open-mode="weak">
-              <span class="menu-icon ic-weak" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-              </span>
-              <span class="menu-text">
-                <span class="menu-title">Câu hay sai</span>
-                <span class="menu-sub">Tập trung củng cố câu dưới 70%</span>
-              </span>
-              <span class="menu-badge badge-danger" id="badgeWeakCount" hidden>0</span>
-              <span class="chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="menu-row" data-open-mode="exam">
-              <span class="menu-icon ic-exam" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
-              </span>
-              <span class="menu-text">
-                <span class="menu-title">Thi thử 20 câu</span>
-                <span class="menu-sub">Trộn đều 4 mức, bấm giờ &amp; chấm điểm</span>
-              </span>
-              <span class="chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="menu-row" data-open-mode="browse">
-              <span class="menu-icon ic-browse" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              </span>
-              <span class="menu-text">
-                <span class="menu-title">Sổ tay tra cứu</span>
-                <span class="menu-sub">Tìm nhanh câu hỏi, đáp án &amp; giải thích</span>
-              </span>
-              <span class="chevron" aria-hidden="true">›</span>
-            </button>
-          </div>
-        </div>
         </div>
       </section>
 
@@ -204,28 +219,26 @@
         </header>
 
         <div class="screen-body">
-          <div class="card stats-card">
-            <p class="modal-desc">
-              <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
-              Không phụ thuộc lịch cố định — câu sai quay lại sau 3 lượt (5 lượt nếu sai lặp lại) và tự động kéo các câu cùng bẫy luật lên kiểm chứng;
-              câu đúng giãn cách theo số lượt cày (36 → 72 → 144 → 220 lượt, hoặc 10/18 lượt nếu trả lời vội/chậm); trả lời đúng liên tục sẽ tự tăng chỉ số năng lực <b>θ</b> để nhảy nhanh lên câu Nâng cao &amp; Khó.
-            </p>
-            <div id="statsBody"></div>
+          <div id="statsBody" class="stats-section-stack"></div>
+
+          <div class="stats-info-banner">
+            <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
+            Câu sai quay lại sau 3 lượt (5 lượt nếu lặp lại) và tự kéo câu cùng bẫy luật lên kiểm chứng; câu đúng giãn cách theo số lượt cày (36 → 72 → 144 → 220 lượt) và tự tăng <b>θ</b> để mở câu Nâng cao &amp; Khó.
           </div>
 
           <div class="card stats-backup-card">
-            <div class="sec-label" style="margin-bottom:8px;">Dữ liệu học tập</div>
+            <div class="sec-label card-sec-label">Dữ liệu học tập</div>
             <div class="stats-actions">
               <button type="button" class="btn-secondary" id="btnExportProgress">Xuất sao lưu</button>
               <button type="button" class="btn-secondary" id="btnImportProgress">Nhập sao lưu</button>
               <input type="file" id="importFileInput" accept="application/json,.json" hidden>
-              <button type="button" class="btn-secondary btn-danger-outline" id="btnResetProgress">Xóa tiến độ</button>
+              <button type="button" class="btn-secondary btn-danger-outline" id="btnResetProgress">Xóa toàn bộ tiến độ</button>
             </div>
           </div>
 
           <div class="card stats-backup-card" id="diagBox" hidden>
-            <div class="sec-label" style="margin-bottom:6px;color:var(--danger);">Nhật ký chẩn đoán (<span id="diagCount">0</span>)</div>
-            <p class="modal-desc" style="margin-bottom:10px;">Hệ thống tự ghi nhận lỗi phát sinh hoặc dữ liệu đã tự khôi phục để dễ kiểm tra.</p>
+            <div class="sec-label card-sec-label card-sec-danger">Nhật ký chẩn đoán (<span id="diagCount">0</span>)</div>
+            <p class="modal-desc">Hệ thống tự ghi nhận lỗi phát sinh hoặc dữ liệu đã tự khôi phục để dễ kiểm tra.</p>
             <div class="stats-actions">
               <button type="button" class="btn-secondary" id="btnCopyDiag">Sao chép báo lỗi</button>
               <button type="button" class="btn-secondary" id="btnClearDiag">Xóa nhật ký</button>
@@ -257,12 +270,40 @@
           <div class="browse-ch-strip" id="browseChapterBar" hidden></div>
           <main id="workspace"></main>
         </div>
+        <footer class="practice-footer" id="practiceFooter" hidden>
+          <div class="practice-footer-inner">
+            <span class="hint-keys">Enter / Space: tiếp • E: giải thích</span>
+            <button type="button" class="btn-primary" id="btnNext">Câu tiếp theo →</button>
+          </div>
+        </footer>
       </section>
 
     </div>
+
+    <!-- Thanh Tab đáy kiểu iOS / Material You (ẩn khi vào làm bài / phạm vi) -->
+    <nav class="tab-bar" id="bottomTabBar" aria-label="Điều hướng chính">
+      <button type="button" class="tab-btn active" data-tab="home" aria-current="page">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+        </span>
+        <span class="tab-lbl">Học</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="browse">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <span class="tab-lbl">Tra cứu</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="stats">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </span>
+        <span class="tab-lbl">Thống kê</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Hộp thoại xác nhận dùng chung (thay alert/confirm mặc định) -->
+  <!-- Hộp thoại xác nhận kiểu iOS / Material You -->
   <div class="confirm-backdrop" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" aria-hidden="true">
     <div class="confirm-card">
       <h2 class="confirm-title" id="confirmTitle">Xác nhận</h2>
@@ -274,36 +315,36 @@
     </div>
   </div>
 
-  <!-- Toast thông báo gọn -->
+  <!-- Toast thông báo nổi kiểu Dynamic Island -->
   <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
 
   <!-- Dữ liệu tách theo từng chương (tương thích cả mở file:// trực tiếp lẫn web server) -->
-  <script defer src="data/chapters.js?v=20261219161959"></script>
-  <script defer src="data/ch1.js?v=20261219161959"></script>
-  <script defer src="data/ch2.js?v=20261219161959"></script>
-  <script defer src="data/ch3.js?v=20261219161959"></script>
-  <script defer src="data/ch4.js?v=20261219161959"></script>
-  <script defer src="data/ch5.js?v=20261219161959"></script>
-  <script defer src="data/ch6.js?v=20261219161959"></script>
+  <script defer src="data/chapters.js?v=20261220110317"></script>
+  <script defer src="data/ch1.js?v=20261220110317"></script>
+  <script defer src="data/ch2.js?v=20261220110317"></script>
+  <script defer src="data/ch3.js?v=20261220110317"></script>
+  <script defer src="data/ch4.js?v=20261220110317"></script>
+  <script defer src="data/ch5.js?v=20261220110317"></script>
+  <script defer src="data/ch6.js?v=20261220110317"></script>
 
   <!-- Core modules -->
-  <script defer src="assets/js/core/storage.js?v=20261219161959"></script>
-  <script defer src="assets/js/core/utils.js?v=20261219161959"></script>
-  <script defer src="assets/js/core/ui.js?v=20261219161959"></script>
-  <script defer src="assets/js/core/diagnostics.js?v=20261219161959"></script>
-  <script defer src="assets/js/core/router.js?v=20261219161959"></script>
+  <script defer src="assets/js/core/storage.js?v=20261220110317"></script>
+  <script defer src="assets/js/core/utils.js?v=20261220110317"></script>
+  <script defer src="assets/js/core/ui.js?v=20261220110317"></script>
+  <script defer src="assets/js/core/diagnostics.js?v=20261220110317"></script>
+  <script defer src="assets/js/core/router.js?v=20261220110317"></script>
 
   <!-- Adaptive engine modules -->
-  <script defer src="assets/js/engine/concepts.js?v=20261219161959"></script>
-  <script defer src="assets/js/engine/irt.js?v=20261219161959"></script>
-  <script defer src="assets/js/engine/scheduler.js?v=20261219161959"></script>
+  <script defer src="assets/js/engine/concepts.js?v=20261220110317"></script>
+  <script defer src="assets/js/engine/irt.js?v=20261220110317"></script>
+  <script defer src="assets/js/engine/scheduler.js?v=20261220110317"></script>
 
   <!-- Views & entry point -->
-  <script defer src="assets/js/views/home.js?v=20261219161959"></script>
-  <script defer src="assets/js/views/practice.js?v=20261219161959"></script>
-  <script defer src="assets/js/views/exam.js?v=20261219161959"></script>
-  <script defer src="assets/js/views/browse.js?v=20261219161959"></script>
-  <script defer src="assets/js/views/stats.js?v=20261219161959"></script>
-  <script defer src="assets/js/app.js?v=20261219161959"></script>
+  <script defer src="assets/js/views/home.js?v=20261220110317"></script>
+  <script defer src="assets/js/views/practice.js?v=20261220110317"></script>
+  <script defer src="assets/js/views/exam.js?v=20261220110317"></script>
+  <script defer src="assets/js/views/browse.js?v=20261220110317"></script>
+  <script defer src="assets/js/views/stats.js?v=20261220110317"></script>
+  <script defer src="assets/js/app.js?v=20261220110317"></script>
 </body>
 </html>

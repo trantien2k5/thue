@@ -1,22 +1,34 @@
 :root {
   color-scheme: light;
-  --bg: #f1f5fd;
-  --bg-glow-1: rgba(79, 70, 229, 0.10);
-  --bg-glow-2: rgba(14, 165, 233, 0.10);
-  --surface: #ffffff;
-  --surface-2: #f5f7fc;
-  --nav-bg: rgba(255, 255, 255, 0.90);
-  --text: #0f172a;
-  --muted: #52607a;
-  --border: #dde4f2;
-  --primary: #4f46e5;
-  --primary-2: #2563eb;
-  --primary-soft: rgba(79, 70, 229, 0.10);
-  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
-  --gradient-progress: linear-gradient(90deg, #4f46e5 0%, #06b6d4 55%, #10b981 100%);
-  --primary-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.36);
-  --focus-ring: rgba(79, 70, 229, 0.32);
 
+  /* iOS / Material You System Grouped Light Palette */
+  --bg: #f2f2f7;
+  --bg-desktop: #e9ecf4;
+  --bg-glow-1: rgba(59, 130, 246, 0.11);
+  --bg-glow-2: rgba(99, 102, 241, 0.09);
+  --surface: #ffffff;
+  --surface-2: #f2f3f8;
+  --surface-3: #e8eaf2;
+  --nav-bg: rgba(242, 242, 247, 0.82);
+  --nav-border: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --radio-border: rgba(15, 23, 42, 0.22);
+  --divider: rgba(15, 23, 42, 0.075);
+
+  /* Brand Accent (iOS Royal Indigo-Blue) */
+  --primary: #4f46e5;
+  --primary-2: #0a84ff;
+  --primary-soft: rgba(79, 70, 229, 0.10);
+  --primary-border: rgba(79, 70, 229, 0.22);
+  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #2563eb 52%, #0ea5e9 100%);
+  --gradient-progress: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 55%, #10b981 100%);
+  --primary-shadow: 0 8px 22px -6px rgba(79, 70, 229, 0.42), 0 2px 6px -1px rgba(37, 99, 235, 0.18);
+  --focus-ring: rgba(79, 70, 229, 0.28);
+
+  /* Semantic Status Colors */
   --success: #059669;
   --success-bg: #ecfdf5;
   --success-border: #6ee7b7;
@@ -24,68 +36,107 @@
   --danger-bg: #fff1f2;
   --danger-border: #fda4af;
   --warn: #d97706;
-  --warn-bg: #fef3c7;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
 
-  --stat-1-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.10), rgba(37, 99, 235, 0.04));
-  --stat-2-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.04));
-  --stat-3-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(6, 182, 212, 0.04));
-  --stat-4-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(217, 119, 6, 0.04));
+  /* Squircle App Icon Gradients */
+  --ic-smart-bg: linear-gradient(145deg, #6366f1 0%, #3b82f6 100%);
+  --ic-ladder-bg: linear-gradient(145deg, #14b8a6 0%, #059669 100%);
+  --ic-weak-bg: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+  --ic-exam-bg: linear-gradient(145deg, #fbbf24 0%, #ea580c 100%);
 
+  /* Tonal Stat Surfaces */
+  --stat-2-bg: rgba(16, 185, 129, 0.09);
+  --stat-3-bg: rgba(14, 165, 233, 0.09);
+  --stat-4-bg: rgba(245, 158, 11, 0.10);
+
+  /* Difficulty Levels */
   --lvl1: #0d9488;
-  --lvl1-bg: #ccfbf1;
+  --lvl1-bg: rgba(13, 148, 136, 0.11);
   --lvl2: #4f46e5;
-  --lvl2-bg: #e0e7ff;
+  --lvl2-bg: rgba(79, 70, 229, 0.10);
   --lvl3: #9333ea;
-  --lvl3-bg: #f3e8ff;
+  --lvl3-bg: rgba(147, 51, 234, 0.10);
   --lvl4: #e11d48;
-  --lvl4-bg: #ffe4e6;
+  --lvl4-bg: rgba(225, 29, 72, 0.10);
 
-  --shadow: 0 2px 10px -2px rgba(30, 41, 82, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --radius: 16px;
-  --radius-sm: 11px;
+  /* Elevation & Shape */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px -8px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 18px 48px -12px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.10);
+  --ring-track: rgba(15, 23, 42, 0.075);
+  --toast-bg: rgba(15, 23, 42, 0.92);
+  --toast-fg: #f8fafc;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-xs: 10px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #080d1a;
-  --bg-glow-1: rgba(99, 102, 241, 0.16);
+
+  /* iOS OLED Dark Palette */
+  --bg: #070a12;
+  --bg-desktop: #03050a;
+  --bg-glow-1: rgba(99, 102, 241, 0.18);
   --bg-glow-2: rgba(14, 165, 233, 0.13);
-  --surface: #11182c;
-  --surface-2: #17213a;
-  --nav-bg: rgba(17, 24, 44, 0.90);
-  --text: #eef2ff;
+  --surface: #121622;
+  --surface-2: #191f2e;
+  --surface-3: #22293c;
+  --nav-bg: rgba(7, 10, 18, 0.80);
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
   --muted: #94a3b8;
-  --border: rgba(148, 163, 184, 0.18);
-  --primary: #6366f1;
-  --primary-2: #3b82f6;
-  --primary-soft: rgba(99, 102, 241, 0.18);
-  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #3b82f6 55%, #06b6d4 100%);
-  --gradient-progress: linear-gradient(90deg, #6366f1 0%, #22d3ee 55%, #34d399 100%);
-  --primary-shadow: 0 8px 22px -4px rgba(99, 102, 241, 0.42);
-  --focus-ring: rgba(129, 140, 248, 0.42);
+  --border: rgba(255, 255, 255, 0.085);
+  --radio-border: rgba(255, 255, 255, 0.28);
+  --divider: rgba(255, 255, 255, 0.07);
 
+  /* Brand Accent */
+  --primary: #818cf8;
+  --primary-2: #38bdf8;
+  --primary-soft: rgba(129, 140, 248, 0.15);
+  --primary-border: rgba(129, 140, 248, 0.30);
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #3b82f6 52%, #06b6d4 100%);
+  --gradient-progress: linear-gradient(90deg, #818cf8 0%, #22d3ee 55%, #34d399 100%);
+  --primary-shadow: 0 10px 24px -6px rgba(99, 102, 241, 0.50), 0 2px 8px -2px rgba(6, 182, 212, 0.20);
+  --focus-ring: rgba(129, 140, 248, 0.38);
+
+  /* Semantic Status Colors */
   --success: #34d399;
-  --success-bg: rgba(16, 185, 129, 0.16);
-  --success-border: rgba(52, 211, 153, 0.45);
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.40);
   --danger: #fb7185;
-  --danger-bg: rgba(244, 63, 94, 0.16);
-  --danger-border: rgba(251, 113, 133, 0.45);
+  --danger-bg: rgba(244, 63, 94, 0.14);
+  --danger-border: rgba(251, 113, 133, 0.40);
   --warn: #fbbf24;
-  --warn-bg: rgba(245, 158, 11, 0.16);
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.36);
 
-  --stat-1-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.20), rgba(59, 130, 246, 0.06));
-  --stat-2-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(5, 150, 105, 0.06));
-  --stat-3-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.20), rgba(14, 165, 233, 0.06));
-  --stat-4-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(217, 119, 6, 0.06));
+  /* Squircle App Icon Gradients */
+  --ic-smart-bg: linear-gradient(145deg, #6366f1 0%, #2563eb 100%);
+  --ic-ladder-bg: linear-gradient(145deg, #14b8a6 0%, #059669 100%);
+  --ic-weak-bg: linear-gradient(145deg, #f43f5e 0%, #be123c 100%);
+  --ic-exam-bg: linear-gradient(145deg, #f59e0b 0%, #c2410c 100%);
 
+  /* Tonal Stat Surfaces */
+  --stat-2-bg: rgba(52, 211, 153, 0.12);
+  --stat-3-bg: rgba(56, 189, 248, 0.12);
+  --stat-4-bg: rgba(251, 191, 36, 0.12);
+
+  /* Difficulty Levels */
   --lvl1: #2dd4bf;
-  --lvl1-bg: rgba(45, 212, 191, 0.16);
-  --lvl2: #818cf8;
-  --lvl2-bg: rgba(129, 140, 248, 0.18);
-  --lvl3: #c084fc;
-  --lvl3-bg: rgba(192, 132, 252, 0.18);
-  --lvl4: #fb7185;
-  --lvl4-bg: rgba(251, 113, 133, 0.18);
+  --lvl1-bg: rgba(45, 212, 191, 0.14);
+  --lvl2: #a5b4fc;
+  --lvl2-bg: rgba(129, 140, 248, 0.16);
+  --lvl3: #d8b4fe;
+  --lvl3-bg: rgba(192, 132, 252, 0.16);
+  --lvl4: #fda4af;
+  --lvl4-bg: rgba(251, 113, 133, 0.16);
 
-  --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.36);
+  /* Elevation & Shape */
+  --shadow-card: 0 2px 10px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-float: 0 22px 54px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --ring-track: rgba(255, 255, 255, 0.10);
+  --toast-bg: rgba(248, 250, 252, 0.96);
+  --toast-fg: #0f172a;
 }

@@ -7,18 +7,21 @@
 html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: contain;
+  background-color: var(--bg);
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
   position: relative;
+  min-height: 100svh;
 }
 
 body::before {
@@ -28,8 +31,8 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background-image:
-    radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
-    radial-gradient(circle at 88% 88%, var(--bg-glow-2), transparent 44%);
+    radial-gradient(ellipse 68% 45% at 15% 0%, var(--bg-glow-1), transparent 65%),
+    radial-gradient(ellipse 60% 48% at 88% 100%, var(--bg-glow-2), transparent 65%);
 }
 
 button,
@@ -52,6 +55,13 @@ button {
 
 [hidden] {
   display: none !important;
+}
+
+@media (min-width: 681px) {
+  html,
+  body {
+    background-color: var(--bg-desktop);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

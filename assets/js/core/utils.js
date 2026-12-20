@@ -75,7 +75,9 @@
     const isDark = STATE.theme === "dark";
     document.documentElement.setAttribute("data-theme", STATE.theme);
     const meta = document.getElementById("metaThemeColor");
-    if (meta) meta.setAttribute("content", isDark ? "#11182c" : "#ffffff");
+    if (meta) meta.setAttribute("content", isDark ? "#070a12" : "#f2f2f7");
+    const sb = document.getElementById("metaStatusBarStyle");
+    if (sb) sb.setAttribute("content", isDark ? "black-translucent" : "default");
     const title = isDark ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối";
     document.querySelectorAll(".js-theme-toggle").forEach(btn => {
       btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;

@@ -59,6 +59,37 @@
     }
   }
 
+  function syncScrollHeader() {
+    const scrolled = Number(global.scrollY || 0) > 6;
+    document.querySelectorAll(".app-bar").forEach(bar => {
+      bar.classList.toggle("is-scrolled", scrolled);
+    });
+  }
+
+  function syncTabBar() {
+    const tabBar = document.getElementById("bottomTabBar");
+    let activeTab = null;
+    if (SESSION.view === "home") activeTab = "home";
+    else if (SESSION.view === "stats") activeTab = "stats";
+    else if (SESSION.view === "practice" && SESSION.mode === "browse") activeTab = "browse";
+
+    const show = activeTab !== null;
+    if (tabBar) {
+      tabBar.hidden = !show;
+      tabBar.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === activeTab;
+        btn.classList.toggle("active", isActive);
+        if (isActive) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+    }
+
+    Object.entries(SCREEN_IDS).forEach(([key, domId]) => {
+      const el = document.getElementById(domId);
+      if (el) el.classList.toggle("has-tab-bar", show && key === SESSION.view);
+    });
+  }
+
   function showScreen(screenName, direction) {
     SESSION.view = screenName;
     Object.entries(SCREEN_IDS).forEach(([key, domId]) => {
@@ -76,6 +107,8 @@
     if (typeof _onShowHandlers[screenName] === "function") {
       _onShowHandlers[screenName]();
     }
+    syncTabBar();
+    syncScrollHeader();
   }
 
   function pushScreen(screenName) {
@@ -127,6 +160,62 @@
     return true;
   }
 
+  async function switchTab(tabName) {
+    if (tabName === "home" && SESSION.view === "home") return;
+    if (tabName === "stats" && SESSION.view === "stats") return;
+    if (tabName === "browse" && SESSION.view === "practice" && SESSION.mode === "browse") return;
+
+    const allowed = await canLeaveCurrentScreen();
+    if (!allowed) return;
+
+    TAX_APP.Utils.haptic(5);
+    if (tabName === "home") {
+      SESSION.stack = ["home"];
+      showScreen("home", null);
+    } else if (tabName === "stats") {
+      SESSION.stack = ["home", "stats"];
+      showScreen("stats", null);
+    } else if (tabName === "browse") {
+      SESSION.mode = "browse";
+      SESSION.stack = ["home", "practice"];
+      showScreen("practice", null);
+      TAX_APP.BrowseView.renderBrowseView();
+    }
+  }
+
+  function bindEdgeSwipeBack() {
+    let startX = -1;
+    let startY = 0;
+    let tracking = false;
+
+    document.addEventListener("touchstart", e => {
+      if (SESSION.stack.length <= 1 || TAX_APP.UI.isConfirmOpen()) {
+        tracking = false;
+        return;
+      }
+      const t = e.touches && e.touches[0];
+      if (!t || t.clientX > 28) {
+        tracking = false;
+        return;
+      }
+      startX = t.clientX;
+      startY = t.clientY;
+      tracking = true;
+    }, { passive: true });
+
+    document.addEventListener("touchend", e => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - startX;
+      const dy = Math.abs(t.clientY - startY);
+      if (dx >= 68 && dy < 48) {
+        popScreen(false, false);
+      }
+    }, { passive: true });
+  }
+
   function bindRouter() {
     global.addEventListener("popstate", () => {
       if (_ignoreNextPop) {
@@ -137,6 +226,8 @@
         popScreen(true, false);
       }
     });
+    global.addEventListener("scroll", syncScrollHeader, { passive: true });
+    bindEdgeSwipeBack();
   }
 
   TAX_APP.Router = {
@@ -145,6 +236,9 @@
     showScreen,
     pushScreen,
     popScreen,
+    switchTab,
+    syncTabBar,
+    syncScrollHeader,
     bindRouter
   };
 })(window);

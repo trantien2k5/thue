@@ -39,10 +39,14 @@
 
     const pctEl = document.getElementById("stMasteryPct");
     if (pctEl) pctEl.textContent = `${avgMastery}%`;
+    const ringEl = document.getElementById("progRingFill");
+    if (ringEl) {
+      const circumference = 175.93;
+      const clamped = Math.max(0, Math.min(100, avgMastery));
+      ringEl.style.strokeDashoffset = `${(circumference * (1 - clamped / 100)).toFixed(2)}`;
+    }
     const adaptEl = document.getElementById("progAdaptive");
     if (adaptEl) adaptEl.textContent = "Tầng thích ứng: " + Engine.getAdaptiveTargetLevel(0).label;
-    const barEl = document.getElementById("progBar");
-    if (barEl) barEl.style.width = `${avgMastery}%`;
     const mEl = document.getElementById("stMastered");
     if (mEl) mEl.textContent = `${mastered}`;
     const tEl = document.getElementById("stTotal");
@@ -83,11 +87,15 @@
       ? Math.round(questions.reduce((s, q) => s + getRecord(q.id).mastery, 0) / questions.length)
       : 0;
 
+    const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>`;
     let html = `
       <button type="button" class="ch-row ${selectedCh === 0 ? "active" : ""}" data-ch="0" aria-pressed="${selectedCh === 0}">
-        <span class="ch-radio" aria-hidden="true"></span>
+        <span class="ch-radio" aria-hidden="true">${checkSvg}</span>
         <span class="ch-row-main">
-          <span class="ch-row-title">Tất cả (${chapters.length} chương)</span>
+          <span class="ch-row-head">
+            <span class="ch-row-code">ALL</span>
+            <span class="ch-row-title">Tất cả ${chapters.length} chương</span>
+          </span>
           <span class="ch-row-law">${questions.length} câu • Tổng hợp Cơ bản → Vận dụng cao</span>
         </span>
         <span class="ch-row-pct ${allAvg === 0 ? "is-zero" : ""}">
@@ -104,9 +112,12 @@
       const active = selectedCh === c.id;
       html += `
         <button type="button" class="ch-row ${active ? "active" : ""}" data-ch="${c.id}" aria-pressed="${active}">
-          <span class="ch-radio" aria-hidden="true"></span>
+          <span class="ch-radio" aria-hidden="true">${checkSvg}</span>
           <span class="ch-row-main">
-            <span class="ch-row-title">${escapeHtml(c.code)}: ${escapeHtml(c.title)}</span>
+            <span class="ch-row-head">
+              <span class="ch-row-code">C${c.id}</span>
+              <span class="ch-row-title">${escapeHtml(c.title)}</span>
+            </span>
             <span class="ch-row-law">${sub.length} câu • ${escapeHtml(c.law)}</span>
           </span>
           <span class="ch-row-pct ${avg === 0 ? "is-zero" : ""}">

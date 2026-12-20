@@ -11,7 +11,7 @@
     const body = document.getElementById("statsBody");
     if (!body) return;
     const questions = TAX_APP.QUESTIONS;
-    let rows = TAX_APP.CHAPTERS.map(c => {
+    const rows = TAX_APP.CHAPTERS.map(c => {
       const sub = questions.filter(q => q.chapter === c.id);
       const mastered = sub.filter(q => getRecord(q.id).mastery >= 70).length;
       const avg = sub.length
@@ -21,12 +21,16 @@
       return `
         <div class="ch-breakdown-row">
           <div class="ch-breakdown-top">
-            <div style="min-width:0;">
-              <strong>${escapeHtml(c.code)}: ${escapeHtml(c.title)}</strong>
-              <div style="font-size:0.75rem;color:var(--muted);">${escapeHtml(c.law)}</div>
+            <div class="stats-ch-main">
+              <div class="stats-ch-head">
+                <span class="ch-row-code">C${c.id}</span>
+                <span class="stats-ch-title">${escapeHtml(c.title)}</span>
+              </div>
+              <div class="stats-ch-law">${escapeHtml(c.law)}</div>
             </div>
-            <div style="text-align:right;white-space:nowrap;">
-              <b>${avg}%</b> <span style="color:var(--muted);font-size:0.78rem;">(${mastered}/${sub.length} • θ=${th})</span>
+            <div class="stats-ch-stat">
+              <b>${avg}%</b>
+              <div class="stats-ch-sub">${mastered}/${sub.length} • θ=${th}</div>
             </div>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${avg}%"></div></div>
@@ -38,31 +42,34 @@
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6);
     const weakHtml = weakTags.length
-      ? `<div style="margin-top:12px;font-size:0.83rem;background:var(--danger-bg);padding:10px 12px;border-radius:10px;">
-           <b style="color:var(--danger);">Cụm kiến thức cần chú ý:</b>
-           <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+      ? `<div class="stats-weak-box">
+           <b>Cụm kiến thức cần chú ý:</b>
+           <div class="stats-weak-tags">
              ${weakTags.map(([t]) => `<span class="badge b-ch">${escapeHtml(t)}</span>`).join("")}
            </div>
          </div>`
       : "";
 
     const readiness = Engine.getExamReadiness(0);
-    rows += `
-      <div style="margin-top:12px;font-size:0.84rem;background:var(--primary-soft);padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span><b>Độ sẵn sàng thi (theo trí nhớ thực):</b> <b style="color:var(--primary);">${readiness.readiness}%</b></span>
-        <span style="font-size:0.76rem;color:var(--muted);">SE(θ)=±${readiness.thetaSE.toFixed(2)} • Tốc độ=${readiness.speedFactor}×</span>
-      </div>
-      <div style="margin-top:10px;font-size:0.84rem;background:var(--surface-2);padding:10px 12px;border-radius:10px;">
-        <b>Độ thành thạo theo cấp độ (Toàn bộ):</b>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
-          <span>Mức 1 (Cơ bản): <b>${lm[1]}%</b></span>
-          <span>Mức 2 (Trung bình): <b>${lm[2]}%</b></span>
-          <span>Mức 3 (Nâng cao): <b>${lm[3]}%</b></span>
-          <span>Mức 4 (Khó): <b>${lm[4]}%</b></span>
+    const summaryHtml = `
+      <div class="stats-readiness">
+        <div>
+          <div class="stats-readiness-title">Độ sẵn sàng thi</div>
+          <div class="stats-readiness-sub">Tính theo trí nhớ thực còn lại</div>
         </div>
-      </div>${weakHtml}`;
+        <div class="stats-readiness-right">
+          <div class="stats-readiness-val">${readiness.readiness}%</div>
+          <div class="stats-readiness-meta">SE(θ)=±${readiness.thetaSE.toFixed(2)} • ${readiness.speedFactor}×</div>
+        </div>
+      </div>
+      <div class="stats-level-grid">
+        <div class="stats-level-tile"><span>Mức 1 · Cơ bản</span><b>${lm[1]}%</b></div>
+        <div class="stats-level-tile"><span>Mức 2 · TB</span><b>${lm[2]}%</b></div>
+        <div class="stats-level-tile"><span>Mức 3 · Nâng cao</span><b>${lm[3]}%</b></div>
+        <div class="stats-level-tile"><span>Mức 4 · Khó</span><b>${lm[4]}%</b></div>
+      </div>`;
 
-    body.innerHTML = rows;
+    body.innerHTML = `${summaryHtml}<div class="card stats-card">${rows}</div>${weakHtml}`;
     renderDiagBanner();
   }
 

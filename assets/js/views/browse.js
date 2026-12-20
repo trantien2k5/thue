@@ -54,28 +54,31 @@
         return `
           <details class="study-item">
             <summary>
-              <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">
+              <div class="study-meta-row">
                 <span class="badge b-ch">${escapeHtml(ch.code)}</span>
                 <span class="badge ${lm.cls}">${lm.name}</span>
-                <span style="font-size:0.77rem;color:var(--muted);">${escapeHtml(q.topic)}</span>
+                <span class="study-topic">${escapeHtml(q.topic)}</span>
               </div>
               <div>${i + 1}. ${escapeHtml(q.q)}</div>
             </summary>
             <div class="study-ans">
-              <div style="color:var(--success);font-weight:700;margin-bottom:4px;">Đáp án đúng: ${escapeHtml(q.options[q.answer])}</div>
-              <div style="color:var(--text);">${escapeHtml(q.explain)}</div>
+              <div class="study-ans-title">Đáp án đúng: ${escapeHtml(q.options[q.answer])}</div>
+              <div>${escapeHtml(q.explain)}</div>
             </div>
           </details>`;
       })
       .join("");
+
+    const clearBtn = document.querySelector(".search-clear-btn");
+    if (clearBtn) clearBtn.hidden = !SESSION.browseSearch;
 
     countEl.textContent = `Hiển thị ${list.length} câu hỏi (bấm từng câu để xem đáp án & giải thích)`;
     if (itemsHtml) {
       listEl.innerHTML = itemsHtml;
     } else {
       listEl.innerHTML = `
-        <div style="text-align:center;padding:24px 10px;color:var(--muted);">
-          <p style="margin:0 0 10px;">Không tìm thấy câu hỏi phù hợp với "${escapeHtml(SESSION.browseSearch)}".</p>
+        <div class="card empty-state-card">
+          <p class="empty-state-msg">Không tìm thấy câu hỏi phù hợp với "${escapeHtml(SESSION.browseSearch)}".</p>
           <button type="button" class="btn-secondary" id="btnClearBrowseSearch">Xóa từ khóa</button>
         </div>`;
       const clr = document.getElementById("btnClearBrowseSearch");
@@ -97,13 +100,30 @@
     const ws = document.getElementById("workspace");
     if (!ws) return;
     ws.innerHTML = `
-      <div class="card">
-        <input type="search" class="search-input" id="browseSearchInput" placeholder="Tìm nhanh có hoặc không dấu (VD: 5 trieu, 1 ty, khu phi thue quan...)" value="${escapeHtml(SESSION.browseSearch)}" autocomplete="off">
-        <div id="browseCount" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;"></div>
-        <div id="browseList"></div>
-      </div>`;
+      <div class="browse-search-sticky">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" class="search-input" id="browseSearchInput" placeholder="Tìm nhanh có hoặc không dấu (VD: 5 trieu, 1 ty...)" value="${escapeHtml(SESSION.browseSearch)}" autocomplete="off">
+          <button type="button" class="search-clear-btn" aria-label="Xóa từ khóa tìm kiếm" ${SESSION.browseSearch ? "" : "hidden"}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="browse-count" id="browseCount"></div>
+      </div>
+      <div id="browseList"></div>`;
 
     const inp = document.getElementById("browseSearchInput");
+    const clearBtn = typeof ws.querySelector === "function" ? ws.querySelector(".search-clear-btn") : null;
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        SESSION.browseSearch = "";
+        if (inp) {
+          inp.value = "";
+          inp.focus();
+        }
+        updateBrowseResults();
+      });
+    }
     let composing = false;
     const scheduleUpdate = () => {
       if (_browseDebounceId) clearTimeout(_browseDebounceId);

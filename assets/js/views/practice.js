@@ -18,13 +18,15 @@
 
   function syncExplainNavBtn() {
     const btn = document.getElementById("btnToggleExplain");
-    if (!btn) return;
+    const footer = document.getElementById("practiceFooter");
     const card = SESSION.currentCard;
     const canShow =
       SESSION.view === "practice" &&
       SESSION.mode !== "exam" &&
       SESSION.mode !== "browse" &&
       Boolean(card && card.answered);
+    if (footer) footer.hidden = !canShow;
+    if (!btn) return;
     btn.hidden = !canShow;
     if (canShow) {
       const open = Boolean(card.showExplain);
@@ -34,19 +36,46 @@
     }
   }
 
+  function buildExplainHtml(card) {
+    if (!card || !card.answered || !card.showExplain) return "";
+    const keys = ["A", "B", "C", "D"];
+    const isRight = card.chosenIdx === card.correctIdx;
+    return `
+      <div class="quiz-explain-zone ${isRight ? "is-right" : "is-wrong"}" aria-live="polite">
+        <div class="explain-head">
+          <span>${isRight ? "Chính xác!" : `Sai — Đáp án đúng: ${keys[card.correctIdx]}`}</span>
+          <span class="explain-pill">Thuộc ${getRecord(card.q.id).mastery}%</span>
+        </div>
+        <div class="explain-body">${escapeHtml(card.q.explain)}</div>
+      </div>`;
+  }
+
   function toggleExplain() {
     const card = SESSION.currentCard;
     if (!card || !card.answered) return;
     card.showExplain = !card.showExplain;
     haptic(6);
     syncExplainNavBtn();
-    renderPracticeCard();
-    if (card.showExplain) {
-      const expEl = document.querySelector(".quiz-explain-zone");
-      if (expEl && typeof expEl.scrollIntoView === "function") {
-        expEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    const ws = document.getElementById("workspace");
+    const hasLiveCard = ws && typeof ws.querySelector === "function" && Boolean(ws.querySelector(".quiz-main-card"));
+    if (hasLiveCard) {
+      const existing = ws.querySelector(".quiz-explain-zone");
+      if (card.showExplain) {
+        if (!existing && typeof ws.insertAdjacentHTML === "function") {
+          ws.insertAdjacentHTML("beforeend", buildExplainHtml(card));
+        }
+        const expEl = ws.querySelector(".quiz-explain-zone");
+        if (expEl && typeof expEl.scrollIntoView === "function") {
+          expEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      } else if (existing && typeof existing.remove === "function") {
+        existing.remove();
       }
+      return;
     }
+
+    renderPracticeCard(false);
   }
 
   function loadNextCard() {
@@ -76,7 +105,7 @@
       chosenIdx: -1,
       startTime: Date.now()
     };
-    renderPracticeCard();
+    renderPracticeCard(true);
   }
 
   function chooseOption(idx) {
@@ -90,10 +119,23 @@
     Engine.recordAnswer(card.q, isRight, elapsed, SESSION.requeueQueue, SESSION);
     TAX_APP.HomeView.renderHomeStats();
     renderPracticeStatus();
-    renderPracticeCard();
+    syncExplainNavBtn();
+
+    const ws = document.getElementById("workspace");
+    const optBtns = ws && typeof ws.querySelectorAll === "function" ? ws.querySelectorAll(".opt-btn") : [];
+    if (optBtns && optBtns.length === card.shuffledOpts.length) {
+      optBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === card.correctIdx) btn.classList.add("correct");
+        else if (i === idx) btn.classList.add("wrong");
+      });
+      return;
+    }
+
+    renderPracticeCard(false);
   }
 
-  function renderPracticeCard() {
+  function renderPracticeCard(isNew) {
     const ws = document.getElementById("workspace");
     if (!ws) return;
     const card = SESSION.currentCard;
@@ -105,8 +147,8 @@
           ? "Tuyệt vời! Bạn không còn câu sai hoặc câu dưới ngưỡng thành thạo 70% trong phạm vi này."
           : "Không có câu hỏi phù hợp với bộ lọc hiện tại.";
       ws.innerHTML = `
-        <div class="card" style="text-align:center;padding:34px 20px;">
-          <p style="font-size:1rem;font-weight:650;margin:0 0 14px;">${escapeHtml(msg)}</p>
+        <div class="card empty-state-card">
+          <p class="empty-state-msg">${escapeHtml(msg)}</p>
           <button type="button" class="btn-primary" id="btnBackSmart">Chuyển sang Ôn thông minh</button>
         </div>`;
       const backBtn = document.getElementById("btnBackSmart");
@@ -121,7 +163,7 @@
       return;
     }
 
-    const { q, shuffledOpts, correctIdx, answered, chosenIdx, showExplain } = card;
+    const { q, shuffledOpts, correctIdx, answered, chosenIdx } = card;
     const ch = getChapterById(q.chapter);
     const lm = LEVEL_META[q.level];
     const keys = ["A", "B", "C", "D"];
@@ -141,28 +183,10 @@
       })
       .join("");
 
-    let explainHtml = "";
-    if (answered && showExplain) {
-      const isRight = chosenIdx === correctIdx;
-      explainHtml = `
-        <div class="quiz-explain-zone ${isRight ? "is-right" : "is-wrong"}" aria-live="polite">
-          <div class="explain-head">
-            <span>${isRight ? "Chính xác!" : `Sai — Đáp án đúng: ${keys[correctIdx]}`}</span>
-            <span style="font-size:0.75rem;opacity:0.85;">Thuộc ${getRecord(q.id).mastery}%</span>
-          </div>
-          <div class="explain-body">${escapeHtml(q.explain)}</div>
-        </div>`;
-    }
-
-    const actionHtml = answered
-      ? `<div class="quiz-action-bar">
-           <span class="hint-keys">Enter / Space: tiếp • E: giải thích</span>
-           <button type="button" class="btn-primary" id="btnNext">Câu tiếp theo →</button>
-         </div>`
-      : "";
+    const explainHtml = buildExplainHtml(card);
 
     ws.innerHTML = `
-      <div class="card quiz-main-card">
+      <div class="quiz-main-card${isNew ? " is-entering" : ""}">
         <div class="q-meta">
           <div class="badges">
             <span class="badge b-ch">${escapeHtml(ch.code)}</span>
@@ -171,15 +195,12 @@
         </div>
         <p class="q-text">${escapeHtml(q.q)}</p>
         <div class="options">${optsHtml}</div>
-        ${actionHtml}
       </div>
       ${explainHtml}`;
 
     ws.querySelectorAll(".opt-btn").forEach(btn => {
       btn.addEventListener("click", () => chooseOption(Number(btn.dataset.idx)));
     });
-    const btnNext = document.getElementById("btnNext");
-    if (btnNext) btnNext.onclick = () => loadNextCard();
   }
 
   TAX_APP.PracticeView = {

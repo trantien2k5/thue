@@ -3,7 +3,7 @@
 
   const TAX_APP = global.TAX_APP;
   const { syncThemeUI, toggleTheme, haptic } = TAX_APP.Utils;
-  const { SESSION, onShow, showScreen, pushScreen, popScreen, bindRouter } = TAX_APP.Router;
+  const { SESSION, onShow, showScreen, pushScreen, popScreen, switchTab, bindRouter } = TAX_APP.Router;
   const UI = TAX_APP.UI;
   const Diagnostics = TAX_APP.Diagnostics;
 
@@ -36,17 +36,15 @@
         const item = ex.items[ex.idx];
         if (!item) return;
         if (["1", "2", "3", "4"].includes(e.key)) {
-          item.chosenIdx = Number(e.key) - 1;
-          haptic(6);
-          TAX_APP.ExamView.renderExamView();
+          TAX_APP.ExamView.selectExamOption(Number(e.key) - 1);
         } else if (e.key === "ArrowLeft" && ex.idx > 0) {
           TAX_APP.ExamView.flushExamItemTime();
           ex.idx--;
-          TAX_APP.ExamView.renderExamView();
+          TAX_APP.ExamView.renderExamView("prev");
         } else if (e.key === "ArrowRight" && ex.idx < ex.items.length - 1) {
           TAX_APP.ExamView.flushExamItemTime();
           ex.idx++;
-          TAX_APP.ExamView.renderExamView();
+          TAX_APP.ExamView.renderExamView("next");
         }
         return;
       }
@@ -87,6 +85,13 @@
     document.querySelectorAll("[data-nav-back]").forEach(btn => {
       btn.addEventListener("click", () => popScreen(false, false));
     });
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    const btnNext = document.getElementById("btnNext");
+    if (btnNext) btnNext.addEventListener("click", () => TAX_APP.PracticeView.loadNextCard());
 
     document.querySelectorAll(".lvl-chip").forEach(chip => {
       chip.addEventListener("click", () => {
@@ -133,7 +138,7 @@
     syncThemeUI();
     const totalEl = document.getElementById("subtitleTotal");
     if (totalEl) {
-      totalEl.textContent = `${TAX_APP.QUESTIONS.length} câu • ${TAX_APP.CHAPTERS.length} chương • Chuẩn luật mới nhất`;
+      totalEl.textContent = `${TAX_APP.QUESTIONS.length} câu • ${TAX_APP.CHAPTERS.length} chương`;
     }
 
     registerRoutes();

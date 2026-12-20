@@ -2,11 +2,13 @@
   :root,
   [data-theme="dark"] {
     --bg: #ffffff;
+    --bg-desktop: #ffffff;
     --surface: #ffffff;
     --surface-2: #f8fafc;
     --text: #000000;
     --muted: #334155;
     --border: #cbd5e1;
+    --divider: #e2e8f0;
   }
 
   body {
@@ -17,7 +19,10 @@
 
   .app {
     max-width: 100%;
-    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .top-actions,
@@ -26,11 +31,13 @@
   .browse-ch-strip,
   .home-menu-group,
   .scope-footer,
+  .practice-footer,
+  .tab-bar,
   .stats-backup-card,
   .card-footer,
-  .quiz-action-bar,
   .q-dots,
-  .search-input,
+  .browse-search-sticky,
+  .search-wrap,
   .confirm-backdrop,
   .app-toast,
   .btn-primary,
