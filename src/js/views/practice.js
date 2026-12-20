@@ -72,27 +72,6 @@
     }
   }
 
-  function buildFeedbackHtml(card) {
-    if (!card || !card.answered || !card.feedback) return "";
-    const fb = card.feedback;
-    const isRight = card.chosenIdx === card.correctIdx;
-    let cls = "is-wrong";
-    let text = "";
-    if (isRight) {
-      cls = "is-right";
-      const delta = fb.masteryDelta > 0 ? ` +${fb.masteryDelta}% ·` : "";
-      const tag = fb.isGuess ? "Hên xui?" : fb.isSlow ? "Chậm chút" : "Chắc tay";
-      text = `✓ ${tag} ·${delta} gặp lại sau ${fb.gapTurns} lượt`;
-    } else if (fb.isSlip) {
-      cls = "is-slip";
-      text = `⚠ Có vẻ bấm vội · hỏi lại sau ${fb.gapTurns} lượt`;
-    } else {
-      const leech = fb.lapses >= 2 ? `Hay quên (${fb.lapses}×)` : "Đã lưu củng cố";
-      text = `✕ ${leech} · hỏi lại sau ${fb.gapTurns} lượt`;
-    }
-    return `<div class="smart-feedback-chip ${cls}" role="status">${escapeHtml(text)}</div>`;
-  }
-
   function buildExplainHtml(card) {
     if (!card || !card.answered || !card.showExplain) return "";
     const keys = ["A", "B", "C", "D"];
@@ -210,10 +189,6 @@
         if (i === card.correctIdx) btn.classList.add("correct");
         else if (i === idx) btn.classList.add("wrong");
       });
-      const qCard = typeof ws.querySelector === "function" ? ws.querySelector(".quiz-main-card") : null;
-      if (qCard && typeof qCard.insertAdjacentHTML === "function") {
-        qCard.insertAdjacentHTML("beforeend", buildFeedbackHtml(card));
-      }
       if (card.showExplain && typeof ws.insertAdjacentHTML === "function") {
         ws.insertAdjacentHTML("beforeend", buildExplainHtml(card));
       }
@@ -272,7 +247,6 @@
       .join("");
 
     const explainHtml = buildExplainHtml(card);
-    const feedbackHtml = buildFeedbackHtml(card);
 
     ws.innerHTML = `
       <div class="quiz-main-card${isNew ? " is-entering" : ""}">
@@ -284,7 +258,6 @@
         </div>
         <p class="q-text">${escapeHtml(q.q)}</p>
         <div class="options">${optsHtml}</div>
-        ${feedbackHtml}
       </div>
       ${explainHtml}`;
 
