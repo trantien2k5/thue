@@ -3,41 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Ứng dụng ôn luyện trắc nghiệm Thuế Việt Nam 2025–2026 theo thuật toán thích ứng Elo và lặp lại ngắt quãng.">
+  <meta name="description" content="Ứng dụng ôn luyện trắc nghiệm Thuế Việt Nam 2025–2026 theo thuật toán thích ứng 3PL IRT và lặp lại ngắt quãng FSRS-lite.">
   <meta name="theme-color" content="#f2f2f7" id="metaThemeColor">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Ôn Thuế">
   <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBarStyle">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=20261220110317">
+  <link rel="apple-touch-icon" href="src/icons/icon-180.png?v=20261220133110">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>Ôn Luyện Thuế Việt Nam 2025–2026</title>
   <script>
-    (function () {
+    (() => {
       try {
-        var raw = localStorage.getItem("tax_vn_2026_smart_v1");
+        const raw = localStorage.getItem("tax_vn_2026_smart_v1");
         if (raw) {
-          var theme = JSON.parse(raw).theme;
+          const theme = JSON.parse(raw).theme;
           if (theme === "dark" || theme === "light") {
             document.documentElement.setAttribute("data-theme", theme);
-            var meta = document.getElementById("metaThemeColor");
+            const meta = document.getElementById("metaThemeColor");
             if (meta) meta.setAttribute("content", theme === "dark" ? "#070a12" : "#f2f2f7");
-            var sb = document.getElementById("metaStatusBarStyle");
+            const sb = document.getElementById("metaStatusBarStyle");
             if (sb) sb.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
           }
         }
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=20261220110317">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261220110317">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261220110317">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261220110317">
-  <link rel="stylesheet" href="assets/css/print.css?v=20261220110317" media="print">
+  <link rel="stylesheet" href="src/css/tokens.css?v=20261220133110">
+  <link rel="stylesheet" href="src/css/base.css?v=20261220133110">
+  <link rel="stylesheet" href="src/css/components.css?v=20261220133110">
+  <link rel="stylesheet" href="src/css/layout.css?v=20261220133110">
+  <link rel="stylesheet" href="src/css/print.css?v=20261220133110" media="print">
 </head>
 <body>
   <div class="app">
@@ -101,6 +97,23 @@
                 <span class="hs-lbl">Cần ôn</span>
               </div>
             </div>
+
+            <div class="daily-strip">
+              <span class="daily-chip" id="stStreak">🔥 0 ngày</span>
+              <span class="daily-mini-track" aria-hidden="true"><span class="daily-mini-fill" id="stDailyFill" style="width:0%"></span></span>
+              <span class="daily-chip" id="stDaily">0/20 hôm nay</span>
+            </div>
+          </button>
+
+          <button type="button" class="suggest-card" id="btnSmartSuggest" aria-label="Ôn nhanh chương gợi ý">
+            <span class="suggest-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+            </span>
+            <span class="suggest-text">
+              <span class="suggest-title" id="suggestTitle">Gợi ý hôm nay</span>
+              <span class="suggest-sub" id="suggestSub">Vào ôn ngay</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
           <!-- Danh sách menu nhóm kiểu iOS Settings (squircle icons + inset dividers) -->
@@ -120,7 +133,7 @@
                 </span>
                 <span class="menu-text">
                   <span class="menu-title">Ôn thông minh</span>
-                  <span class="menu-sub">Thích ứng Elo θ &amp; kéo câu cùng bẫy luật</span>
+                  <span class="menu-sub">Thích ứng 3PL IRT &amp; kéo câu cùng bẫy luật</span>
                 </span>
                 <span class="menu-badge" id="badgeSmartDue" hidden>0</span>
                 <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -222,8 +235,28 @@
           <div id="statsBody" class="stats-section-stack"></div>
 
           <div class="stats-info-banner">
-            <b>AI Cày Liên Tục (Turn-based + Elo θ + Concept Graph):</b>
+            <b>AI Cày Liên Tục (3PL IRT + FSRS-lite + Concept Graph):</b>
             Câu sai quay lại sau 3 lượt (5 lượt nếu lặp lại) và tự kéo câu cùng bẫy luật lên kiểm chứng; câu đúng giãn cách theo số lượt cày (36 → 72 → 144 → 220 lượt) và tự tăng <b>θ</b> để mở câu Nâng cao &amp; Khó.
+          </div>
+
+          <div class="card stats-backup-card">
+            <div class="sec-label card-sec-label">Cài đặt học tập</div>
+            <div class="prefs-list">
+              <div class="pref-row">
+                <div class="pref-text">
+                  <span class="pref-title">Tự mở giải thích khi sai</span>
+                  <span class="pref-sub">Xem ngay lý do khi trả lời chưa đúng</span>
+                </div>
+                <button type="button" class="ios-switch" id="toggleAutoExplainWrong" role="switch" aria-checked="false" aria-label="Tự mở giải thích khi trả lời sai"></button>
+              </div>
+              <div class="pref-row">
+                <div class="pref-text">
+                  <span class="pref-title">Âm thanh phản hồi nhẹ</span>
+                  <span class="pref-sub">Hữu ích trên iPhone (không hỗ trợ rung)</span>
+                </div>
+                <button type="button" class="ios-switch" id="toggleSound" role="switch" aria-checked="true" aria-label="Bật hoặc tắt âm thanh phản hồi"></button>
+              </div>
+            </div>
           </div>
 
           <div class="card stats-backup-card">
@@ -258,6 +291,9 @@
           </div>
           <div class="practice-status" id="practiceStatus"></div>
           <div class="nav-slot nav-right">
+            <button type="button" class="nav-icon-btn" id="btnToggleBookmark" title="Gắn sao câu này" aria-label="Gắn sao câu hỏi" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
             <button type="button" class="nav-icon-btn" id="btnToggleExplain" title="Hiện / Ẩn giải thích" aria-label="Hiện hoặc ẩn giải thích" aria-pressed="false" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
             </button>
@@ -319,32 +355,32 @@
   <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
 
   <!-- Dữ liệu tách theo từng chương (tương thích cả mở file:// trực tiếp lẫn web server) -->
-  <script defer src="data/chapters.js?v=20261220110317"></script>
-  <script defer src="data/ch1.js?v=20261220110317"></script>
-  <script defer src="data/ch2.js?v=20261220110317"></script>
-  <script defer src="data/ch3.js?v=20261220110317"></script>
-  <script defer src="data/ch4.js?v=20261220110317"></script>
-  <script defer src="data/ch5.js?v=20261220110317"></script>
-  <script defer src="data/ch6.js?v=20261220110317"></script>
+  <script defer src="src/data/chapters.js?v=20261220133110"></script>
+  <script defer src="src/data/ch1.js?v=20261220133110"></script>
+  <script defer src="src/data/ch2.js?v=20261220133110"></script>
+  <script defer src="src/data/ch3.js?v=20261220133110"></script>
+  <script defer src="src/data/ch4.js?v=20261220133110"></script>
+  <script defer src="src/data/ch5.js?v=20261220133110"></script>
+  <script defer src="src/data/ch6.js?v=20261220133110"></script>
 
   <!-- Core modules -->
-  <script defer src="assets/js/core/storage.js?v=20261220110317"></script>
-  <script defer src="assets/js/core/utils.js?v=20261220110317"></script>
-  <script defer src="assets/js/core/ui.js?v=20261220110317"></script>
-  <script defer src="assets/js/core/diagnostics.js?v=20261220110317"></script>
-  <script defer src="assets/js/core/router.js?v=20261220110317"></script>
+  <script defer src="src/js/core/storage.js?v=20261220133110"></script>
+  <script defer src="src/js/core/utils.js?v=20261220133110"></script>
+  <script defer src="src/js/core/ui.js?v=20261220133110"></script>
+  <script defer src="src/js/core/diagnostics.js?v=20261220133110"></script>
+  <script defer src="src/js/core/router.js?v=20261220133110"></script>
 
   <!-- Adaptive engine modules -->
-  <script defer src="assets/js/engine/concepts.js?v=20261220110317"></script>
-  <script defer src="assets/js/engine/irt.js?v=20261220110317"></script>
-  <script defer src="assets/js/engine/scheduler.js?v=20261220110317"></script>
+  <script defer src="src/js/engine/concepts.js?v=20261220133110"></script>
+  <script defer src="src/js/engine/irt.js?v=20261220133110"></script>
+  <script defer src="src/js/engine/scheduler.js?v=20261220133110"></script>
 
   <!-- Views & entry point -->
-  <script defer src="assets/js/views/home.js?v=20261220110317"></script>
-  <script defer src="assets/js/views/practice.js?v=20261220110317"></script>
-  <script defer src="assets/js/views/exam.js?v=20261220110317"></script>
-  <script defer src="assets/js/views/browse.js?v=20261220110317"></script>
-  <script defer src="assets/js/views/stats.js?v=20261220110317"></script>
-  <script defer src="assets/js/app.js?v=20261220110317"></script>
+  <script defer src="src/js/views/home.js?v=20261220133110"></script>
+  <script defer src="src/js/views/practice.js?v=20261220133110"></script>
+  <script defer src="src/js/views/exam.js?v=20261220133110"></script>
+  <script defer src="src/js/views/browse.js?v=20261220133110"></script>
+  <script defer src="src/js/views/stats.js?v=20261220133110"></script>
+  <script defer src="src/js/app.js?v=20261220133110"></script>
 </body>
 </html>
