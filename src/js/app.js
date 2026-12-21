@@ -151,28 +151,36 @@
 
   function init() {
     Diagnostics.installGlobalHandlers();
-    const probe = TAX_APP.Storage.probeStorage();
-    if (!probe.ok) {
-      Diagnostics.logEvent("storage", probe.error || "Storage probe failed", "");
-      UI.toast(`Cảnh báo: không lưu được tiến độ (${probe.error}).`, "error");
-    } else if (probe.mode === "indexedDB") {
-      Diagnostics.logEvent("storage", `localStorage đầy/chặn → tự chuyển sang IndexedDB (${probe.error || "quota"})`, "");
-    }
     const check = Diagnostics.runIntegrityCheck();
     if (check.healed.length > 0) {
       UI.toast(`Đã tự sửa ${check.healed.length} mục dữ liệu hỏng.`);
     }
 
-    // Hydrate from IndexedDB asynchronously (recovers progress when localStorage quota is full on shared GitHub Pages!)
-    if (typeof TAX_APP.Storage.hydrateFromIDB === "function") {
-      TAX_APP.Storage.hydrateFromIDB().then(res => {
-        if (res && res.hydrated) {
+    syncThemeUI();
+    const totalEl = document.getElementById("subtitleTotal");
+    if (totalEl) {
+      totalEl.textContent = `${TAX_APP.QUESTIONS.length} câu • ${TAX_APP.CHAPTERS.length} chương`;
+    }
+
+    registerRoutes();
+    bindEvents();
+    SESSION.stack = ["home"];
+    showScreen("home", null);
+
+    // Load persisted state from IndexedDB (migrates any legacy localStorage once, then uses IndexedDB only)
+    if (typeof TAX_APP.Storage.loadFromIDB === "function") {
+      TAX_APP.Storage.loadFromIDB().then(res => {
+        if (res && res.loaded) {
+          const healAfter = Diagnostics.runIntegrityCheck();
+          if (healAfter.healed.length > 0) {
+            UI.toast(`Đã tự sửa ${healAfter.healed.length} mục dữ liệu hỏng.`);
+          }
           syncThemeUI();
           TAX_APP.HomeView.renderHomeStats();
           if (SESSION.view === "stats") TAX_APP.StatsView.renderStatsScreen();
           else if (SESSION.view === "settings") TAX_APP.StatsView.renderSettingsScreen();
-        } else if (probe.mode === "indexedDB" && !res.idbOk) {
-          UI.toast("Trình duyệt đang đầy bộ nhớ lưu trữ — tiến độ có thể không giữ được.", "error");
+        } else if (res && !res.idbOk) {
+          UI.toast("Trình duyệt không hỗ trợ hoặc đang chặn IndexedDB — tiến độ sẽ không lưu được.", "error");
         }
       });
     }
@@ -187,17 +195,6 @@
         TAX_APP.Storage.saveState();
       }
     });
-
-    syncThemeUI();
-    const totalEl = document.getElementById("subtitleTotal");
-    if (totalEl) {
-      totalEl.textContent = `${TAX_APP.QUESTIONS.length} câu • ${TAX_APP.CHAPTERS.length} chương`;
-    }
-
-    registerRoutes();
-    bindEvents();
-    SESSION.stack = ["home"];
-    showScreen("home", null);
   }
 
   TAX_APP.App = {

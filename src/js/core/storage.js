@@ -2,15 +2,14 @@
   "use strict";
 
   const TAX_APP = (global.TAX_APP = global.TAX_APP || { CHAPTERS: [], QUESTIONS: [] });
-  const STORAGE_KEY = "tax_vn_2026_smart_v1";
-  const BACKUP_CORRUPT_KEY = "tax_vn_2026_smart_v1_corrupt";
+  const LEGACY_LOCAL_KEY = "tax_vn_2026_smart_v1";
   const IDB_NAME = "tax_vn_2026_idb_v1";
   const IDB_STORE = "kv";
-  let _lastLoadError = null;
-  let _lastSaveError = null;
-  let _localQuotaFull = false;
+  const IDB_STATE_KEY = "state";
+
   let _idbAvailable = null;
   let _idbPromise = null;
+  let _lastError = null;
   let _saveWarnShown = false;
 
   function createDefaultState() {
@@ -81,71 +80,6 @@
     return out;
   }
 
-  function openIDB() {
-    if (_idbPromise) return _idbPromise;
-    if (!global.indexedDB || typeof global.indexedDB.open !== "function") {
-      _idbAvailable = false;
-      _idbPromise = Promise.resolve(null);
-      return _idbPromise;
-    }
-    _idbPromise = new Promise(resolve => {
-      try {
-        const req = global.indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
-          }
-        };
-        req.onsuccess = () => {
-          _idbAvailable = true;
-          resolve(req.result);
-        };
-        req.onerror = () => {
-          _idbAvailable = false;
-          resolve(null);
-        };
-      } catch (err) {
-        _idbAvailable = false;
-        resolve(null);
-      }
-    });
-    return _idbPromise;
-  }
-
-  function idbSetState(snapshot) {
-    return openIDB().then(db => {
-      if (!db) return false;
-      return new Promise(resolve => {
-        try {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put(snapshot, STORAGE_KEY);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
-          tx.onabort = () => resolve(false);
-        } catch (err) {
-          resolve(false);
-        }
-      });
-    });
-  }
-
-  function idbGetState() {
-    return openIDB().then(db => {
-      if (!db) return null;
-      return new Promise(resolve => {
-        try {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        } catch (err) {
-          resolve(null);
-        }
-      });
-    });
-  }
-
   function normalizeStateObject(parsed) {
     return {
       theme: parsed.theme === "dark" ? "dark" : "light",
@@ -171,6 +105,8 @@
     };
   }
 
+  const STATE = createDefaultState();
+
   function applyStateInPlace(next) {
     STATE.theme = next.theme;
     STATE.records = next.records;
@@ -188,163 +124,151 @@
     STATE.prefs = next.prefs;
   }
 
-  function loadState() {
-    try {
-      if (!global.localStorage) {
-        _lastLoadError = "localStorage không tồn tại trên trình duyệt này.";
-        return createDefaultState();
-      }
-      const raw = global.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        let parsed = null;
-        try {
-          parsed = JSON.parse(raw);
-        } catch (parseErr) {
-          _lastLoadError = `Dữ liệu lưu bị lỗi JSON: ${parseErr && parseErr.message ? parseErr.message : parseErr}`;
-          try {
-            global.localStorage.setItem(BACKUP_CORRUPT_KEY, raw);
-          } catch (e) {}
-          return createDefaultState();
-        }
-        if (parsed && typeof parsed === "object") {
-          return normalizeStateObject(parsed);
-        }
-      }
-    } catch (err) {
-      _lastLoadError = err && err.message ? err.message : String(err);
+  function openIDB() {
+    if (_idbPromise) return _idbPromise;
+    if (!global.indexedDB || typeof global.indexedDB.open !== "function") {
+      _idbAvailable = false;
+      _idbPromise = Promise.resolve(null);
+      return _idbPromise;
     }
-    return createDefaultState();
-  }
-
-  const STATE = loadState();
-
-  function reportStorageIssue(kind, err, fatal) {
-    const msg = err && err.message ? err.message : String(err || "Storage error");
-    _lastSaveError = msg;
-    if (TAX_APP.Diagnostics && typeof TAX_APP.Diagnostics.logEvent === "function") {
-      TAX_APP.Diagnostics.logEvent("storage", `[${kind}] ${msg}`, "");
-    }
-    if (fatal && !_saveWarnShown && TAX_APP.UI && typeof TAX_APP.UI.toast === "function") {
-      _saveWarnShown = true;
-      TAX_APP.UI.toast("Không thể lưu tiến độ trên trình duyệt này (bộ nhớ đầy hoặc bị chặn).", "error");
-    }
-  }
-
-  function isQuotaError(err) {
-    if (!err) return false;
-    const name = err.name || "";
-    const msg = err.message || String(err);
-    return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || /quota/i.test(msg);
-  }
-
-  function saveState() {
-    let serialized = "";
-    try {
-      serialized = JSON.stringify(STATE);
-    } catch (serErr) {
-      reportStorageIssue("serialize", serErr, true);
-      return false;
-    }
-
-    let localOk = false;
-    try {
-      if (global.localStorage) {
-        global.localStorage.setItem(STORAGE_KEY, serialized);
-        localOk = true;
-        _localQuotaFull = false;
-        _lastSaveError = null;
-      }
-    } catch (err) {
-      if (isQuotaError(err)) _localQuotaFull = true;
-      _lastSaveError = err && err.message ? err.message : String(err);
-    }
-
-    // Mirror asynchronously to IndexedDB (vastly larger quota, survives shared GitHub Pages localStorage quota)
-    if (global.indexedDB) {
-      let clone = null;
+    _idbPromise = new Promise(resolve => {
       try {
-        clone = JSON.parse(serialized);
-      } catch (e) {}
-      if (clone) {
-        idbSetState(clone).then(idbOk => {
-          if (!localOk && !idbOk) {
-            reportStorageIssue("save", _lastSaveError || "localStorage & IndexedDB failed", true);
+        const req = global.indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
           }
-        });
+        };
+        req.onsuccess = () => {
+          _idbAvailable = true;
+          resolve(req.result);
+        };
+        req.onerror = () => {
+          _idbAvailable = false;
+          _lastError = req.error && req.error.message ? req.error.message : "IndexedDB open error";
+          resolve(null);
+        };
+      } catch (err) {
+        _idbAvailable = false;
+        _lastError = err && err.message ? err.message : String(err);
+        resolve(null);
       }
-    } else if (!localOk) {
-      reportStorageIssue("save", _lastSaveError || "localStorage unavailable", true);
-    }
-
-    return localOk || Boolean(global.indexedDB && _idbAvailable !== false);
+    });
+    return _idbPromise;
   }
 
-  /**
-   * Restores state from IndexedDB when localStorage was cleared/blocked/full
-   * or when IndexedDB holds newer progress (more answered questions / turns).
-   */
-  function hydrateFromIDB() {
-    if (!global.indexedDB) return Promise.resolve({ hydrated: false, idbOk: false });
-    return idbGetState().then(saved => {
-      const idbOk = _idbAvailable === true;
-      if (!saved || typeof saved !== "object") {
-        // Seed IndexedDB with current localStorage state if any
-        if (STATE.totalAnswered > 0 || STATE.examDraft || Object.keys(STATE.bookmarks || {}).length > 0) {
-          saveState();
-        }
-        return { hydrated: false, idbOk };
-      }
-      const next = normalizeStateObject(saved);
-      const idbScore = (next.turnCount || 0) * 10 + (next.totalAnswered || 0) * 10 + (next.examDraft ? 5 : 0) + Object.keys(next.bookmarks || {}).length;
-      const curScore = (STATE.turnCount || 0) * 10 + (STATE.totalAnswered || 0) * 10 + (STATE.examDraft ? 5 : 0) + Object.keys(STATE.bookmarks || {}).length;
-      const idbNewer =
-        idbScore > curScore ||
-        (curScore === 0 && (next.theme !== STATE.theme || next.daily.goal !== STATE.daily.goal || next.prefs.autoExplainWrong !== STATE.prefs.autoExplainWrong || next.prefs.sound !== STATE.prefs.sound));
-
-      if (idbNewer) {
-        applyStateInPlace(next);
-        // Try syncing back to localStorage opportunistically (no error if full)
+  function idbGet(key) {
+    return openIDB().then(db => {
+      if (!db) return null;
+      return new Promise(resolve => {
         try {
-          if (global.localStorage) global.localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
-        } catch (e) {}
-        return { hydrated: true, idbOk };
-      }
-      return { hydrated: false, idbOk };
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
     });
   }
 
-  function probeStorage() {
-    let localOk = false;
-    let localErr = _lastLoadError;
-    try {
-      if (!global.localStorage) {
-        localErr = localErr || "localStorage unavailable";
-      } else {
-        const testKey = `${STORAGE_KEY}_probe`;
-        global.localStorage.setItem(testKey, "1");
-        const val = global.localStorage.getItem(testKey);
-        if (typeof global.localStorage.removeItem === "function") {
-          global.localStorage.removeItem(testKey);
+  function idbPut(key, value) {
+    return openIDB().then(db => {
+      if (!db) return false;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => {
+            _lastError = tx.error && tx.error.message ? tx.error.message : "IndexedDB write error";
+            resolve(false);
+          };
+          tx.onabort = () => resolve(false);
+        } catch (err) {
+          _lastError = err && err.message ? err.message : String(err);
+          resolve(false);
         }
-        localOk = val === "1";
-        if (!localOk) localErr = localErr || "localStorage không giữ được dữ liệu.";
+      });
+    });
+  }
+
+  function reportStorageIssue(kind, err) {
+    const msg = err && err.message ? err.message : String(err || "IndexedDB error");
+    _lastError = msg;
+    if (TAX_APP.Diagnostics && typeof TAX_APP.Diagnostics.logEvent === "function") {
+      TAX_APP.Diagnostics.logEvent("storage", `[${kind}] ${msg}`, "");
+    }
+    if (!_saveWarnShown && TAX_APP.UI && typeof TAX_APP.UI.toast === "function") {
+      _saveWarnShown = true;
+      TAX_APP.UI.toast("Không thể lưu tiến độ vào IndexedDB trên trình duyệt này.", "error");
+    }
+  }
+
+  function saveState() {
+    let clone = null;
+    try {
+      clone = JSON.parse(JSON.stringify(STATE));
+    } catch (err) {
+      reportStorageIssue("serialize", err);
+      return false;
+    }
+    if (!global.indexedDB) {
+      return true; // in-memory fallback (e.g. non-browser test runners)
+    }
+    idbPut(IDB_STATE_KEY, clone).then(ok => {
+      if (!ok) reportStorageIssue("idb-save", _lastError || "IndexedDB write failed");
+      else _lastError = null;
+    });
+    return true;
+  }
+
+  // One-time read-only migration from legacy localStorage key (never writes to localStorage)
+  function readLegacyLocalState() {
+    try {
+      if (!global.localStorage) return null;
+      const raw = global.localStorage.getItem(LEGACY_LOCAL_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        return normalizeStateObject(parsed);
       }
     } catch (err) {
-      if (isQuotaError(err)) _localQuotaFull = true;
-      localErr = localErr || (err && err.message ? err.message : String(err));
+      // Ignore blocked or corrupted legacy localStorage
     }
-    const idbFallback = Boolean(global.indexedDB && _idbAvailable !== false);
-    if (localOk && !_lastLoadError) return { ok: true, mode: "localStorage", error: null };
-    if (idbFallback) return { ok: true, mode: "indexedDB", error: localErr };
-    return { ok: false, mode: "none", error: localErr };
+    return null;
   }
 
-  function getLastStorageError() {
-    return _lastSaveError || _lastLoadError;
-  }
+  function loadFromIDB() {
+    if (!global.indexedDB) {
+      const legacy = readLegacyLocalState();
+      if (legacy) {
+        applyStateInPlace(legacy);
+        return Promise.resolve({ loaded: true, idbOk: false, migrated: true });
+      }
+      return Promise.resolve({ loaded: false, idbOk: false, migrated: false });
+    }
 
-  function isLocalQuotaFull() {
-    return _localQuotaFull;
+    return idbGet(IDB_STATE_KEY).then(saved => {
+      const idbOk = _idbAvailable === true;
+      if (saved && typeof saved === "object") {
+        applyStateInPlace(normalizeStateObject(saved));
+        return { loaded: true, idbOk, migrated: false };
+      }
+      // First run after switching to IndexedDB: migrate any existing legacy data once
+      const legacy = readLegacyLocalState();
+      if (legacy) {
+        applyStateInPlace(legacy);
+        return idbPut(IDB_STATE_KEY, JSON.parse(JSON.stringify(STATE))).then(() => ({
+          loaded: true,
+          idbOk,
+          migrated: true
+        }));
+      }
+      return { loaded: false, idbOk, migrated: false };
+    });
   }
 
   function sanitizeRecord(v) {
@@ -456,20 +380,10 @@
 
   function importProgress(jsonStr) {
     const data = parseBackupPayload(jsonStr);
-    STATE.theme = data.theme;
-    STATE.records = data.records;
-    STATE.totalAnswered = data.totalAnswered;
-    STATE.totalCorrect = data.totalCorrect;
-    STATE.turnCount = data.turnCount;
-    STATE.theta = data.theta;
-    STATE.conceptWeakness = data.conceptWeakness;
-    STATE.rtRatioEma = data.rtRatioEma;
-    STATE.bookmarks = data.bookmarks;
-    STATE.streak = data.streak;
-    STATE.daily = data.daily;
-    STATE.examHistory = data.examHistory;
-    STATE.examDraft = null;
-    STATE.prefs = data.prefs;
+    applyStateInPlace({
+      ...data,
+      examDraft: null
+    });
     saveState();
     return data;
   }
@@ -558,10 +472,10 @@
   TAX_APP.Storage = {
     STATE,
     saveState,
-    hydrateFromIDB,
-    probeStorage,
-    getLastStorageError,
-    isLocalQuotaFull,
+    loadFromIDB,
+    idbGet,
+    idbPut,
+    getLastStorageError: () => _lastError,
     sanitizeRecord,
     getRecord,
     getTheta,

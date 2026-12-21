@@ -2,32 +2,23 @@
   "use strict";
 
   const TAX_APP = global.TAX_APP;
-  const DIAG_KEY = "tax_vn_2026_diag_v1";
+  const DIAG_KEY = "diag_logs";
   const MAX_LOGS = 30;
 
   let _logs = [];
   let _installed = false;
 
   function loadLogs() {
-    try {
-      const raw = global.localStorage.getItem(DIAG_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) _logs = parsed.slice(-MAX_LOGS);
-      }
-    } catch (err) {
-      _logs = [];
+    if (TAX_APP.Storage && typeof TAX_APP.Storage.idbGet === "function") {
+      TAX_APP.Storage.idbGet(DIAG_KEY).then(saved => {
+        if (Array.isArray(saved)) _logs = saved.slice(-MAX_LOGS);
+      });
     }
   }
 
   function persistLogs() {
-    try {
-      if (TAX_APP.Storage && typeof TAX_APP.Storage.isLocalQuotaFull === "function" && TAX_APP.Storage.isLocalQuotaFull()) {
-        return;
-      }
-      global.localStorage.setItem(DIAG_KEY, JSON.stringify(_logs.slice(-MAX_LOGS)));
-    } catch (err) {
-      // Ignore storage errors inside diagnostics
+    if (TAX_APP.Storage && typeof TAX_APP.Storage.idbPut === "function") {
+      TAX_APP.Storage.idbPut(DIAG_KEY, _logs.slice(-MAX_LOGS));
     }
   }
 

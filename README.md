@@ -24,7 +24,7 @@
 - **Trải nghiệm gọn gàng & phím tắt desktop:**
   - Nút `Câu tiếp theo →` cố định kính mờ ở đáy ngay tầm ngón cái sau khi trả lời.
   - Phím tắt desktop: `1–4` chọn đáp án, `Enter`/`Space` sang câu tiếp, `E` bật/tắt giải thích, `B` gắn sao, `←`/`→` chuyển câu khi thi thử.
-- **Lưu trữ & sao lưu cục bộ:** Tiến độ, bookmark, streak, lịch sử thi thử và cài đặt lưu trên `localStorage`, hỗ trợ **Xuất / Nhập tệp sao lưu JSON** ngay trong màn **Thống kê**.
+- **Lưu trữ & sao lưu cục bộ:** Tiến độ, bookmark, streak, lịch sử thi thử và cài đặt lưu hoàn toàn trên **IndexedDB** (`tax_vn_2026_idb_v1`, tự động chuyển dữ liệu cũ từ `localStorage` một lần đầu), không bị đầy bộ nhớ chung trên GitHub Pages; hỗ trợ **Xuất / Nhập tệp sao lưu JSON** ngay trong màn **Cài đặt**.
 
 ---
 
