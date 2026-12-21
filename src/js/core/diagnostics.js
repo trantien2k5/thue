@@ -22,6 +22,9 @@
 
   function persistLogs() {
     try {
+      if (TAX_APP.Storage && typeof TAX_APP.Storage.isLocalQuotaFull === "function" && TAX_APP.Storage.isLocalQuotaFull()) {
+        return;
+      }
       global.localStorage.setItem(DIAG_KEY, JSON.stringify(_logs.slice(-MAX_LOGS)));
     } catch (err) {
       // Ignore storage errors inside diagnostics

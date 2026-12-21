@@ -155,10 +155,26 @@
     if (!probe.ok) {
       Diagnostics.logEvent("storage", probe.error || "Storage probe failed", "");
       UI.toast(`Cảnh báo: không lưu được tiến độ (${probe.error}).`, "error");
+    } else if (probe.mode === "indexedDB") {
+      Diagnostics.logEvent("storage", `localStorage đầy/chặn → tự chuyển sang IndexedDB (${probe.error || "quota"})`, "");
     }
     const check = Diagnostics.runIntegrityCheck();
     if (check.healed.length > 0) {
       UI.toast(`Đã tự sửa ${check.healed.length} mục dữ liệu hỏng.`);
+    }
+
+    // Hydrate from IndexedDB asynchronously (recovers progress when localStorage quota is full on shared GitHub Pages!)
+    if (typeof TAX_APP.Storage.hydrateFromIDB === "function") {
+      TAX_APP.Storage.hydrateFromIDB().then(res => {
+        if (res && res.hydrated) {
+          syncThemeUI();
+          TAX_APP.HomeView.renderHomeStats();
+          if (SESSION.view === "stats") TAX_APP.StatsView.renderStatsScreen();
+          else if (SESSION.view === "settings") TAX_APP.StatsView.renderSettingsScreen();
+        } else if (probe.mode === "indexedDB" && !res.idbOk) {
+          UI.toast("Trình duyệt đang đầy bộ nhớ lưu trữ — tiến độ có thể không giữ được.", "error");
+        }
+      });
     }
 
     global.addEventListener("pagehide", () => {
