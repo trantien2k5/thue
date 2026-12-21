@@ -3,6 +3,10 @@
 
   const TAX_APP = (global.TAX_APP = global.TAX_APP || { CHAPTERS: [], QUESTIONS: [] });
   const STORAGE_KEY = "tax_vn_2026_smart_v1";
+  const BACKUP_CORRUPT_KEY = "tax_vn_2026_smart_v1_corrupt";
+  let _lastLoadError = null;
+  let _lastSaveError = null;
+  let _saveWarnShown = false;
 
   function createDefaultState() {
     return {
@@ -74,9 +78,22 @@
 
   function loadState() {
     try {
+      if (!global.localStorage) {
+        _lastLoadError = "localStorage không tồn tại trên trình duyệt này.";
+        return createDefaultState();
+      }
       const raw = global.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
+        let parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (parseErr) {
+          _lastLoadError = `Dữ liệu lưu bị lỗi JSON: ${parseErr && parseErr.message ? parseErr.message : parseErr}`;
+          try {
+            global.localStorage.setItem(BACKUP_CORRUPT_KEY, raw);
+          } catch (e) {}
+          return createDefaultState();
+        }
         if (parsed && typeof parsed === "object") {
           return {
             theme: parsed.theme === "dark" ? "dark" : "light",
@@ -103,20 +120,60 @@
         }
       }
     } catch (err) {
-      // Ignore storage read errors in restricted environments
+      _lastLoadError = err && err.message ? err.message : String(err);
     }
     return createDefaultState();
   }
 
   const STATE = loadState();
 
+  function reportStorageIssue(kind, err) {
+    const msg = err && err.message ? err.message : String(err || "Storage error");
+    _lastSaveError = msg;
+    if (TAX_APP.Diagnostics && typeof TAX_APP.Diagnostics.logEvent === "function") {
+      TAX_APP.Diagnostics.logEvent("storage", `[${kind}] ${msg}`, "");
+    }
+    if (!_saveWarnShown && TAX_APP.UI && typeof TAX_APP.UI.toast === "function") {
+      _saveWarnShown = true;
+      TAX_APP.UI.toast("Không thể lưu tiến độ trên trình duyệt này (localStorage bị chặn hoặc đầy).", "error");
+    }
+  }
+
   function saveState() {
     try {
+      if (!global.localStorage) {
+        reportStorageIssue("save", "localStorage unavailable");
+        return false;
+      }
       global.localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      _lastSaveError = null;
       return true;
     } catch (err) {
+      reportStorageIssue("save", err);
       return false;
     }
+  }
+
+  function probeStorage() {
+    try {
+      if (!global.localStorage) return { ok: false, error: _lastLoadError || "localStorage unavailable" };
+      const testKey = `${STORAGE_KEY}_probe`;
+      global.localStorage.setItem(testKey, "1");
+      const val = global.localStorage.getItem(testKey);
+      if (typeof global.localStorage.removeItem === "function") {
+        global.localStorage.removeItem(testKey);
+      }
+      if (val !== "1") return { ok: false, error: "localStorage không giữ được dữ liệu sau khi ghi." };
+      if (_lastLoadError) return { ok: false, error: _lastLoadError };
+      return { ok: true, error: null };
+    } catch (err) {
+      const msg = err && err.message ? err.message : String(err);
+      return { ok: false, error: _lastLoadError || msg };
+    }
+  }
+
+  function getLastStorageError() {
+    return _lastSaveError || _lastLoadError;
   }
 
   function sanitizeRecord(v) {
@@ -330,6 +387,8 @@
   TAX_APP.Storage = {
     STATE,
     saveState,
+    probeStorage,
+    getLastStorageError,
     sanitizeRecord,
     getRecord,
     getTheta,

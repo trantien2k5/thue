@@ -151,10 +151,26 @@
 
   function init() {
     Diagnostics.installGlobalHandlers();
+    const probe = TAX_APP.Storage.probeStorage();
+    if (!probe.ok) {
+      Diagnostics.logEvent("storage", probe.error || "Storage probe failed", "");
+      UI.toast(`Cảnh báo: không lưu được tiến độ (${probe.error}).`, "error");
+    }
     const check = Diagnostics.runIntegrityCheck();
     if (check.healed.length > 0) {
       UI.toast(`Đã tự sửa ${check.healed.length} mục dữ liệu hỏng.`);
     }
+
+    global.addEventListener("pagehide", () => {
+      if (TAX_APP.Storage.STATE.totalAnswered > 0 || TAX_APP.Storage.STATE.examDraft) {
+        TAX_APP.Storage.saveState();
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && (TAX_APP.Storage.STATE.totalAnswered > 0 || TAX_APP.Storage.STATE.examDraft)) {
+        TAX_APP.Storage.saveState();
+      }
+    });
 
     syncThemeUI();
     const totalEl = document.getElementById("subtitleTotal");
